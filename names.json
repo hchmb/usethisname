@@ -23,7 +23,11 @@
   "d": "An AI that chases unpaid bills for you.",
   "y": "Two words with the same first letter, and a dog everybody can draw. You know at once that he brings the money back.",
   "z": "A billing tool called Billdogg already exists. The names are close, so check trademarks well.",
-  "seen": "2026-12-26"
+  "seen": "2026-12-26",
+  "u": {
+   "instagram": "2026-12-26",
+   "tiktok": "2026-12-26"
+  }
  },
  {
   "id": "oopsyouforgot",
@@ -49,7 +53,10 @@
   "d": "An AI that reminds clients about a bill in a kind way.",
   "y": "It is never angry. The client smiles, says sorry and pays.",
   "z": "A reminder app called Oops I Forgot already exists. Check trademarks well.",
-  "seen": "2026-12-26"
+  "seen": "2026-12-26",
+  "u": {
+   "youtube": "2026-12-26"
+  }
  },
  {
   "id": "stillnotpaid",
@@ -102,7 +109,13 @@
   "d": "An AI that writes the email you hate to send.",
   "y": "The name is the first line of the product. You read it and you hear the whole email.",
   "z": "It only works for late payments. Your client may see the name and feel attacked.",
-  "seen": "2026-12-26"
+  "seen": "2026-12-26",
+  "u": {
+   "x": "2026-12-26",
+   "instagram": "2026-12-26",
+   "tiktok": "2026-12-26",
+   "youtube": "2026-12-26"
+  }
  },
  {
   "id": "babyslept",
