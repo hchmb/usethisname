@@ -453,8 +453,8 @@ $('cats').onclick=e=>{const b=e.target.closest('.sub');if(!b)return;const i=pick
 {const u=document.querySelector('.mv ul');for(let i=0;i<4;i++){const c=u.cloneNode(true);c.setAttribute('aria-hidden','true');u.after(c)}} // the group again, so the loop never shows a hole
 /* an old copy saved by the browser reloads itself once when a newer page is online */
 if(location.protocol==='https:')fetch(location.pathname,{method:'HEAD',cache:'no-cache'}).then(r=>{const v=r.headers.get('last-modified');if(!v||Date.parse(v)-Date.parse(document.lastModified)<2000||sessionStorage.v===v)return;sessionStorage.v=v;return fetch(location.pathname,{cache:'reload'}).then(()=>location.reload())}).catch(()=>{});
-/* a row of cards that moves by itself. way 1: to the left, -1: to the right. Returns the function that reads the cards again */
-const row=(t,way,ms)=>{let x=0,stop=false,seen=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(t);
+/* a row of cards that moves by itself. Every row goes to the left at the same speed. Returns the function that reads the cards again */
+const row=t=>{let x=0,stop=false,seen=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(t);
 /* It never stops by itself. Only a sideways swipe moves it by hand, then it goes on. Keyboard focus pauses it */
 let sx=0,sy=0,hand=false,was=-1,still=0;const free=()=>stop=t.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
 t.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
@@ -468,8 +468,8 @@ const start=()=>{q=[...t.querySelectorAll('li')];hi=lo=W=0};start();
 /* measured on screen only. Too few cards to fill the row: it stays still */
 const ready=()=>{if(W)return true;const w=q.length>1?q[1].offsetLeft-q[0].offsetLeft:0;if(w<=0||(q.length-2)*w<t.clientWidth)return false;W=w;back();t.scrollLeft=x=W;return true};ready();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!ready())return;if(hand){const p=t.scrollLeft;still=p===was?still+1:0;was=p;x=p;if(!drag&&still>1){hand=false;wrap()}return} /* after a swipe: wait until the row has finished sliding */
- if(stop||!seen){x=t.scrollLeft;return}x+=way;wrap();t.scrollLeft=x},ms);return start};
-row($('tw'),1,30);dayRow=row($('dn'),-1,42);
+ if(stop||!seen){x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30);return start};
+row($('tw'));dayRow=row($('dn'));
 // ---- alive: the bubble writes itself, then again after 5 seconds while it is on screen (or on a tap on the character), the names pop when they come on screen
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,T=h.textContent;let k=0,w=0,on=true;h.setAttribute('aria-label',T);
 const again=()=>{clearTimeout(w);w=setTimeout(()=>on&&!document.hidden?say():again(),5000)},say=()=>{clearInterval(k);clearTimeout(w);let i=0;h.innerHTML='<span></span><span style="visibility:hidden"></span>';h.lastChild.textContent=T;o.classList.add('talk');k=setInterval(()=>{i++;h.firstChild.textContent=T.slice(0,i);h.lastChild.textContent=T.slice(i);if(i>=T.length){clearInterval(k);o.classList.remove('talk');again()}},45)};say();new IntersectionObserver(e=>on=e[0].isIntersecting).observe(h);o.querySelector('.face').onclick=say;
