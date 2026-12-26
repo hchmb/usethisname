@@ -47,8 +47,10 @@ page = open(os.path.join(here, "src.html"), encoding="utf-8").read()
 private = open(os.path.join(here, "private.json"), encoding="utf-8").read()
 page = page.replace("/*PRIVATE*/", private)
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-for f in ("ape.webp", "faces.jpg", "share.jpg", "cover.jpg", "logo.svg", "header.svg", "icon-48.png", "icon-180.png"):
+for f in ("ape.webp", "faces.jpg", "share.jpg", "404.html", "robots.txt", "sitemap.xml", "logo.svg", "header.svg", "icon-48.png", "icon-180.png"):
     shutil.copy(os.path.join(here, f), out)
+
+shutil.copytree(os.path.join(here, "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
 
 # THE WALL (usethisname.com/wall). wall.json = one line per taken spot, an ad paid by the owner of the name:
 # {"spot": 4, "name": "Name.com", "price": 900, "owner": "x_username", "url": "https://sale page or empty", "since": "2027-01-05", "until": "last day"}
