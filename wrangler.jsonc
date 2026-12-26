@@ -1,0 +1,7 @@
+// Cloudflare: puts the folder "site", made by build.py, online
+{
+  "name": "usethisname",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  "preview_urls": false
+}
