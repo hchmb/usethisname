@@ -3,6 +3,7 @@
   "name": "usethisname",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  // both addresses go to the same page
   "routes": [
     { "pattern": "usethisname.com", "custom_domain": true },
     { "pattern": "www.usethisname.com", "custom_domain": true }
