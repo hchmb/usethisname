@@ -1,5 +1,5 @@
 // Cloudflare: puts the folder "site", made by build.py, online.
-// usethisname.com and www are attached in the Cloudflare dashboard (the build has no right to do it)
+// usethisname.com and www are attached in the Cloudflare dashboard
 {
   "name": "usethisname",
   "compatibility_date": "2026-12-01",

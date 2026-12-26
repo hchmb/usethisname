@@ -47,7 +47,7 @@ page = open(os.path.join(here, "src.html"), encoding="utf-8").read()
 private = open(os.path.join(here, "private.json"), encoding="utf-8").read()
 page = page.replace("/*PRIVATE*/", private)
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-for f in ("ape.webp", "faces.jpg", "share.jpg", "404.html", "robots.txt", "sitemap.xml", "logo.svg", "header.svg", "icon-48.png", "icon-180.png"):
+for f in ("ape.webp", "faces.jpg", "share.jpg", "404.html", "_headers", "robots.txt", "sitemap.xml", "logo.svg", "header.svg", "icon-48.png", "icon-180.png"):
     shutil.copy(os.path.join(here, f), out)
 
 shutil.copytree(os.path.join(here, "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
