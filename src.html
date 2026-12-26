@@ -354,9 +354,9 @@ const q=[...t.querySelectorAll('li')],W=q[1].offsetLeft-q[0].offsetLeft;let hi=0
 const wrap=()=>{let v=x;while(v>=2*W){next();v-=W}while(v<W/2){back();v+=W}if(v!==x)t.scrollLeft=x=v};back();t.scrollLeft=x=W;
 t.addEventListener('scrollend',()=>{if(stop){x=t.scrollLeft;wrap()}});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(stop||!seen){x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30)}
-// ---- alive: the bubble writes itself once (again on a tap on the character), the names pop when they come on screen
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,T=h.textContent;let k=0;h.setAttribute('aria-label',T);
-const say=()=>{clearInterval(k);let i=0;h.innerHTML='<span></span><span style="visibility:hidden"></span>';o.classList.add('talk');k=setInterval(()=>{i++;h.firstChild.textContent=T.slice(0,i);h.lastChild.textContent=T.slice(i);if(i>=T.length){clearInterval(k);o.classList.remove('talk')}},45)};say();o.querySelector('.face').onclick=say;
+// ---- alive: the bubble writes itself, then again after 8 seconds while it is on screen (or on a tap on the character), the names pop when they come on screen
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,T=h.textContent;let k=0,w=0,on=true;h.setAttribute('aria-label',T);
+const again=()=>{clearTimeout(w);w=setTimeout(()=>on&&!document.hidden?say():again(),8000)},say=()=>{clearInterval(k);clearTimeout(w);let i=0;h.innerHTML='<span></span><span style="visibility:hidden"></span>';h.lastChild.textContent=T;o.classList.add('talk');k=setInterval(()=>{i++;h.firstChild.textContent=T.slice(0,i);h.lastChild.textContent=T.slice(i);if(i>=T.length){clearInterval(k);o.classList.remove('talk');again()}},45)};say();new IntersectionObserver(e=>on=e[0].isIntersecting).observe(h);o.querySelector('.face').onclick=say;
 const g=$('new');g.classList.add('wait');new IntersectionObserver((e,ob)=>{if(!e[0].isIntersecting)return;ob.disconnect();g.classList.replace('wait','pop');setTimeout(()=>g.classList.remove('pop'),1000)},{threshold:.15}).observe(g)}
 document.querySelectorAll('.ask').forEach(a=>a.onclick=()=>{navigator.clipboard?.writeText(`Hi! I saw usethisname.com.\n\n${a.dataset.m||`I would like to see your hidden names for:\n${pick.map(p=>'- '+p).join('\n')||'- '}`}\n\nI am building: `).then(()=>toast('Message copied\nPaste it to me on X'),()=>{})});askbar();
 // ---- poster view
