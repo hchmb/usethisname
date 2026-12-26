@@ -51,7 +51,7 @@ page = open(os.path.join(here, "src.html"), encoding="utf-8").read()
 private = open(os.path.join(here, "private.json"), encoding="utf-8").read()
 page = page.replace("/*NAMES*/", data).replace("/*PRIVATE*/", private).replace("/*CHECKED*/", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-for f in ("me.png", "faces.jpg", "share.jpg", "cover.jpg", "logo.svg", "header.svg", "icon-48.png", "icon-180.png"):
+for f in ("me.webp", "faces.jpg", "share.jpg", "cover.jpg", "logo.svg", "header.svg", "icon-48.png", "icon-180.png"):
     shutil.copy(os.path.join(here, f), out)
 
 # THE WALL (usethisname.com/wall). wall.json = one line per taken spot, an ad paid by the owner of the name:
