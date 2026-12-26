@@ -30,5 +30,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      - name: Let GitHub register the upload before publishing
+        run: sleep 10
       - id: deploy
         uses: actions/deploy-pages@v5
