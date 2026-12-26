@@ -1,6 +1,6 @@
 # usethisname.com
 
-New names with a free .com, every day. Picked by [@itsdomainer](https://x.com/itsdomainer).
+New names with a free .com, every day.
 
 - `names.json`: the names, newest first. `seen` is the first day a name was on the site
 - `private.json`: how many private names wait in each category. The names are not in this project
