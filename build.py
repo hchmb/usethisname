@@ -6,6 +6,7 @@ tk = apps where the username is taken for sure, like ["x"]. An app in neither u 
 top = 1: the first of the 3 cards and the poster on a laptop (else the first one whose username looks free on the 4 apps).
 old = 1: not a name of the day (picked before the first day online, or removed on 26 Dec when 9 a day became 3), so it only counts in its category.
 3 names a day, from 3 different categories.
+The newsletter gets 6 names a day. The page shows 3 of them, the day after: the other 3 never come here.
 The page shows the names of the day before: today's names go in names.json only the next morning, with seen = the day they were chosen.
 private.json: only how many private names wait in each category, never a name."""
 import json, os, re, shutil, sys, time, urllib.error, urllib.request
