@@ -53,27 +53,7 @@ section{padding-block:0 38px}section>h2{margin-bottom:8px}section>p{margin-botto
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}}
 /* small boxes, an open one takes the whole line */
-#cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:14px}.cat[open]{grid-column:1/-1}.cat[open]::details-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cat .pubs{grid-column:1/-1}@media(min-width:680px){#cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cat[open]::details-content{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cat{border:4px solid #000;box-shadow:0 0 0 4px var(--edge);background:var(--rock)}
-.cat summary::-webkit-details-marker{display:none}.cat summary::after{content:"+";width:14px}.cat[open] summary::after{content:"-"}@media(max-width:679px){.cat:not([open]) summary::after{content:none}#start .cat summary{gap:7px;padding-inline:8px;font-size:clamp(17px,5.8vw,25px)}#start .cat summary svg{width:28px;height:28px}#start #ph{font-size:min(34px,8vw)}}
-.cat summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;margin:0;padding:8px 10px;background:var(--b);color:var(--f);font:400 clamp(20px,6vw,25px)/1 var(--px)}
-.cat summary svg{width:32px;height:32px;flex:none}.cat h3{font:inherit;margin:0}.cat h3{flex:1;min-width:0;white-space:nowrap}
-.sub{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:5px 10px;border:0;border-top:3px solid #000;background:none;color:var(--pale);font:600 16px/1.15 "Hanken Grotesk",sans-serif;text-align:left;cursor:pointer}
-.sub:hover{background:#26304e}.sub:focus-visible{outline-offset:-4px}
-.sub i{flex:none;width:15px;height:18px;background:var(--lock) center/contain no-repeat}.sub span{margin-right:auto}
-.sub[aria-pressed=true]{background:var(--yes);color:#0a2214}.sub[aria-pressed=true] i{background:var(--tick) center/contain no-repeat}
-.askbar{position:sticky;z-index:3;bottom:12px;margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:#000;border:4px solid var(--gold);padding:12px 14px}
 /* a name that went, inside its subcategory */
-.pubs{border-top:3px solid #000}.pubs:empty{display:none}
-.pub{position:relative;display:flex;align-items:stretch;background:var(--b);color:var(--f);border-bottom:3px solid #000}.pub:last-child{border-bottom:0}
-.pub button{border:0;background:none;color:inherit;cursor:pointer;min-height:48px}
-.pub .nm{flex:1;min-width:0;padding:6px 10px 6px 14px;text-align:left;font:var(--lw,400) 20px/1.1 var(--lf);overflow-wrap:anywhere}
-.pub .nm:hover{text-decoration:underline;text-underline-offset:4px}.pub button:focus-visible{outline-offset:-4px}
-.pub.off .nm{text-decoration:line-through}
-.pub .lb{flex:none;padding:0 10px 0 0}.pub .lb i{display:block;background:var(--gold);color:#000;border:2px solid #000;padding:4px 7px;font:700 13px/1.15 "Hanken Grotesk",sans-serif;font-style:normal}
-.tip{position:absolute;z-index:4;right:8px;bottom:calc(100% - 4px);width:236px;background:#fff;color:#111;border:3px solid #000;padding:10px 12px;font:600 15px/1.35 "Hanken Grotesk",sans-serif;text-align:left;visibility:hidden}
-.lb:hover+.tip,.lb:focus-visible+.tip,.lb[aria-expanded=true]+.tip{visibility:visible}
-.askbar[hidden]{display:none}
 /* the offer and the 3 levels share the first screen */
 .hero .offer{row-gap:4px}.hero{gap:0;padding-block:16px 18px;margin-bottom:16px}.hero .face,#fan{display:none}.hero h1{font-size:clamp(38px,5vw,44px);margin:0 0 6px}.hero p{margin:0}
 @media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}#fan{display:flex}#fan .pin{width:104px;padding:9px}}
@@ -113,17 +93,16 @@ footer{padding-block:24px;font-size:14px;color:#c3c9dc}footer a{color:inherit}
 /* one style for the whole page: one title size, one frame, one space between blocks */
 #start h2,#start #why h2,#start #said h2,#start #levels h2,#start #ph{font-size:clamp(28px,3.4vw,38px);line-height:1;margin:0 0 10px}
 #start>section{padding-block:0;margin-block:0 26px}#start .mq{margin-bottom:20px}
-#start .cat{border:0;box-shadow:0 0 0 3px var(--edge)}#start .cat{margin:3px}#start .grid,#cats{gap:8px;margin:-3px}
 #start #why>div{display:block}#start #why ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}#start #why li{border:3px solid var(--edge);padding:8px 2px 9px;text-align:center}#start #why b{font-size:clamp(16px,4.7vw,21px)}
 #start .tw{margin-top:0}#start section>p{margin-bottom:12px}
-#start .cat summary{min-height:50px}#start .nt{flex-wrap:nowrap;margin-bottom:8px}#start .nt h2{margin:0}
+#start .nt{flex-wrap:nowrap;margin-bottom:8px}#start .nt h2{margin:0}
 @media(max-width:679px){#start .hero.in{padding-block:13px 14px}}
 @media(min-width:1000px){#start>section{margin-bottom:34px}#start #why{display:block}#start #why ul{gap:14px}#start #why li{padding:10px 8px 11px}#start #why span{font-size:15px}#start .grid,#cats{gap:12px}}
 @media(max-width:385px){#start h2,#start #why h2,#start #said h2,#start #levels h2,#start #ph{font-size:25px}}
 /* top bar: one button, and the kept names once there are some */
 .top nav{align-items:center;gap:10px!important;margin:0!important}.top nav button{display:flex;align-items:center;gap:6px;padding:0 4px!important;font-size:22px!important}.top nav button[hidden]{display:none}.top nav svg{height:17px;width:auto;fill:#ff5d5d}.top .btn{min-height:42px;padding:3px 14px 6px;font-size:23px;white-space:nowrap}@media(max-width:385px){.top .btn{padding-inline:9px;font-size:20px}.top nav{gap:4px!important}}@media(max-width:340px){.top .btn{font-size:18px;padding-inline:7px}}
 /* alive: small movements, none of them when the visitor turned animations off */
-.btn,.sub,.cat summary{-webkit-tap-highlight-color:transparent}.btn:active,.pin:active{transform:translateY(4px);filter:brightness(1.12)}
+.btn,.cat{-webkit-tap-highlight-color:transparent}.btn:active,.pin:active{transform:translateY(4px);filter:brightness(1.12)}
 @media(prefers-reduced-motion:no-preference){.face{animation:hop 6s steps(1) infinite}.talk .face{animation:talk .32s steps(1) infinite}.hero .face{position:relative}.hero .face::after{content:"";position:absolute;left:42.5%;top:36.5%;width:23.5%;height:5.5%;background:linear-gradient(#8e9a50 70%,#3c3a18 0) 0 0/43% 100% no-repeat,linear-gradient(#8e9a50 70%,#3c3a18 0) 100% 0/43% 100% no-repeat;opacity:0;animation:blink 3.4s steps(1) infinite}@keyframes blink{0%,95%{opacity:0}96%{opacity:1}}
 @keyframes hop{0%,94%{transform:none}95%{transform:translateY(-4px)}97%{transform:none}98%{transform:translateY(-3px)}}@keyframes talk{0%{transform:translateY(-3px) rotate(-3deg)}50%{transform:translateY(1px) rotate(2deg)}}
 @keyframes pop{0%{transform:scale(0)}65%{transform:scale(1.1)}}}
@@ -214,14 +193,14 @@ footer small{display:block;margin-top:12px;font:500 13.5px/1.3 "Hanken Grotesk",
 .t{box-shadow:0 0 0 1.5px var(--ln)}.ln.ln,#sa.btn,#wl .btn{display:flex;justify-content:center;align-items:center;background:none;box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold);min-height:44px;padding:4px 16px 6px;font-size:19px}
 .lv{gap:8px}.lv details{--c:var(--b);background:#11152a;color:#fff6e0;box-shadow:0 0 0 1.5px var(--ln)}.lv i{background:var(--b);color:var(--f)}.lv div>span{color:#9aa3bf;font-weight:500}.lv details:not(.best) summary strong{color:var(--gold)}.lv .best{background:var(--gold);color:#17120a;box-shadow:none}.lv .best i{background:#17120a;color:var(--gold)}.lv .best div>span{color:#4a3a0c}.lv em{box-shadow:0 0 0 1.5px var(--gold)}
 .lv details:not(.best) .btn{background:none;box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold)}
-#start .cat{box-shadow:0 0 0 1.5px var(--ln);margin:2px}#cats{margin:0 -2px}#start .cat summary{background:#11152a;color:#fff6e0;min-height:52px;gap:11px;font-size:clamp(17px,5.2vw,22px)}#start .cat summary svg{box-sizing:border-box;width:32px;height:32px;padding:4px;background:var(--b);color:var(--f)}@media(max-width:679px){#cats:not(.all) .cat:nth-child(n+7){display:none}}#cats:not(.all) .cat:nth-child(n+9){display:none}#alln{width:100%;margin-top:14px}.all~#alln{display:none}#start #pp{margin-bottom:14px}
+#start #pp{margin-bottom:8px}#start #cats{display:block}.cat{display:flex;align-items:center;gap:12px;min-height:50px;color:#fff6e0;text-decoration:none;border-bottom:1.5px solid var(--ln)}.cat:last-child{border:0}.cat .pi{flex:none;width:20px;height:20px;fill:var(--gold)}.cat b{font:400 20px/1.05 var(--px);white-space:nowrap}.cat span{margin-left:auto;font:500 13px/1.2 "Hanken Grotesk",sans-serif;color:#9aa3bf;white-space:nowrap}.cat .go{flex:none;width:7px;height:13px;fill:var(--gold)}.cat:hover b,.cat:focus-visible b{color:var(--gold)}.cat:active{background:#11152a}
+@media(max-width:385px){.cat{gap:9px}.cat b{font-size:18px}}@media(max-width:350px){.cat b{font-size:17px}.cat span{font-size:12px}}@media(min-width:680px){#start #cats{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.cat:nth-last-child(2){border:0}}@media(min-width:1000px){.cat{min-height:58px}.cat b{font-size:22px}.cat span{font-size:15px}.cat .pi{width:24px;height:24px}}
 #start>#wl{padding-block:0;margin-bottom:44px}#wl .btn{display:inline-flex}
 #start>#faq{padding-block:0;margin-bottom:44px}#faq details{background:none;box-shadow:none;margin:0;border-bottom:1.5px solid var(--ln)}#faq summary{min-height:52px;padding:6px 0 8px;font-size:clamp(18px,5.2vw,22px)}#faq summary::before{color:#9aa3bf;min-width:22px}
 #start>#ready{padding-block:44px 40px}#start #ready .r1{margin-bottom:22px}
 .lv details:not(.best) .app button{border:1.5px solid var(--ln);color:#fff6e0}.lv details:not(.best) .app [aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--f)}.lv details:not(.best) li::before{background:var(--gold)}
-.askbar{border-width:1.5px}
 @media(max-width:350px){#start #why li{display:grid;grid-template-columns:20px 1fr;gap:2px 12px}#start #why span{grid-column:2;margin:0}}
-@media(min-width:1000px){#start #why ul{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}#start #why li{display:grid;grid-template-columns:28px 1fr;gap:3px 14px;padding:0}#why .pi{width:28px;height:28px;grid-row:1/3}#start #why span{margin:0;font-size:15px}#faq{gap:0 44px}#alln{width:auto;padding-inline:34px;margin-inline:auto}}
+@media(min-width:1000px){#start #why ul{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}#start #why li{display:grid;grid-template-columns:28px 1fr;gap:3px 14px;padding:0}#why .pi{width:28px;height:28px;grid-row:1/3}#start #why span{margin:0;font-size:15px}#faq{gap:0 44px}}
 </style>
 </head>
 <body>
@@ -265,12 +244,12 @@ Shall we… begin?</q><small>8 Jun 2025<u>Read the tweet on X</u></small></a></l
 <section class="in" id="today"><h2 id="th">Names of the day</h2><small id="nx"></small><div id="dn"></div><button class="btn" type="button" data-lv="l1" id="sa"></button></section>
 <div id="door" hidden><div><h2>Follow me to open the rest</h2><p>Names, levels and more than <span id="dm"></span> hidden names.</p><a class="btn" href="https://x.com/intent/follow?screen_name=itsdomainer" target="_blank" rel="noopener">Follow me on X</a><button class="btn alt" type="button" id="dopen">I follow you, open</button></div></div>
 <section class="in" id="levels"><h2>Pick your level</h2><div class="lv"><details name="lv" style="--b:#cdeafe;--f:#12305c"><summary><i>1</i><div><h3>Newsletter</h3><span>6 names a day, random niches</span></div><strong>Free</strong></summary><ul><li>The site shows only 3, one day later.</li><li>Each one with its poster and brand idea.</li></ul><button class="btn" type="button" id="l1" disabled>Opens soon</button></details>
-<details name="lv" style="--b:#4b1fae;--f:#fff"><summary><i>2</i><div><h3>The .com</h3><span>5 names, in your niche</span></div><strong>$9</strong></summary><ul><li>You pick your niche, like Food or Games.</li><li>I send you 5 names I already found in it.</li><li>Every .com is available, you buy it.</li><li>Each name sold once.</li></ul><button class="btn" type="button" data-go="private" id="l2">Pick your niche</button></details>
+<details name="lv" style="--b:#4b1fae;--f:#fff"><summary><i>2</i><div><h3>The .com</h3><span>5 names, in your niche</span></div><strong>$9</strong></summary><ul><li>You pick your niche, 1 of 6.</li><li>I send you 5 names I already found in it.</li><li>Every .com is available, you buy it.</li><li>Each name sold once.</li></ul><button class="btn" type="button" data-go="private" id="l2">Pick your niche</button></details>
 <details name="lv" style="--b:#1fae7a;--f:#07251b"><summary><i>3</i><div><h3>.com + 1 username</h3><span>Your idea, on the app you choose</span></div><strong>$19</strong></summary><ul><li>I find 5 new names just for your idea.</li><li>The .com is available, you buy it.</li><li>The username looks available on your app.</li><li>In 72 hours. Pick your app:</li></ul><div class="app" id="la" role="group" aria-label="Your app"><button type="button" aria-pressed="true">X</button><button type="button" aria-pressed="false">Instagram</button><button type="button" aria-pressed="false">TikTok</button><button type="button" aria-pressed="false">YouTube</button></div><a class="btn ask" id="l3" data-m="I would like level 3, .com + 1 username, $19.
 My app: X" href="https://x.com/itsdomainer" target="_blank" rel="noopener">Tell me your idea</a></details>
 <details name="lv" class="best" style="--b:#ffc83d;--f:#17120a"><summary><i>4</i><div><h3>.com + all usernames</h3><span>Your idea, on the 4 big apps</span></div><strong>$39</strong><em>Best choice</em></summary><ul><li>I find 5 new names just for your idea.</li><li class="one">Available on .com, X, Instagram, TikTok, YouTube.</li><li>You buy the .com.</li><li>In 72 hours.</li></ul><a class="btn ask" data-m="I would like level 4, .com + all usernames, $39." href="https://x.com/itsdomainer" target="_blank" rel="noopener">Tell me your idea</a></details>
 <details name="lv" style="--b:#d61f45;--f:#fff"><summary><i>5</i><div><h3>The full brand</h3><span>Level 4, plus your brand look</span></div><strong>$79</strong></summary><ul><li>All of level 4. You pick 1 name.</li><li>I add a slogan, colors, fonts and a poster.</li><li>Logo style and colors, not a finished logo.</li><li>In 72 hours.</li></ul><a class="btn ask" data-m="I would like level 5, the full brand, $79." href="https://x.com/itsdomainer" target="_blank" rel="noopener">Tell me your idea</a></details></div><p class="own">You buy the .com yourself, from about $11 a year.</p></section>
-<section class="in" id="private"><h2 id="ph"></h2><p id="pp"></p><div id="cats"></div><button class="btn ln" id="alln" type="button"></button><div class="askbar" id="bar" hidden><span id="pk"></span><a class="btn ask" href="https://x.com/itsdomainer" target="_blank" rel="noopener">Get 5 names, $9</a></div></section>
+<section class="in" id="private"><h2 id="ph"></h2><p id="pp"></p><div id="cats"></div></section>
 <section class="in" id="wl"><h2>Do you own a good name?</h2><svg viewBox="0 0 30 22" shape-rendering="crispEdges" aria-hidden="true"><path fill="#cdeafe" d="M1 9h8v11H1z"/><path fill="#d61f45" d="M11 4h8v16h-8z"/><path fill="#1fae7a" d="M21 11h8v9h-8z"/><path fill="#ffc83d" d="M3 7h4v3H3zM13 2h4v3h-4zM23 9h4v3h-4zM0 20h30v2H0z"/><path fill="#0b0d1a" d="M3 14h4v6H3zM13 11h4v9h-4zM23 15h4v5h-4z"/></svg><div><p>Sell it on The Wall.</p><a class="btn" href="wall/">See The Wall</a></div></section>
 <section class="in" id="faq"><h2>Questions</h2><details><summary>Is the .com included?</summary><p>No. You buy it yourself, so it is 100% yours.</p></details><details><summary>Is the name really available?</summary><p>I check the .com just before I send it.<br>Buy it fast.</p></details><details><summary>Can I ask for another ending?</summary><p>Yes. Tell me: .ai, .io, .eth or .si.</p></details><details><summary>Do you check the usernames too?</summary><p>Yes, from level 3.<br>Take them fast, they can go at any time.</p></details><details><summary>How long does it take?</summary><p>Levels 3, 4 and 5 take 72 hours.</p></details><details><summary>Do you make the logo?</summary><p>No. Level 5 gives you its style and colors.<br>A designer can start from there.</p></details><details><summary>Is my idea safe with you?</summary><p>Yes. I never share it.</p></details><details><summary>Can I get a refund?</summary><p>Yes, before I send the names.<br>Not after.</p></details><details><summary>Can I use the name right away?</summary><p>Do a trademark search first.<br>An available .com doesn't mean nobody owns the name.</p></details><details><summary>Do you do trademark services?</summary><p>No. I find names.<br>For a trademark, ask a lawyer.</p></details></section>
 <section class="in" id="ready"><h2>Ready?</h2><p class="r1">Your idea needs a name.</p><button class="btn" type="button" data-go="levels">Start</button></section>
@@ -292,6 +271,7 @@ const FORM='';
 const DOOR=false;
 // One drawing per category of private names
 const THEMES={
+Identity:'<rect x="8" y="14" width="84" height="72" rx="8" fill="currentColor"/><circle cx="36" cy="42" r="13" fill="var(--a)"/><path d="M16 76c0-28 40-28 40 0z" fill="var(--a)"/><path d="M64 36h20M64 52h20M64 68h14" stroke="var(--a)" stroke-width="8"/>',
 'AI agents':'<rect x="14" y="30" width="72" height="56" rx="12" fill="currentColor"/><path d="M50 30V12" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="12" r="9" fill="var(--a)"/><circle cx="35" cy="54" r="9" fill="var(--a)"/><circle cx="65" cy="54" r="9" fill="var(--a)"/><path d="M34 74h32" stroke="var(--b)" stroke-width="6"/>',
 YouTube:'<rect x="8" y="26" width="84" height="58" rx="8" fill="currentColor"/><path d="M32 8 50 26 68 8" fill="none" stroke="currentColor" stroke-width="8"/><rect x="18" y="36" width="48" height="38" rx="4" fill="var(--a)"/><circle cx="79" cy="46" r="5" fill="var(--b)"/><circle cx="79" cy="62" r="5" fill="var(--b)"/>',
 Newsletters:'<path d="M8 18h84v64H8z" fill="currentColor"/><path d="M8 20l42 34 42-34" fill="none" stroke="var(--b)" stroke-width="8"/><circle cx="82" cy="76" r="16" fill="var(--a)"/>',
@@ -312,7 +292,6 @@ Travel:'<rect x="16" y="28" width="68" height="58" rx="8" fill="currentColor"/><
 Learning:'<path d="M50 24C38 14 22 12 6 14v64c16-2 32 0 44 10 12-10 28-12 44-10V14c-16-2-32 0-44 10z" fill="currentColor"/><path d="M50 24v64" stroke="var(--b)" stroke-width="6"/><path d="M66 14h16v36l-8-8-8 8z" fill="var(--a)"/>',
 Creators:'<rect x="6" y="20" width="88" height="62" rx="14" fill="currentColor"/><path d="M40 34v34l28-17z" fill="var(--a)"/>',
 Jobs:'<rect x="18" y="8" width="64" height="84" rx="6" fill="currentColor"/><circle cx="50" cy="34" r="13" fill="var(--a)"/><path d="M32 60h36M32 74h24" stroke="var(--b)" stroke-width="7"/>'};
-const LOOKS=[['#ffd23f','#1b1464','#ff4d6d'],['#0f3d3e','#f9f4d9','#ff9f45'],['#ff7a59','#2b0f2e','#fff1c1'],['#cdeafe','#12305c','#ff5a36'],['#4b1fae','#ffffff','#ffd23f'],['#f7efe1','#7a1f2b','#1f8a70'],['#1fae7a','#07251b','#fff3b0'],['#d61f45','#fff4e6','#ffc93c'],['#ffc2dd','#451043','#e02b50'],['#16213e','#ffd9a0','#ff6b6b'],['#d4f25a','#1c2b0a','#7a2ce0'],['#e6dcff','#2d1b69','#ff7a1a']];
 const LAB=['Easy to say','Easy to spell','Easy to remember','Clear at once','Room to grow'];
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sum=n=>n.m.reduce((a,b)=>a+b),full=n=>n.w.join(' ');
 const day=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
@@ -336,8 +315,6 @@ const has=n=>APPS.filter(([a])=>n.u&&n.u[a]),all=n=>has(n).length===APPS.length;
 const dots=r=>`<svg viewBox="0 0 ${r[0].length} ${r.length}" shape-rendering="crispEdges" aria-hidden="true"><path d="${r.flatMap((l,y)=>[...l].map((c,x)=>c==='#'?`M${x} ${y}h1v1h-1z`:'')).join('')}"/></svg>`;
 const CROSS=['##...##','.##.##.','..###..','..###..','.##.##.','##...##'];
 // Any drawing becomes pixel art: paint it, keep one point per square, let CSS enlarge it
-document.documentElement.style.setProperty('--lock',`url("data:image/svg+xml,${encodeURIComponent(dots(['..###..','.#...#.','.#...#.','#######','###.###','###.###','#######']).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#ffc83d"'))}")`);
-document.documentElement.style.setProperty('--tick',`url("data:image/svg+xml,${encodeURIComponent(dots(['......#','.....##','#...##.','##.##..','.###...','..#....']).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#0a2214"'))}")`);
 // px = the bold drawing of a name: c = its colors, g = the left half, 8 letters per row, mirrored to 16. Older names have only ic
 const pix=(cv,n)=>{if(n.px){cv.width=cv.height=16;const c=cv.getContext('2d'),g=n.px.g,top=(16-g.length)>>1;g.forEach((l,y)=>[...l,...[...l].reverse()].forEach((k,x)=>{if(n.px.c[k]){c.fillStyle=n.px.c[k];c.fillRect(x,y+top,1,1)}}));return}
 const im=new Image,N=32,S=8;im.onload=()=>{const c=cv.getContext('2d'),o=Object.assign(document.createElement('canvas'),{width:N*S,height:N*S}),g=o.getContext('2d');g.drawImage(im,S,S,(N-2)*S,(N-2)*S);const q=g.getImageData(0,0,N*S,N*S).data,d=c.createImageData(N,N),P=[n.b,n.f,n.a].map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)));
@@ -350,12 +327,8 @@ let tt=0;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on')
 const check=async n=>{const was=state[n.id];await ask(n.id);document.querySelectorAll(`[data-s="${n.id}"]`).forEach(e=>{e.textContent=status(n.id);e.classList.toggle('tk',state[n.id]==='taken')});if(!was&&first(n))lists()};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const l=e.target.closest('[data-lv]');if(l){$(l.dataset.lv).closest('details').open=true;go('levels')}});
 // ---- home
-// Names of past days are hidden: they only count in their subcategory (g, sub). One that got registered after it was shown here is listed there, crossed out, with a label
-const pubs=()=>{let sum=0;document.querySelectorAll('.pubs').forEach(box=>{const l=NAMES.filter(n=>n.g===box.dataset.k&&n.sub===box.dataset.s);sum+=+box.dataset.c+l.filter(n=>isFree(n)&&!fresh(n)).length;
- box.innerHTML=l.filter(first).map(n=>`<div class="pub off" style="${esc(css(n))}"><button class="nm" type="button" data-go="${n.id}">${full(n)}</button><button class="lb" type="button" aria-expanded="false" aria-describedby="tip-${n.id}"><i>Seen here<br>first</i></button><span class="tip" role="tooltip" id="tip-${n.id}">I showed it here on ${day(n.seen)}.<br>The .com was still available.<br>Somebody took it on ${day(reg[n.id])}.</span></div>`).join('')});
- // The page shows one total, rounded down to the last 50, so "more than" stays true
- const more=Math.floor((sum-1)/50)*50;$('ph').textContent=`More than ${more} hidden names`;$('dm').textContent=more};
-document.addEventListener('click',e=>{const b=e.target.closest('.lb');document.querySelectorAll('.lb[aria-expanded=true]').forEach(o=>o!==b&&o.setAttribute('aria-expanded',false));if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+// One total on the page: the private names and the names of past days still available, rounded down to the last 50, so "more than" stays true
+const total=()=>{const n=PRIVATE.cats.reduce((a,[,l])=>a+l.reduce((b,[,c])=>b+c,0),0)+NAMES.filter(n=>isFree(n)&&!fresh(n)).length,more=Math.floor((n-1)/50)*50;$('ph').textContent=`More than ${more} hidden names`;$('dm').textContent=more};
 const isFree=n=>state[n.id]!=='taken';
 // One name on the home page: the one marked top in names.json, else one whose username looks free too
 const pickDay=l=>l.find(n=>n.top)||l.find(all)||l[0];
@@ -367,7 +340,7 @@ const stat=n=>`<u data-s="${n.id}"${state[n.id]==='taken'?' class="tk"':''}>${st
 const title=()=>{const h=(Date.now()-Date.parse(last))/36e5,late=h>=32;$('th').textContent=!late?'Names of the day':h<58?"Yesterday's names":'Names of '+day(last);
  $('nx').textContent=FORM?'The newsletter got 6, one day early.':'The newsletter will get 6, one day early.';$('sa').textContent=late?"Get today's 6 names":'Get the newsletter'};title();setInterval(title,6e4);
 const lists=()=>{const l=NAMES.filter(fresh),d=pickDay(l);$('today').hidden=!d;if(d)l.sort((a,b)=>(b===d)-(a===d));
- $('dn').innerHTML=l.map(n=>`<button class="t day" type="button" data-go="${n.id}" style="${esc(css(n))}"><canvas width="32" height="32"></canvas><span><b>${n.w.map(w=>`<span>${esc(w)}</span>`).join(' ')}</b><small><strong>${sum(n)} / 10</strong>${state[n.id]==='taken'?stat(n):''}</small></span></button>`).join('');$('dn').querySelectorAll('canvas').forEach((c,i)=>pix(c,l[i]));pubs()};
+ $('dn').innerHTML=l.map(n=>`<button class="t day" type="button" data-go="${n.id}" style="${esc(css(n))}"><canvas width="32" height="32"></canvas><span><b>${n.w.map(w=>`<span>${esc(w)}</span>`).join(' ')}</b><small><strong>${sum(n)} / 10</strong>${state[n.id]==='taken'?stat(n):''}</small></span></button>`).join('');$('dn').querySelectorAll('canvas').forEach((c,i)=>pix(c,l[i]));total()};
 // The pop-up of one name. Its address is #name, so the back button of the phone closes it
 const pop=$('pop');let inside=false,silent=false;
 const show=n=>{pop.style.cssText=css(n);pop.innerHTML=`<button class="x" type="button" aria-label="Close">${dots(CROSS)}</button><div class="po"><h2 id="popn" style="font-family:${esc(n.lf)};font-weight:${n.lw||400}" aria-label="${esc(full(n))}">${n.w.map(w=>`<span>${esc(w)}</span>`).join('')}</h2><canvas width="32" height="32"></canvas><p>${n.s}</p></div>
@@ -384,13 +357,16 @@ pop.addEventListener('close',()=>{if(!by[location.hash.slice(1).toLowerCase()])r
 const fan=()=>{const n=pickDay(NAMES.filter(n=>isFree(n)&&fresh(n))),p=n?[n]:[];
  $('fan').innerHTML=p.map(n=>`<button class="pin" type="button" data-go="${n.id}" aria-label="${esc(full(n))}" style="${esc(css(n))}"><span>${n.w.map(w=>`<b>${esc(w)}</b>`).join('')}</span><canvas width="32" height="32"></canvas></button>`).join('');$('fan').querySelectorAll('canvas').forEach((c,i)=>pix(c,p[i]));fanfit()};
 const fanfit=()=>document.querySelectorAll('.pin').forEach(p=>{const W=p.firstChild.clientWidth;W&&p.querySelectorAll('b').forEach(b=>{b.style.fontSize='40px';b.style.fontSize=Math.min(W/b.offsetWidth*40,W*.36)+'px'})});
-// ---- private names: the visitor picks subcategories, the button copies the message and opens X
-const pick=[];const askbar=()=>{$('bar').hidden=!pick.length;$('pk').textContent=pick.length?`${pick.length} picked: ${pick.map(p=>p.split(': ')[1]).join(', ')}`:''};
-{$('pp').innerHTML='Pick your niche. 5 names for $9.';
-const az=l=>[...l].sort((a,b)=>a[0].localeCompare(b[0]));
-$('cats').innerHTML=az(PRIVATE.cats).map(([k,l],i)=>{const C=LOOKS[i%LOOKS.length];return`<details class="cat"><summary style="--b:${C[0]};--f:${C[1]};--a:${C[2]}"><svg viewBox="0 0 100 100" aria-hidden="true">${THEMES[k]}</svg><h3>${k}</h3></summary>${az(l).map(([s,c])=>`<button class="sub" type="button" aria-pressed="false" data-p="${k}: ${s}"><i></i><span>${s}</span></button><div class="pubs" data-k="${k}" data-s="${s}" data-c="${c}"></div>`).join('')}</details>`}).join('')}
-$('alln').textContent=`See all ${PRIVATE.cats.length} niches`;$('alln').onclick=()=>$('cats').classList.add('all');
-$('cats').onclick=e=>{const b=e.target.closest('.sub');if(!b)return;const i=pick.indexOf(b.dataset.p);i<0?pick.push(b.dataset.p):pick.splice(i,1);b.setAttribute('aria-pressed',i<0);askbar()};
+// ---- the 6 niches: a tap copies the $9 order with the niche in it and opens X. The precise categories stay in private.json, for my own work
+// name, examples, yellow 10 x 10 icon
+const NICHES=[['Creators & identity','you, YouTube','M0 0h10v1h-10zM0 1h1v1h-1zM9 1h1v1h-1zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h1v1h-1zM0 3h1v1h-1zM2 3h2v1h-2zM5 3h3v1h-3zM9 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM0 5h4v1h-4zM5 5h3v1h-3zM9 5h1v1h-1zM0 6h4v1h-4zM9 6h1v1h-1zM0 7h1v1h-1zM9 7h1v1h-1zM0 8h10v1h-10z'],
+['AI & apps','tools, games','M4 0h2v1h-2zM4 1h2v1h-2zM1 2h8v1h-8zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h2v1h-2zM3 4h1v1h-1zM6 4h1v1h-1zM8 4h2v1h-2zM0 5h2v1h-2zM3 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM1 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM3 7h4v1h-4zM8 7h1v1h-1zM1 8h8v1h-8zM2 9h1v1h-1zM7 9h1v1h-1z'],
+['Shops & beauty','stores, skincare','M3 0h4v1h-4zM2 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM7 2h1v1h-1zM0 3h10v1h-10zM0 4h10v1h-10zM0 5h10v1h-10zM0 6h10v1h-10zM0 7h10v1h-10zM0 8h10v1h-10zM1 9h8v1h-8z'],
+['Work & money','jobs, legal','M3 0h4v1h-4zM3 1h1v1h-1zM6 1h1v1h-1zM0 2h10v1h-10zM0 3h10v1h-10zM0 4h10v1h-10zM4 5h2v1h-2zM0 6h10v1h-10zM0 7h10v1h-10zM0 8h10v1h-10z'],
+['Food & travel','places, events','M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM7 0h2v1h-2zM0 1h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM6 1h3v1h-3zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h3v1h-3zM0 3h5v1h-5zM6 3h3v1h-3zM1 4h3v1h-3zM6 4h3v1h-3zM2 5h1v1h-1zM6 5h3v1h-3zM2 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM7 8h1v1h-1zM2 9h1v1h-1zM7 9h1v1h-1z'],
+['Home & health','family, pets','M4 0h2v1h-2zM3 1h4v1h-4zM2 2h6v1h-6zM1 3h8v1h-8zM0 4h10v1h-10zM1 5h8v1h-8zM1 6h3v1h-3zM6 6h3v1h-3zM1 7h3v1h-3zM6 7h3v1h-3zM1 8h3v1h-3zM6 8h3v1h-3z']];
+$('pp').innerHTML='Pick your niche. 5 names for $9.';
+$('cats').innerHTML=NICHES.map(([t,x,d])=>`<a class="cat ask" href="https://x.com/itsdomainer" target="_blank" rel="noopener" data-m="I would like level 2, 5 names in my niche for $9.\nMy niche: ${esc(t)}"><svg class="pi" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg><b>${esc(t)}</b><span>${x}</span><svg class="go" viewBox="0 0 5 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v1h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v-2h1v-1h1v-1h1v-1h-1v-1h-1v-1h-1z"/></svg></a>`).join('');
 {const u=document.querySelector('.mv ul');for(let i=0;i<4;i++){const c=u.cloneNode(true);c.setAttribute('aria-hidden','true');u.after(c)}} // the group again, so the loop never shows a hole
 /* an old copy saved by the browser reloads itself once when a newer page is online */
 if(location.protocol==='https:')fetch(location.pathname,{method:'HEAD',cache:'no-cache'}).then(r=>{const v=r.headers.get('last-modified');if(!v||Date.parse(v)-Date.parse(document.lastModified)<2000||sessionStorage.v===v)return;sessionStorage.v=v;return fetch(location.pathname,{cache:'reload'}).then(()=>location.reload())}).catch(()=>{});
@@ -417,7 +393,7 @@ const again=()=>{clearTimeout(w);w=setTimeout(()=>on&&!document.hidden?say():aga
 if(FORM){$('l1').disabled=false;$('l1').textContent='Get the newsletter';$('l1').onclick=()=>open(FORM,'_blank','noopener')}
 // level 3: the app goes in the message
 $('la').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('la').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('l3').dataset.m=$('l3').dataset.m.replace(/My app: .*/,'My app: '+b.textContent)};
-document.querySelectorAll('.ask').forEach(a=>a.onclick=()=>{navigator.clipboard?.writeText(`Hi! I saw usethisname.com.\n\n${a.dataset.m||`I would like level 2, 5 names in my niche for $9:\n${pick.map(p=>'- '+p).join('\n')||'- '}`}\n\nI am building: `).then(()=>toast('Message copied\nPaste it to me on X'),()=>{})});askbar();
+document.querySelectorAll('.ask').forEach(a=>a.onclick=()=>{navigator.clipboard?.writeText(`Hi! I saw usethisname.com.\n\n${a.dataset.m}\n\nI am building: `).then(()=>toast('Message copied\nPaste it to me on X'),()=>{})});
 $('up').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);$('start').scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 // ---- the address decides: a section like #levels, or a name like #roughcutfox that opens its pop-up
 const route=()=>{const h=location.hash.slice(1).toLowerCase();if(silent)return silent=false;if(by[h])return show(by[h]);if(pop.open)return pop.close();
