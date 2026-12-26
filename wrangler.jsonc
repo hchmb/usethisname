@@ -1,13 +1,9 @@
-// Cloudflare: puts the folder "site", made by build.py, online at usethisname.com
+// Cloudflare: puts the folder "site", made by build.py, online.
+// usethisname.com and www are attached in the Cloudflare dashboard (the build has no right to do it)
 {
   "name": "usethisname",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./site", "not_found_handling": "404-page" },
-  // both addresses go to the same page
-  "routes": [
-    { "pattern": "usethisname.com", "custom_domain": true },
-    { "pattern": "www.usethisname.com", "custom_domain": true }
-  ],
   "workers_dev": false,
   "preview_urls": false
 }
