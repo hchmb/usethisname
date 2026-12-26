@@ -172,6 +172,10 @@
  },
  {
   "id": "billbulldog",
+  "tk": [
+   "x",
+   "youtube"
+  ],
   "w": [
    "Bill",
    "Bulldog"
@@ -238,6 +242,11 @@
  },
  {
   "id": "oopsyouforgot",
+  "tk": [
+   "x",
+   "instagram",
+   "tiktok"
+  ],
   "w": [
    "Oops",
    "You Forgot"
@@ -269,6 +278,12 @@
  },
  {
   "id": "stillnotpaid",
+  "tk": [
+   "x",
+   "instagram",
+   "tiktok",
+   "youtube"
+  ],
   "w": [
    "Still",
    "Not",
