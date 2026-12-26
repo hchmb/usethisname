@@ -6,7 +6,7 @@ tk = apps where the username is taken for sure, like ["x"]. An app in neither u 
 top = 1: the name of the day, the only one shown on the home page (else the first one whose username looks free on the 4 apps).
 old = 1: picked before the first day online, so not shown as new.
 private.json: only how many private names wait in each category, never a name."""
-import json, os, shutil, sys, time, urllib.error, urllib.request
+import json, os, re, shutil, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
@@ -49,4 +49,19 @@ page = page.replace("/*NAMES*/", data).replace("/*PRIVATE*/", private).replace("
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 for f in ("me.png", "faces.jpg", "share.jpg", "cover.jpg", "logo.svg", "header.svg", "icon-48.png", "icon-180.png"):
     shutil.copy(os.path.join(here, f), out)
+
+# THE WALL (usethisname.com/wall). wall.json = one line per taken spot, an ad paid by the owner of the name:
+# {"spot": 4, "name": "Name.com", "price": 900, "owner": "x_username", "url": "https://sale page or empty", "since": "2027-01-05", "until": "last day"}
+# Spots 1 to 3 are the big ones. An empty list shows 10 empty spots.
+wall = json.load(open(os.path.join(here, "wall.json"), encoding="utf-8"))
+for w in wall:
+    ok = (w["spot"] in range(1, 11) and re.fullmatch(r"[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+", w["name"]) and isinstance(w["price"], int) and w["price"] > 0
+          and re.fullmatch(r"\w{1,15}", w["owner"]) and re.match(r"https://[^\s\"<>]+$|$", w.get("url", "")) and all(datetime.strptime(w[d], "%Y-%m-%d") for d in ("since", "until")))
+    if not ok:
+        raise SystemExit(f"Mistake in wall.json: {w}")
+if len({w["spot"] for w in wall}) != len(wall):
+    raise SystemExit("Two names on the same spot in wall.json")
+os.makedirs(os.path.join(out, "wall"), exist_ok=True)
+page = open(os.path.join(here, "wall.html"), encoding="utf-8").read().replace("/*WALL*/", json.dumps(wall, ensure_ascii=False).replace("</", "<\\/"))
+open(os.path.join(out, "wall", "index.html"), "w", encoding="utf-8").write(page)
 print(len(names), "names,", sum(not n.get("gone") for n in names), "still free")
