@@ -32,7 +32,33 @@
    "tiktok": "2026-12-26",
    "youtube": "2026-12-26"
   },
-  "top": 1
+  "top": 1,
+  "px": {
+   "c": {
+    "K": "#1a0f45",
+    "C": "#fff4dd",
+    "L": "#8fb8ff",
+    "A": "#ff5d3a"
+   },
+   "g": [
+    "....KK..",
+    "..KKAAKK",
+    ".KCCCAAK",
+    "KCLCCLAA",
+    "KCLCCLCA",
+    "KCLCCLCC",
+    "KCLKCLCA",
+    "KCLKCLCA",
+    "KKKKCLCC",
+    "...KCLCA",
+    "...KCLCA",
+    "...KCLCC",
+    "...KCLCA",
+    "...KCLCA",
+    "...KCLCC",
+    "...KKKKK"
+   ]
+  }
  },
  {
   "id": "roughcutfox",
@@ -66,6 +92,33 @@
    "instagram": "2026-12-26",
    "tiktok": "2026-12-26",
    "youtube": "2026-12-26"
+  },
+  "px": {
+   "c": {
+    "K": "#2a1230",
+    "O": "#f0441e",
+    "D": "#2a1230",
+    "C": "#fff4e0",
+    "W": "#ffffff"
+   },
+   "g": [
+    "KK......",
+    "KOKK....",
+    "KODOK...",
+    "KODDOKKK",
+    "KOOOOOOO",
+    "KOOOOOOO",
+    "KOKKKOOO",
+    "KOWWKKOO",
+    "KCWKKKOO",
+    "KCWKKKOO",
+    "KCCKKCOO",
+    ".KCCCCCO",
+    "..KCCCCK",
+    "...KCCCK",
+    "....KCCC",
+    ".....KKK"
+   ]
   }
  },
  {
@@ -170,6 +223,33 @@
    "instagram": "2026-12-26",
    "tiktok": "2026-12-26",
    "youtube": "2026-12-26"
+  },
+  "px": {
+   "c": {
+    "K": "#06262d",
+    "B": "#ffb52e",
+    "W": "#ffffff",
+    "S": "#c9671b",
+    "Y": "#ff5d3a"
+   },
+   "g": [
+    ".....KKK",
+    "KK...K..",
+    "KBKKKKKK",
+    "KBBBBBBB",
+    "KBKKKKBB",
+    "KKWWWWKB",
+    "KKWWKKKB",
+    "KKWWKKKY",
+    "KKWWWWKY",
+    "KBKKKKBK",
+    "KBBBBBBB",
+    "KBSSBBBB",
+    "KBSSBBBB",
+    "KBSSBBBB",
+    "KKKKKKKK",
+    "..YY...."
+   ]
   }
  },
  {

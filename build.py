@@ -8,6 +8,7 @@ old = 1: not a name of the day (picked before the first day online, or removed o
 3 names a day, from 3 different categories.
 The newsletter gets 6 names a day. The page shows 3 of them, the day after: the other 3 never come here.
 The page shows the names of the day before: today's names go in names.json only the next morning, with seen = the day they were chosen.
+px = the drawing: c = colors by letter, g = 14 to 16 rows of 8 letters, the left half, mirrored by the page. "." is empty, K the dark outline.
 private.json: only how many private names wait in each category, never a name."""
 import json, os, re, shutil, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor

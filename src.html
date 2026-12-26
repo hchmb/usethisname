@@ -201,6 +201,9 @@ u[data-s]{text-decoration:none}.t .tk{color:#ff7b7b}.t:has(.tk) canvas{filter:gr
 /* smaller cards: the date the .com was available is in the pop-up */
 #nx{margin:4px 0 9px}.t canvas{width:52px;margin:6px auto}.t>span{gap:5px;padding:7px 3px 8px}.t b{font-size:clamp(16px,4.7vw,21px)}.t strong{margin:0 auto;font-size:16px;padding:1px 6px 2px}.t .tk{display:block;margin-top:4px}#sa{margin-top:11px;min-height:42px;font-size:20px}
 @media(min-width:820px){.t{grid-template-columns:76px minmax(0,1fr)}.t canvas{width:54px;margin:auto}.t>span{flex-direction:row;align-items:center;gap:10px;padding:9px 12px}.t strong{margin:0;font-size:18px}.t small{white-space:nowrap}}
+/* bold drawings */
+.t canvas{width:64px;margin:5px auto}.po canvas{width:104px;margin:36px auto 0}.pin canvas{display:block;width:74%;margin:8px auto 2px;aspect-ratio:1;image-rendering:pixelated}
+@media(max-width:350px){.po canvas{width:86px}}@media(min-width:820px){.t canvas{width:52px;margin:auto}.po canvas{width:208px;margin:10px auto}}
 /* footer */
 footer.in{padding-block:22px 26px!important;border-top:3px solid var(--edge);background:none;text-align:left}.ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.ft img{display:block;width:150px;height:auto;opacity:.9}
 .up{white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:42px;padding:2px 12px 4px;border:0;box-shadow:inset 0 0 0 3px var(--edge);background:none;color:var(--pale);font:400 19px/1 var(--px);cursor:pointer}.up svg{width:16px;fill:var(--gold)}
@@ -316,7 +319,7 @@ const $=i=>document.getElementById(i),SEC=['quest','today','private','levels','w
 // A section of the page on screen: glide to it. Anything else: the address changes the view
 go=h=>{if(shut&&h&&!['today','why'].includes(h)&&h!==(pickDay(NAMES.filter(n=>!n.gone&&n.seen===last&&!n.old))||{}).id){$('door').firstChild.scrollIntoView({block:'center',behavior:'smooth'});return}if(SEC.includes(h)){if(location.hash.slice(1)!==h)history.pushState(null,'','#'+h);$(h).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else if(location.hash.slice(1)===h)route();else{inside=!!by[h];location.hash=h}};
 const by=Object.fromEntries(NAMES.map(n=>[n.id,n])),last=NAMES.map(n=>n.seen).sort().pop(),fresh=n=>n.seen===last&&!n.old; // old: already picked before the first day online
-const css=n=>`--b:${n.b};--f:${n.f};--a:${n.a};--lf:${n.lf};--lw:${n.lw||400}`,svg=(n,c='')=>`<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true">${n.ic}</svg>`;
+const css=n=>`--b:${n.b};--f:${n.f};--a:${n.a};--lf:${n.lf};--lw:${n.lw||400}`;
 const APPS=[['x','X','https://x.com/'],['instagram','Instagram','https://www.instagram.com/'],['tiktok','TikTok','https://www.tiktok.com/@'],['youtube','YouTube','https://www.youtube.com/@']];
 // The bonus: the same username was free too
 const has=n=>APPS.filter(([a])=>n.u&&n.u[a]),all=n=>has(n).length===APPS.length;
@@ -326,7 +329,9 @@ const CROSS=['##...##','.##.##.','..###..','..###..','.##.##.','##...##'];
 // Any drawing becomes pixel art: paint it, keep one point per square, let CSS enlarge it
 document.documentElement.style.setProperty('--lock',`url("data:image/svg+xml,${encodeURIComponent(dots(['..###..','.#...#.','.#...#.','#######','###.###','###.###','#######']).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#ffc83d"'))}")`);
 document.documentElement.style.setProperty('--tick',`url("data:image/svg+xml,${encodeURIComponent(dots(['......#','.....##','#...##.','##.##..','.###...','..#....']).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#0a2214"'))}")`);
-const pix=(cv,n)=>{const im=new Image,N=32,S=8;im.onload=()=>{const c=cv.getContext('2d'),o=Object.assign(document.createElement('canvas'),{width:N*S,height:N*S}),g=o.getContext('2d');g.drawImage(im,S,S,(N-2)*S,(N-2)*S);const q=g.getImageData(0,0,N*S,N*S).data,d=c.createImageData(N,N),P=[n.b,n.f,n.a].map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)));
+// px = the bold drawing of a name: c = its colors, g = the left half, 8 letters per row, mirrored to 16. Older names have only ic
+const pix=(cv,n)=>{if(n.px){cv.width=cv.height=16;const c=cv.getContext('2d'),g=n.px.g,top=(16-g.length)>>1;g.forEach((l,y)=>[...l,...[...l].reverse()].forEach((k,x)=>{if(n.px.c[k]){c.fillStyle=n.px.c[k];c.fillRect(x,y+top,1,1)}}));return}
+const im=new Image,N=32,S=8;im.onload=()=>{const c=cv.getContext('2d'),o=Object.assign(document.createElement('canvas'),{width:N*S,height:N*S}),g=o.getContext('2d');g.drawImage(im,S,S,(N-2)*S,(N-2)*S);const q=g.getImageData(0,0,N*S,N*S).data,d=c.createImageData(N,N),P=[n.b,n.f,n.a].map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)));
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=((y*S+4)*N*S+x*S+4)*4;if(q[k+3]<128)continue;const far=p=>(p[0]-q[k])**2+(p[1]-q[k+1])**2+(p[2]-q[k+2])**2;d.data.set([...P.reduce((a,b)=>far(b)<far(a)?b:a),255],(y*N+x)*4)}c.putImageData(d,0,0)};
  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="208" height="208" viewBox="0 0 100 100" color="${n.f}">${n.ic.replace(/var\(--b\)/g,n.b).replace(/var\(--a\)/g,n.a)}</svg>`)};
 let shut=(DOOR||/[?&]door=1/.test(location.search))&&!store('utn-door');
@@ -368,7 +373,7 @@ pop.onclick=e=>{if(e.target===pop||e.target.closest('.x,.shut'))pop.close();if(e
 pop.addEventListener('close',()=>{if(!by[location.hash.slice(1).toLowerCase()])return;if(inside){silent=true;history.back()}else history.replaceState(null,'',location.pathname+location.search)});
 // On a laptop, the poster of the day next to the offer
 const fan=()=>{const n=pickDay(NAMES.filter(n=>isFree(n)&&fresh(n))),p=n?[n]:[];
- $('fan').innerHTML=p.map(n=>`<button class="pin" type="button" data-go="${n.id}" aria-label="${esc(full(n))}" style="${esc(css(n))}"><span>${n.w.map(w=>`<b>${esc(w)}</b>`).join('')}</span>${svg(n)}</button>`).join('');fanfit()};
+ $('fan').innerHTML=p.map(n=>`<button class="pin" type="button" data-go="${n.id}" aria-label="${esc(full(n))}" style="${esc(css(n))}"><span>${n.w.map(w=>`<b>${esc(w)}</b>`).join('')}</span><canvas width="32" height="32"></canvas></button>`).join('');$('fan').querySelectorAll('canvas').forEach((c,i)=>pix(c,p[i]));fanfit()};
 const fanfit=()=>document.querySelectorAll('.pin').forEach(p=>{const W=p.firstChild.clientWidth;W&&p.querySelectorAll('b').forEach(b=>{b.style.fontSize='40px';b.style.fontSize=Math.min(W/b.offsetWidth*40,W*.36)+'px'})});
 // ---- private names: the visitor picks subcategories, the button copies the message and opens X
 const pick=[];const askbar=()=>{$('bar').hidden=!pick.length;$('pk').textContent=pick.length?`${pick.length} picked: ${pick.map(p=>p.split(': ')[1]).join(', ')}`:''};
