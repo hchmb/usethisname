@@ -3,9 +3,10 @@ Run: python3 -I build.py OUTPUT_FOLDER            (needs only Python and interne
 names.json: newest names first. seen = first day online. gone = registration date, written by this script.
 g, sub = category and subcategory the name moves into after its day, hidden (both must exist in private.json).
 tk = apps where the username is taken for sure, like ["x"]. An app in neither u nor tk shows "?".
-top = 1: the name of the day, the only one shown on the home page (else the first one whose username looks free on the 4 apps).
+top = 1: the first of the 3 cards and the poster on a laptop (else the first one whose username looks free on the 4 apps).
 old = 1: not a name of the day (picked before the first day online, or removed on 26 Dec when 9 a day became 3), so it only counts in its category.
 3 names a day, from 3 different categories.
+The page shows the names of the day before: today's names go in names.json only the next morning, with seen = the day they were chosen.
 private.json: only how many private names wait in each category, never a name."""
 import json, os, re, shutil, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
