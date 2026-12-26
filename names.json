@@ -1,5 +1,169 @@
 [
  {
+  "id": "tableforecast",
+  "w": [
+   "Table",
+   "Forecast"
+  ],
+  "g": "Food",
+  "sub": "Office lunch",
+  "k": "Restaurants",
+  "b": "#7a2331",
+  "f": "#fff1dc",
+  "a": "#f0b429",
+  "lf": "\"Archivo Black\",sans-serif",
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   0
+  ],
+  "t": "action",
+  "ic": "",
+  "s": "Know tonight before tonight.",
+  "d": "An app that tells a restaurant how many guests will come.",
+  "y": "Two known words, one new idea. The boss understands at once.",
+  "z": "It is only for restaurants.",
+  "seen": "2026-12-26",
+  "px": {
+   "c": {
+    "K": "#2c0b12",
+    "W": "#fff1dc",
+    "Y": "#f0b429",
+    "G": "#cbb9a0"
+   },
+   "g": [
+    ".....KKK",
+    "...KKYYY",
+    "..KYYYYY",
+    "..KYYYYY",
+    ".KYYYYYY",
+    ".KYYYYYY",
+    "KKKKKKKK",
+    "KWWWWWWW",
+    "KGGGGGGG",
+    "KKKKKKKK",
+    "......KW",
+    "......KW",
+    "......KW",
+    "......KW",
+    "....KKKW",
+    "....KKKK"
+   ]
+  },
+  "top": 1
+ },
+ {
+  "id": "cuttofinal",
+  "w": [
+   "Cut To",
+   "Final"
+  ],
+  "g": "Creators",
+  "sub": "Thumbnails",
+  "k": "Video editing",
+  "b": "#17171c",
+  "f": "#f5f1e8",
+  "a": "#e8503a",
+  "lf": "\"Anton\",sans-serif",
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "t": "action",
+  "ic": "",
+  "s": "From first cut to finished.",
+  "d": "An AI that finishes the edit of your video.",
+  "y": "It is the real language of video people, short and strong.",
+  "z": "Close to \"Final Cut\", the Apple software. Check it first.",
+  "seen": "2026-12-26",
+  "px": {
+   "c": {
+    "K": "#000000",
+    "W": "#f5f1e8",
+    "R": "#e8503a",
+    "G": "#8d8d98"
+   },
+   "g": [
+    "KKKKKKKK",
+    "KWWKKWWK",
+    "KWKKWWKK",
+    "KKKKKKKK",
+    "KRRRRRRR",
+    "KRRRRRRR",
+    "KRRRRRRR",
+    "KKKKKKKK",
+    "KGGGGGGG",
+    "KGGGGGGG",
+    "KGGWWWWW",
+    "KGGGGGGG",
+    "KGGWWWWW",
+    "KGGGGGGG",
+    "KGGGGGGG",
+    "KKKKKKKK"
+   ]
+  }
+ },
+ {
+  "id": "sleepinorder",
+  "w": [
+   "Sleep",
+   "In Order"
+  ],
+  "g": "Health",
+  "sub": "Sleep",
+  "k": "Sleep",
+  "b": "#23285a",
+  "f": "#eef0ff",
+  "a": "#ffd76a",
+  "lf": "\"Yeseva One\",serif",
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "t": "action",
+  "ic": "",
+  "s": "Better nights, step by step.",
+  "d": "An app that fixes your sleep hours in two weeks.",
+  "y": "Calm and serious. It could be a doctor or an app.",
+  "z": "\"In order\" can sound a little strict for the night.",
+  "seen": "2026-12-26",
+  "px": {
+   "c": {
+    "K": "#0c0f2b",
+    "W": "#eef0ff",
+    "Y": "#ffd76a",
+    "B": "#6f7bd9",
+    "D": "#4a55b0"
+   },
+   "g": [
+    "......KK",
+    ".....KYY",
+    ".....KYY",
+    "......KK",
+    "........",
+    "KK......",
+    "KBK.....",
+    "KBKKKKKK",
+    "KBKWWWWW",
+    "KBKWWWWW",
+    "KBKKKKKK",
+    "KBBBBBBB",
+    "KBDDDDDD",
+    "KBBBBBBB",
+    "KKKKKKKK",
+    "KK......"
+   ]
+  }
+ },
+ {
   "id": "pitchinpajamas",
   "w": [
    "Pitch In",
@@ -58,7 +222,8 @@
     "...KCLCC",
     "...KKKKK"
    ]
-  }
+  },
+  "old": 1
  },
  {
   "id": "roughcutfox",
@@ -119,7 +284,8 @@
     "....KCCC",
     ".....KKK"
    ]
-  }
+  },
+  "old": 1
  },
  {
   "id": "returnthehat",
@@ -250,7 +416,8 @@
     "KKKKKKKK",
     "..YY...."
    ]
-  }
+  },
+  "old": 1
  },
  {
   "id": "billbulldog",
