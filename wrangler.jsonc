@@ -3,5 +3,7 @@
   "name": "usethisname",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  // the test address, for the move only. Off as soon as the domain works
+  "workers_dev": true,
   "preview_urls": false
 }
