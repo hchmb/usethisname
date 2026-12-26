@@ -65,11 +65,11 @@ section{padding-block:0 38px}section>h2{margin-bottom:8px}section>p{margin-botto
 .t.kept::after{content:"";position:absolute;right:6px;top:6px;width:26px;height:26px;background:var(--heart) center/contain no-repeat}
 #omb{margin-top:22px}
 #cats{display:grid;gap:20px}
-@media(min-width:680px){#cats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){#cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:680px){#cats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1180px){#cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}#cats summary{padding:8px 10px;gap:8px;font-size:26px}#cats summary small{font-size:16px}#cats summary small span{display:none}#cats summary svg{width:34px;height:34px}#cats .sub{min-height:42px;font-size:16px;padding:4px 10px}}
 .cat{border:4px solid #000;box-shadow:0 0 0 4px var(--edge);background:var(--rock)}
 .cat summary::-webkit-details-marker{display:none}.cat summary::after{content:"+";width:14px}.cat[open] summary::after{content:"-"}
 .cat summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;margin:0;padding:10px 14px;background:var(--b);color:var(--f);font:400 32px/1 var(--px)}
-.cat summary svg{width:42px;height:42px;flex:none}.cat h3{font:inherit;margin:0}.cat summary small{margin-left:auto;font:700 15px/1.2 "Hanken Grotesk",sans-serif;white-space:nowrap}
+.cat summary svg{width:42px;height:42px;flex:none}.cat h3{font:inherit;margin:0}.cat summary div{flex:1}.cat em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font:600 14px/1.25 "Hanken Grotesk",sans-serif}.cat[open] em{display:none}.cat summary small{margin-left:auto;font:700 15px/1.2 "Hanken Grotesk",sans-serif;white-space:nowrap}
 .sub{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 14px;border:0;border-top:3px solid #000;background:none;color:var(--pale);font:600 17px/1.2 "Hanken Grotesk",sans-serif;text-align:left;cursor:pointer}
 .sub:hover{background:#26304e}.sub:focus-visible{outline-offset:-4px}
 .sub i{width:15px;height:18px;background:var(--lock) center/contain no-repeat}.sub b{font:400 24px/1 var(--px);color:var(--gold)}.sub span{margin-right:auto}
@@ -178,6 +178,14 @@ const CHECKED='/*CHECKED*/'; // day of the last registry check, written by build
 const PARTNER='',SHOP='https://www.namecheap.com/domains/registration/results/?domain=';
 // One drawing per category of private names
 const THEMES={
+'AI agents':'<rect x="14" y="30" width="72" height="56" rx="12" fill="currentColor"/><path d="M50 30V12" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="12" r="9" fill="var(--a)"/><circle cx="35" cy="54" r="9" fill="var(--a)"/><circle cx="65" cy="54" r="9" fill="var(--a)"/><path d="M34 74h32" stroke="var(--b)" stroke-width="6"/>',
+YouTube:'<rect x="8" y="26" width="84" height="58" rx="8" fill="currentColor"/><path d="M32 8 50 26 68 8" fill="none" stroke="currentColor" stroke-width="8"/><rect x="18" y="36" width="48" height="38" rx="4" fill="var(--a)"/><circle cx="79" cy="46" r="5" fill="var(--b)"/><circle cx="79" cy="62" r="5" fill="var(--b)"/>',
+Newsletters:'<path d="M8 18h84v64H8z" fill="currentColor"/><path d="M8 20l42 34 42-34" fill="none" stroke="var(--b)" stroke-width="8"/><circle cx="82" cy="76" r="16" fill="var(--a)"/>',
+Beauty:'<rect x="34" y="48" width="32" height="44" fill="currentColor"/><path d="M38 44V22l24-14v36z" fill="var(--a)"/><path d="M34 60h32" stroke="var(--b)" stroke-width="6"/>',
+'Real estate':'<path d="M18 10h40v82H18z" fill="currentColor"/><path d="M58 40h28v52H58z" fill="var(--a)"/><path d="M28 24h20M28 42h20M28 60h20" stroke="var(--b)" stroke-width="8"/>',
+Games:'<path d="M22 28h56c12 0 18 50 8 54-8 3-16-14-22-14H36c-6 0-14 17-22 14-10-4-4-54 8-54z" fill="currentColor"/><path d="M32 40v18M23 49h18" stroke="var(--b)" stroke-width="7"/><circle cx="66" cy="54" r="6" fill="var(--a)"/><circle cx="78" cy="43" r="6" fill="var(--a)"/>',
+Events:'<path d="M6 28h88v14a9 9 0 0 0 0 18v14H6V60a9 9 0 0 0 0-18z" fill="currentColor"/><path d="M66 28v46" stroke="var(--b)" stroke-width="6" stroke-dasharray="8 7"/><path d="M22 42h30M22 58h20" stroke="var(--a)" stroke-width="8"/>',
+Legal:'<path d="M50 10v74M26 88h48M16 24h68" stroke="currentColor" stroke-width="9"/><path d="M2 58 16 26l14 32a15 13 0 0 1-28 0zM70 58l14-32 14 32a15 13 0 0 1-28 0z" fill="var(--a)"/>',
 Work:'<rect x="12" y="32" width="76" height="52" rx="8" fill="currentColor"/><path d="M36 32V20h28v12" fill="none" stroke="currentColor" stroke-width="9"/><path d="M12 54h76" stroke="var(--b)" stroke-width="6"/><rect x="42" y="47" width="16" height="15" fill="var(--a)"/>',
 Money:'<circle cx="42" cy="56" r="34" fill="currentColor"/><circle cx="42" cy="56" r="20" fill="none" stroke="var(--b)" stroke-width="7"/><circle cx="76" cy="26" r="18" fill="var(--a)"/>',
 Food:'<path d="M8 50h84a42 38 0 0 1-84 0z" fill="currentColor"/><path d="M30 38c-8-10 8-14 0-26M50 38c-8-10 8-14 0-26M70 38c-8-10 8-14 0-26" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round"/>',
@@ -265,9 +273,9 @@ const fan=()=>{const l=NAMES.filter(n=>isFree(n)&&fresh(n)),p=[];[...l.filter(al
 const fanfit=()=>document.querySelectorAll('.pin').forEach(p=>{const W=p.firstChild.clientWidth;W&&p.querySelectorAll('b').forEach(b=>{b.style.fontSize='40px';b.style.fontSize=Math.min(W/b.offsetWidth*40,W*.36)+'px'})});
 // ---- private names: the visitor picks subcategories, the button copies the message and opens X
 const pick=[];const askbar=()=>{$('pk').textContent=pick.length?`${pick.length} picked: ${pick.map(p=>p.split(': ')[1]).join(', ')}`:'Tap what you need, then ask me.'};
-{const all=PRIVATE.cats.reduce((a,[,l])=>a+l.reduce((x,[,c])=>x+c,0),0);$('ph').textContent=all+' private names';
+{const all=PRIVATE.cats.reduce((a,[,l])=>a+l.reduce((x,[,c])=>x+c,0),0);$('ph').textContent=all+' private names in '+PRIVATE.cats.length+' categories';
 $('pp').innerHTML=`I don't show these names here. Each .com was free on ${day(PRIVATE.day)}.${PRIVATE.fresh?`<br>${PRIVATE.fresh} of them are new${PRIVATE.day===new Date().toISOString().slice(0,10)?' today':''}.`:''}`;
-$('cats').innerHTML=PRIVATE.cats.map(([k,l],i)=>{const C=LOOKS[i%LOOKS.length],t=l.reduce((a,[,c])=>a+c,0);return`<details class="cat"${innerWidth>679?' open':''}><summary style="--b:${C[0]};--f:${C[1]};--a:${C[2]}"><svg viewBox="0 0 100 100" aria-hidden="true">${THEMES[k]}</svg><h3>${k}</h3><small>${t} name${t>1?'s':''}</small></summary>${l.map(([s,c])=>`<button class="sub" type="button" aria-pressed="false" data-p="${k}: ${s}"><i></i><span>${s}</span><b>${c}</b></button>`).join('')}</details>`}).join('')}
+$('cats').innerHTML=PRIVATE.cats.map(([k,l],i)=>{const C=LOOKS[i%LOOKS.length],t=l.reduce((a,[,c])=>a+c,0);return`<details class="cat"${innerWidth>679?' open':''}><summary style="--b:${C[0]};--f:${C[1]};--a:${C[2]}"><svg viewBox="0 0 100 100" aria-hidden="true">${THEMES[k]}</svg><div><h3>${k}</h3><em>${l.map(([s])=>s).join(', ')}</em></div><small>${t}<span> names</span></small></summary>${l.map(([s,c])=>`<button class="sub" type="button" aria-pressed="false" data-p="${k}: ${s}"><i></i><span>${s}</span><b>${c}</b></button>`).join('')}</details>`}).join('')}
 $('cats').onclick=e=>{const b=e.target.closest('.sub');if(!b)return;const i=pick.indexOf(b.dataset.p);i<0?pick.push(b.dataset.p):pick.splice(i,1);b.setAttribute('aria-pressed',i<0);askbar()};
 $('pa').onclick=()=>{navigator.clipboard?.writeText(`Hi! I saw usethisname.com.\n\nI would like to see your private names for:\n${pick.map(p=>'- '+p).join('\n')||'- '}\n\nI am building: `).then(()=>toast('Message copied\nPaste it to me on X'),()=>{})};askbar();
 // ---- poster view
