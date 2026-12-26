@@ -1,0 +1,601 @@
+[
+ {
+  "id": "billbulldog",
+  "w": [
+   "Bill",
+   "Bulldog"
+  ],
+  "k": "Unpaid bills",
+  "b": "#e9e2d0",
+  "f": "#2b1d16",
+  "a": "#d8432b",
+  "lf": "\"Alfa Slab One\",serif",
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "t": "character",
+  "ic": "<path fill=\"currentColor\" d=\"M50 12c26 0 36 14 37 32 6 10 7 16 5 26-4 20-42 20-42 20S12 90 8 70c-2-10-1-16 5-26 1-18 11-32 37-32z\"/><path fill=\"var(--a)\" stroke=\"var(--b)\" stroke-width=\"4\" stroke-linejoin=\"round\" d=\"M30 12L6 16 2 40q14 0 20-10zM70 12l24 4 4 24q-14 0-20-10z\"/><circle cx=\"33\" cy=\"38\" r=\"7\" fill=\"var(--b)\"/><circle cx=\"67\" cy=\"38\" r=\"7\" fill=\"var(--b)\"/><path fill=\"var(--b)\" d=\"M50 46c14 0 32 8 32 22 0 12-14 14-32 14s-32-2-32-14c0-14 18-22 32-22z\"/><path fill=\"currentColor\" d=\"M40 48h20l-4 11H44z\"/><path d=\"M24 70q13 8 26-4 13 12 26 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><path fill=\"var(--a)\" d=\"M34 73l5 -9 5 8zM56 72l5-8 5 9z\"/>",
+  "s": "He does not let go.",
+  "d": "An AI that chases unpaid bills for you.",
+  "y": "Two words with the same first letter, and a dog everybody can draw. You know at once that he brings the money back.",
+  "z": "A billing tool called Billdogg already exists. The names are close, so check trademarks well.",
+  "seen": "2026-12-26"
+ },
+ {
+  "id": "oopsyouforgot",
+  "w": [
+   "Oops",
+   "You Forgot"
+  ],
+  "k": "Unpaid bills",
+  "b": "#ff9ecb",
+  "f": "#3b1240",
+  "a": "#ffe14d",
+  "lf": "\"Shrikhand\",serif",
+  "m": [
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "t": "action",
+  "ic": "<path fill=\"currentColor\" d=\"M8 8h60v60L46 90H8z\"/><path fill=\"var(--b)\" d=\"M68 68H46v22z\"/><path fill=\"var(--a)\" d=\"M68 68H46v22z\" opacity=\".9\"/><path d=\"M20 26h36M20 42h24\" stroke=\"var(--b)\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"28\" r=\"20\" fill=\"var(--a)\" stroke=\"var(--b)\" stroke-width=\"5\"/><path d=\"M76 17v13\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"76\" cy=\"39\" r=\"4\" fill=\"currentColor\"/>",
+  "s": "No stress. Just pay it.",
+  "d": "An AI that reminds clients about a bill in a kind way.",
+  "y": "It is never angry. The client smiles, says sorry and pays.",
+  "z": "A reminder app called Oops I Forgot already exists. Check trademarks well.",
+  "seen": "2026-12-26"
+ },
+ {
+  "id": "stillnotpaid",
+  "w": [
+   "Still",
+   "Not",
+   "Paid"
+  ],
+  "k": "Unpaid bills",
+  "b": "#c4192d",
+  "f": "#ffffff",
+  "a": "#ffd23f",
+  "lf": "\"Anton\",sans-serif",
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "t": "time",
+  "ic": "<path fill=\"currentColor\" d=\"M16 4h68v90l-11-8-12 8-11-8-11 8-12-8-11 8z\"/><path d=\"M28 22h44M28 36h28\" stroke=\"var(--b)\" stroke-width=\"7\"/><circle cx=\"50\" cy=\"60\" r=\"17\" fill=\"var(--a)\" stroke=\"var(--b)\" stroke-width=\"5\"/><path d=\"M50 50v11l8 5\" fill=\"none\" stroke=\"var(--b)\" stroke-width=\"5\" stroke-linecap=\"round\"/>",
+  "s": "Day 47. It remembers.",
+  "d": "An AI that counts the late days and writes the next reminder.",
+  "y": "It is what every freelancer says out loud. Nobody needs an explanation.",
+  "z": "It is a complaint, so the tone is negative. The app must bring good news.",
+  "seen": "2026-12-26"
+ },
+ {
+  "id": "dearlateclient",
+  "w": [
+   "Dear Late",
+   "Client"
+  ],
+  "k": "Unpaid bills",
+  "b": "#cfe3f2",
+  "f": "#1d2f52",
+  "a": "#e4572e",
+  "lf": "\"Abril Fatface\",serif",
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   0
+  ],
+  "t": "action",
+  "ic": "<path fill=\"currentColor\" d=\"M6 20h88v62H6z\"/><path d=\"M8 24l42 32 42-32\" fill=\"none\" stroke=\"var(--b)\" stroke-width=\"7\"/><circle cx=\"78\" cy=\"74\" r=\"17\" fill=\"var(--a)\" stroke=\"var(--b)\" stroke-width=\"5\"/><path d=\"M78 65v11\" stroke=\"var(--b)\" stroke-width=\"6\"/><circle cx=\"78\" cy=\"82\" r=\"3.5\" fill=\"var(--b)\"/>",
+  "s": "Polite. Every single time.",
+  "d": "An AI that writes the email you hate to send.",
+  "y": "The name is the first line of the product. You read it and you hear the whole email.",
+  "z": "It only works for late payments. Your client may see the name and feel attacked.",
+  "seen": "2026-12-26"
+ },
+ {
+  "id": "babyslept",
+  "w": [
+   "Baby",
+   "Slept"
+  ],
+  "k": "Parents",
+  "b": "#ffd9c7",
+  "f": "#3b1d4a",
+  "a": "#e8503a",
+  "lf": "\"Chango\",sans-serif",
+  "m": [
+   2,
+   1,
+   2,
+   2,
+   1
+  ],
+  "t": "action",
+  "ic": "<circle cx=\"50\" cy=\"24\" r=\"16\" fill=\"none\" stroke=\"var(--a)\" stroke-width=\"9\"/><path fill=\"currentColor\" d=\"M50 38c26 0 44 6 44 17S78 74 50 74 6 66 6 55s18-17 44-17z\"/><path fill=\"var(--a)\" d=\"M40 72h20l4 14a14 10 0 0 1-28 0z\"/><circle cx=\"26\" cy=\"56\" r=\"5\" fill=\"var(--b)\"/><circle cx=\"74\" cy=\"56\" r=\"5\" fill=\"var(--b)\"/>",
+  "s": "Say it quietly.",
+  "d": "An app that learns when your baby sleeps and plans your day around it.",
+  "y": "It is the message every parent wants to send. Two words and you feel the relief.",
+  "z": "It is a sentence in the past, so some people will expect a diary only.",
+  "seen": "2026-12-26"
+ },
+ {
+  "id": "pitchinpajamas",
+  "w": [
+   "Pitch In",
+   "Pajamas"
+  ],
+  "k": "Founders",
+  "b": "#3f2bbf",
+  "f": "#fff1d6",
+  "a": "#ff7f50",
+  "lf": "\"Bowlby One\",sans-serif",
+  "m": [
+   2,
+   1,
+   2,
+   1,
+   1
+  ],
+  "t": "action",
+  "ic": "<path fill=\"currentColor\" d=\"M30 10l20 12 20-12 24 18-12 20-10-6v52H28V42l-10 6L6 28z\"/><path d=\"M50 22v72\" stroke=\"var(--b)\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"42\" r=\"4\" fill=\"var(--a)\"/><circle cx=\"50\" cy=\"58\" r=\"4\" fill=\"var(--a)\"/><circle cx=\"50\" cy=\"74\" r=\"4\" fill=\"var(--a)\"/><path d=\"M30 10l20 12 20-12\" fill=\"none\" stroke=\"var(--a)\" stroke-width=\"6\"/>",
+  "s": "Practice at home. Win outside.",
+  "d": "An AI that plays the investor while you practice your pitch.",
+  "y": "It makes a scary moment funny. You already see yourself on the sofa.",
+  "z": "British people write \"pyjamas\". Some will type it the wrong way.",
+  "seen": "2026-12-26"
+ },
+ {
+  "id": "sockdetective",
+  "w": [
+   "Sock",
+   "Detective"
+  ],
+  "k": "Lost things",
+  "b": "#f2c230",
+  "f": "#22252e",
+  "a": "#c9302c",
+  "lf": "\"Alfa Slab One\",serif",
+  "m": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "t": "character",
+  "ic": "<path fill=\"currentColor\" d=\"M22 6h34v42l20 14a16 16 0 0 1-18 27L28 70a14 14 0 0 1-6-12z\"/><path d=\"M22 18h34\" stroke=\"var(--a)\" stroke-width=\"9\"/><circle cx=\"70\" cy=\"36\" r=\"18\" fill=\"var(--b)\" stroke=\"var(--a)\" stroke-width=\"7\"/><path d=\"M83 49l11 12\" stroke=\"var(--a)\" stroke-width=\"9\" stroke-linecap=\"round\"/>",
+  "s": "It was under the sofa.",
+  "d": "An app that remembers where you put your things.",
+  "y": "Everybody has lost a sock. You smile and you get it.",
+  "z": "It sounds like a kids story. A serious company will not buy it.",
+  "seen": "2026-12-26"
+ },
+ {
+  "id": "quietumbrella",
+  "w": [
+   "Quiet",
+   "Umbrella"
+  ],
+  "k": "Insurance",
+  "b": "#17484f",
+  "f": "#eaf6ea",
+  "a": "#ff9b71",
+  "lf": "\"Righteous\",sans-serif",
+  "m": [
+   2,
+   1,
+   2,
+   1,
+   2
+  ],
+  "t": "character",
+  "ic": "<path fill=\"currentColor\" d=\"M6 50a44 40 0 0 1 88 0q-11-10-22 0-11-10-22 0-11-10-22 0-11-10-22 0z\"/><path d=\"M50 46v34a9 9 0 0 1-18 0\" fill=\"none\" stroke=\"var(--a)\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M50 4v8\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\"/>",
+  "s": "You only notice it when it rains.",
+  "d": "An AI that watches your insurance and tells you what is missing.",
+  "y": "Protection without fear. The drawing is one line and everybody knows it.",
+  "z": "The name does not say insurance. You need the slogan at the start.",
+  "seen": "2026-12-26"
+ },
+ {
+  "id": "suitcaseowl",
+  "w": [
+   "Suitcase",
+   "Owl"
+  ],
+  "k": "Travel",
+  "b": "#0f7a8a",
+  "f": "#fff3df",
+  "a": "#ffb52e",
+  "lf": "\"Shrikhand\",serif",
+  "m": [
+   1,
+   2,
+   2,
+   2,
+   1
+  ],
+  "t": "character",
+  "ic": "<path d=\"M38 18V8h24v10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><rect x=\"8\" y=\"18\" width=\"84\" height=\"72\" rx=\"12\" fill=\"currentColor\"/><circle cx=\"34\" cy=\"46\" r=\"16\" fill=\"var(--b)\"/><circle cx=\"66\" cy=\"46\" r=\"16\" fill=\"var(--b)\"/><circle cx=\"34\" cy=\"46\" r=\"7\" fill=\"var(--a)\"/><circle cx=\"66\" cy=\"46\" r=\"7\" fill=\"var(--a)\"/><path fill=\"var(--a)\" d=\"M42 60h16l-8 14z\"/>",
+  "s": "Your charger is still on the desk.",
+  "d": "An app that makes your packing list from the trip and the weather.",
+  "y": "A wise bird that checks your bag. The owl is a free mascot.",
+  "z": "The end of \"suitcase\" and the start of \"owl\" are hard to say fast.",
+  "seen": "2026-12-26"
+ },
+ {
+  "id": "sleepbyten",
+  "w": [
+   "Sleep",
+   "By Ten"
+  ],
+  "k": "Sleep",
+  "b": "#1d2a6b",
+  "f": "#ece6ff",
+  "a": "#ffd36e",
+  "lf": "\"Righteous\",sans-serif",
+  "m": [
+   2,
+   1,
+   2,
+   2,
+   1
+  ],
+  "ic": "<path fill=\"var(--a)\" d=\"M58 6a34 34 0 1 0 26 50A30 30 0 0 1 58 6z\"/><path fill=\"currentColor\" d=\"M8 72a10 10 0 0 1 10-10h64a10 10 0 0 1 10 10v14a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z\"/><circle cx=\"82\" cy=\"20\" r=\"4\" fill=\"currentColor\"/><circle cx=\"92\" cy=\"40\" r=\"3\" fill=\"currentColor\"/>",
+  "s": "Lights out. Phone down.",
+  "d": "An app that prepares your evening so you go to bed early.",
+  "y": "The goal is in the name. You know what to do tonight.",
+  "z": "Some people will type sleepby10. Not everybody wants ten.",
+  "t": "time",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "cornerclerk",
+  "w": [
+   "Corner",
+   "Clerk"
+  ],
+  "k": "Phone calls",
+  "b": "#c5301d",
+  "f": "#fff6e6",
+  "a": "#ffcf5c",
+  "lf": "\"Yeseva One\",serif",
+  "lw": 400,
+  "m": [
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M12 70a38 38 0 0 1 76 0zM6 76h88v12H6z\"/><rect x=\"45\" y=\"20\" width=\"10\" height=\"14\" fill=\"currentColor\"/><circle cx=\"50\" cy=\"17\" r=\"9\" fill=\"var(--a)\"/><path d=\"M26 62a26 26 0 0 1 14-18\" stroke=\"var(--a)\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>",
+  "s": "Someone always answers.",
+  "d": "For an AI that takes calls and bookings.",
+  "y": "It sounds like a person you already know. It can answer calls today and do much more tomorrow.",
+  "z": "\"Clerk\" is an old word for some people. Other software uses it too, so check trademarks well.",
+  "t": "character",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "rainydayjar",
+  "w": [
+   "Rainy",
+   "Day",
+   "Jar"
+  ],
+  "k": "Savings",
+  "b": "#1c62bd",
+  "f": "#ffffff",
+  "a": "#ffd23f",
+  "lf": "\"Chango\",sans-serif",
+  "m": [
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M24 6h52v14H24zM20 26h60a8 8 0 0 1 8 8v50a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10V34a8 8 0 0 1 8-8z\"/><circle cx=\"34\" cy=\"76\" r=\"11\" fill=\"var(--a)\" stroke=\"var(--b)\" stroke-width=\"4\"/><circle cx=\"62\" cy=\"76\" r=\"11\" fill=\"var(--a)\" stroke=\"var(--b)\" stroke-width=\"4\"/><circle cx=\"49\" cy=\"55\" r=\"11\" fill=\"var(--a)\" stroke=\"var(--b)\" stroke-width=\"4\"/>",
+  "s": "Small coins for bad weather.",
+  "d": "An app that puts a little money aside for you.",
+  "y": "A jar is something you can draw, hold and fill. The logo is already there.",
+  "z": "\"Rainy day\" means hard times in English. Other countries may not get it.",
+  "t": "character",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "postbeforecoffee",
+  "w": [
+   "Post",
+   "Before",
+   "Coffee"
+  ],
+  "k": "Creators",
+  "b": "#ff5a36",
+  "f": "#2a0b04",
+  "a": "#ffe3b0",
+  "lf": "\"Dela Gothic One\",sans-serif",
+  "m": [
+   2,
+   1,
+   2,
+   2,
+   1
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M14 34h58v34a22 22 0 0 1-22 22H36a22 22 0 0 1-22-22z\"/><path d=\"M72 44h6a11 11 0 0 1 0 22h-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><path fill=\"var(--a)\" d=\"M36 48l22 13-22 13z\"/><path d=\"M30 8c-6 7 6 11 0 19M50 8c-6 7 6 11 0 19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\"/>",
+  "s": "Your day is posted. Now drink.",
+  "d": "An app that writes and plans posts for creators.",
+  "y": "It is a small daily victory. Everybody can see the scene.",
+  "z": "\"Coffee\" has double letters, so some people will write it wrong.",
+  "t": "time",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "askthesmallprint",
+  "w": [
+   "Ask The",
+   "Small",
+   "Print"
+  ],
+  "k": "Contracts",
+  "b": "#efe3c6",
+  "f": "#1c1a17",
+  "a": "#d62d20",
+  "lf": "\"Abril Fatface\",serif",
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   0
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M10 6h56v88H10z\"/><path d=\"M20 22h34M20 36h26M20 50h20M20 78h30\" stroke=\"var(--b)\" stroke-width=\"5\"/><circle cx=\"62\" cy=\"52\" r=\"22\" fill=\"var(--b)\" stroke=\"var(--a)\" stroke-width=\"8\"/><path d=\"M78 69l14 17\" stroke=\"var(--a)\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M52 52h20\" stroke=\"currentColor\" stroke-width=\"7\"/>",
+  "s": "It read the part you skipped.",
+  "d": "An AI that explains contracts in simple words.",
+  "y": "Everybody hates the small print. This name lets you talk to it.",
+  "z": "It is only about documents. It must never sound like a real lawyer.",
+  "t": "action",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "leftoverfox",
+  "w": [
+   "Leftover",
+   "Fox"
+  ],
+  "k": "Cooking",
+  "b": "#7a1f3d",
+  "f": "#ffe9c9",
+  "a": "#ff8a3d",
+  "lf": "\"Bowlby One\",sans-serif",
+  "m": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "ic": "<path fill=\"var(--a)\" d=\"M20 6l16 14h28L80 6v32L50 66 20 38z\"/><path fill=\"currentColor\" d=\"M50 66L30 44l14-4 6 10 6-10 14 4z\"/><circle cx=\"37\" cy=\"33\" r=\"4\" fill=\"var(--b)\"/><circle cx=\"63\" cy=\"33\" r=\"4\" fill=\"var(--b)\"/><path fill=\"currentColor\" d=\"M6 62h88a44 32 0 0 1-88 0z\"/><circle cx=\"50\" cy=\"62\" r=\"5\" fill=\"var(--b)\"/>",
+  "s": "Dinner is already in your fridge.",
+  "d": "An app that cooks with what you have left.",
+  "y": "A clever animal that finds food. The mascot is free.",
+  "z": "\"Leftover\" can sound a little sad. The colors must be warm.",
+  "t": "character",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "paidbysupper",
+  "w": [
+   "Paid By",
+   "Supper"
+  ],
+  "k": "Unpaid bills",
+  "b": "#0e5a45",
+  "f": "#fff3d1",
+  "a": "#ffc94a",
+  "lf": "\"Archivo Black\",sans-serif",
+  "lw": 400,
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M10 54h80a40 36 0 0 1-80 0zM34 90h32v6H34z\"/><circle cx=\"50\" cy=\"28\" r=\"22\" fill=\"var(--a)\"/><text x=\"50\" y=\"40\" text-anchor=\"middle\" font-family=\"Archivo Black,sans-serif\" font-size=\"34\" fill=\"#0e5a45\">$</text>",
+  "s": "Send it at noon. Eat in peace.",
+  "d": "For an app that chases unpaid invoices.",
+  "y": "It says the result, not the tool. Every shop owner knows the feeling of waiting for money.",
+  "z": "It is a promise, so the app must be fast. It is also only about getting paid.",
+  "t": "time",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "explainittwice",
+  "w": [
+   "Explain",
+   "It Twice"
+  ],
+  "k": "Learning",
+  "b": "#ffd23f",
+  "f": "#1b1626",
+  "a": "#e0317a",
+  "lf": "\"Shrikhand\",serif",
+  "m": [
+   1,
+   2,
+   2,
+   2,
+   1
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M6 8h58a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H30L14 66V52H6z\"/><path fill=\"var(--a)\" d=\"M36 42h50a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8v12L70 84H44a8 8 0 0 1-8-8z\"/><path d=\"M18 22h40M18 34h22\" stroke=\"var(--b)\" stroke-width=\"6\"/><path d=\"M48 57h34M48 69h22\" stroke=\"var(--b)\" stroke-width=\"6\"/>",
+  "s": "No question is too slow.",
+  "d": "A patient AI teacher for kids and adults.",
+  "y": "It takes the shame away. People love a teacher who says it again.",
+  "z": "Three words with hard sounds. Say it slowly on the phone.",
+  "t": "action",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "hiredbyspring",
+  "w": [
+   "Hired",
+   "By",
+   "Spring"
+  ],
+  "k": "Jobs",
+  "b": "#f7a8c4",
+  "f": "#3a0a26",
+  "a": "#14804a",
+  "lf": "\"Anton\",sans-serif",
+  "m": [
+   2,
+   2,
+   2,
+   2,
+   0
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M36 40v-8h28v8h22a8 8 0 0 1 8 8v38a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z\"/><path d=\"M50 40V14\" stroke=\"var(--a)\" stroke-width=\"7\"/><path fill=\"var(--a)\" d=\"M50 24C50 8 36 4 26 6c0 12 8 20 24 18zM50 18C52 6 62 2 72 4c0 10-8 16-22 14z\"/><path d=\"M6 64h88\" stroke=\"var(--b)\" stroke-width=\"5\"/><rect x=\"43\" y=\"57\" width=\"14\" height=\"15\" fill=\"var(--b)\"/>",
+  "s": "New season. New desk.",
+  "d": "An AI that helps you apply and prepare interviews.",
+  "y": "It gives hope and a date. Those two things sell.",
+  "z": "In summer the name feels late. You can only use it for jobs.",
+  "t": "time",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "thankyoufox",
+  "w": [
+   "Thank",
+   "You",
+   "Fox"
+  ],
+  "k": "Reviews",
+  "b": "#d64c0c",
+  "f": "#fffaf0",
+  "a": "#3a1608",
+  "lf": "\"Baloo 2\",sans-serif",
+  "lw": 800,
+  "m": [
+   2,
+   2,
+   2,
+   0,
+   2
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M8 10l24 16h36L92 10l-4 44-38 38-38-38z\"/><path fill=\"var(--b)\" d=\"M50 92L24 58l18-4 8 14 8-14 18 4z\" opacity=\".9\"/><circle cx=\"34\" cy=\"46\" r=\"5\" fill=\"var(--a)\"/><circle cx=\"66\" cy=\"46\" r=\"5\" fill=\"var(--a)\"/><circle cx=\"50\" cy=\"84\" r=\"6\" fill=\"var(--a)\"/>",
+  "s": "Good manners bring people back.",
+  "d": "For an app that thanks customers and asks for reviews.",
+  "y": "It makes you smile and it gives you a mascot for free. People tell their friends about a fox.",
+  "z": "The name alone does not say what the app does. You need the slogan every time.",
+  "t": "character",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "quotebylunch",
+  "w": [
+   "Quote",
+   "By",
+   "Lunch"
+  ],
+  "k": "Quotes",
+  "b": "#f4b41f",
+  "f": "#2b1803",
+  "a": "#d5421e",
+  "lf": "\"Fredoka\",sans-serif",
+  "lw": 600,
+  "m": [
+   2,
+   2,
+   1,
+   2,
+   1
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M20 10h60a12 12 0 0 1 12 12v38a12 12 0 0 1-12 12H48L26 92V72h-6A12 12 0 0 1 8 60V22a12 12 0 0 1 12-12z\"/><circle cx=\"90\" cy=\"12\" r=\"19\" fill=\"var(--b)\"/><circle cx=\"72\" cy=\"20\" r=\"9\" fill=\"var(--b)\"/><path d=\"M26 34h30M26 50h44\" stroke=\"var(--b)\" stroke-width=\"7\" stroke-linecap=\"round\"/>",
+  "s": "Price it before they call someone else.",
+  "d": "For plumbers, painters and builders who send quotes.",
+  "y": "The first quote often gets the job. This name sells speed in three words.",
+  "z": "A quote can also be a famous sentence. If you sell more than quotes one day, the name is small.",
+  "t": "time",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "tomorrowisplanned",
+  "w": [
+   "Tomorrow",
+   "Is",
+   "Planned"
+  ],
+  "k": "Planning",
+  "b": "#0d6b57",
+  "f": "#f4f7df",
+  "a": "#ff9f6b",
+  "lf": "\"Alfa Slab One\",serif",
+  "m": [
+   1,
+   2,
+   2,
+   2,
+   1
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M8 18h84v68a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z\"/><path fill=\"var(--a)\" d=\"M8 14h84v20H8z\"/><path d=\"M28 4v18M72 4v18\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 62l14 14 28-28\" fill=\"none\" stroke=\"var(--b)\" stroke-width=\"10\"/>",
+  "s": "Close the laptop. It is done.",
+  "d": "An AI that puts your next day in order.",
+  "y": "It sells the feeling at the end of the day, not a calendar.",
+  "z": "17 letters is long. The username will need a shorter version.",
+  "t": "time",
+  "seen": "2026-12-26",
+  "old": 1
+ },
+ {
+  "id": "booksbynight",
+  "w": [
+   "Books",
+   "By",
+   "Night"
+  ],
+  "k": "Bookkeeping",
+  "b": "#29276b",
+  "f": "#fbe9c8",
+  "a": "#ffb84d",
+  "lf": "\"DM Serif Display\",serif",
+  "lw": 400,
+  "m": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "ic": "<path fill=\"currentColor\" d=\"M22 8h60v72H26a8 8 0 0 0 0 10h56v6H24a14 14 0 0 1-12-14V20A12 12 0 0 1 22 8z\"/><path fill=\"var(--b)\" d=\"M62 58a20 20 0 1 1-12-34 16 16 0 0 0 12 34z\"/><circle cx=\"66\" cy=\"30\" r=\"4\" fill=\"var(--b)\"/>",
+  "s": "You close the shop. It does the books.",
+  "d": "For an AI that does the bookkeeping while you sleep.",
+  "y": "You see it at once: the shop is dark and the work is getting done.",
+  "z": "Some people will think of a bookshop. The slogan must be next to it.",
+  "t": "time",
+  "seen": "2026-12-26",
+  "old": 1
+ }
+]

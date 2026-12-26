@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Use this name</title>
+<meta name="description" content="New names with a free .com every day. Pick one or swipe.">
+<link rel="canonical" href="https://usethisname.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://usethisname.com/">
+<meta property="og:title" content="Choose your name">
+<meta property="og:description" content="New names with a free .com every day, for whatever you are building.">
+<meta property="og:image" content="https://usethisname.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@itsdomainer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316131f'/%3E%3Cpath transform='translate(4 4)' fill='%233ddc84' d='M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Jersey+20&family=Dela+Gothic+One&family=Abril+Fatface&family=Righteous&family=Chango&family=Shrikhand&family=Bowlby+One&family=Anton&family=Alfa+Slab+One&family=Archivo+Black&family=Yeseva+One&family=Fredoka:wght@600&family=DM+Serif+Display&family=Baloo+2:wght@800&display=swap">
+<style>
+:root{color-scheme:dark;--cave:#0b0d1a;--rock:#1a2138;--edge:#39466b;--gold:#ffc83d;--pale:#f6f1e3;--yes:#3ddc84;--no:#ff5d5d;--px:"Jersey 20",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--cave);color:var(--pale);font:17px/1.45 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+#app{height:100%;display:grid;grid-template:56px minmax(0,1fr)/minmax(0,1fr)}
+main{overflow-y:auto;overflow-x:hidden}
+.in{padding-inline:max(16px,calc(50vw - 560px))}
+h1,h2{font:400 1em/1 var(--px);margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,84px);color:var(--gold)}h2{font-size:clamp(34px,5vw,50px)}
+p{margin:0}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(12px,calc(50vw - 560px));background:#000}
+.top button{border:0;background:none;color:inherit;font:400 23px/1 var(--px);min-height:44px;padding:0 8px;cursor:pointer}
+.top #home{display:flex;align-items:center;gap:9px;padding:0;white-space:nowrap}
+.top img{width:34px;height:34px}
+.top nav{display:flex;gap:4px}.top [aria-current=page]{background:var(--gold);color:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 20px;border:0;background:var(--gold);color:#000;font:400 26px/1 var(--px);text-decoration:none;cursor:pointer;box-shadow:inset -4px -4px 0 #b57c00}
+.btn.alt{background:var(--rock);color:var(--pale);box-shadow:inset 0 0 0 4px var(--edge)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+/* home */
+.hero{position:relative}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1.72;object-fit:cover;object-position:48% 50%}
+@media(min-width:760px){.hero img{aspect-ratio:4;object-position:50% 80%}}
+.start{display:grid;justify-items:center;text-align:center;gap:12px;padding-block:18px 30px}
+section{padding-block:0 38px}section>h2{margin-bottom:8px}section>p{margin-bottom:16px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}}
+#new{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){#new{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:759px){#new .t:first-child:nth-last-child(odd){grid-column:1/-1}#new .t:first-child:nth-last-child(odd) canvas{width:44%;margin:4% auto}}
+.t{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:0;border:4px solid #000;box-shadow:0 0 0 4px var(--edge);background:var(--b);color:var(--f);cursor:pointer;font:400 20px/1 var(--px)}
+.t canvas{display:block;width:74%;margin:10% auto;aspect-ratio:1;image-rendering:pixelated}
+.t span{display:grid;place-items:center;background:#000;color:var(--pale);padding:7px 4px;min-height:46px;width:100%}
+#new .t{font-size:24px}#new .t small{display:block;font:600 14px/1.2 "Hanken Grotesk",sans-serif;color:#c3c9dc;margin-top:3px}
+.t:hover,.t:focus-visible{box-shadow:0 0 0 4px var(--gold)}
+.t.kept::after{content:"";position:absolute;right:6px;top:6px;width:26px;height:26px;background:var(--heart) center/contain no-repeat}
+#gone{background:#3a0f1c;padding-block:34px 38px;margin-bottom:38px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:0;padding:0;list-style:none}
+#tiles li{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 16px;align-items:center;background:var(--b);color:var(--f);border:4px solid #000;padding:16px;overflow:hidden}
+#tiles canvas{width:92px;height:92px;image-rendering:pixelated;opacity:.55}
+#tiles h3{font:var(--lw,400) 27px/1.05 var(--lf);margin:0 0 6px;overflow-wrap:anywhere}
+#tiles em{position:absolute;left:12px;top:44px;font:400 38px/1 var(--px);background:var(--no);color:#1d0606;padding:4px 12px 6px;transform:rotate(-12deg);border:4px solid #000}
+#quest{background:#4b1fae;padding-block:38px}#quest>*{max-width:640px}
+label{display:block;font-weight:700;margin-bottom:14px}
+input,textarea,select{display:block;width:100%;margin-top:6px;min-height:50px;padding:12px;border:4px solid #000;border-radius:0;background:#fff;color:#111;font:400 17px/1.4 "Hanken Grotesk",sans-serif}
+textarea{min-height:92px}
+#mine{display:grid;gap:0 12px;max-width:640px;align-items:end}@media(min-width:600px){#mine{grid-template-columns:minmax(0,1fr) auto}#mine label{margin:0}}
+footer{padding-block:24px;font-size:14px;color:#c3c9dc}footer a{color:inherit}
+/* poster card, shared by the poster view and the swipe view */
+.card{position:absolute;inset:0;overflow:hidden;border:4px solid #000;background:var(--b);color:var(--f);padding:20px 18px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.word{margin:0;font-weight:400;white-space:nowrap;text-wrap:initial}
+.word span{display:block;width:max-content}
+.art{flex:1;width:100%;min-height:0;margin:14px 0;pointer-events:none}
+.low b{display:block;font-size:21px;line-height:1.2;margin-bottom:10px}
+.chip{display:inline-block;background:var(--f);color:var(--b);font-weight:700;padding:4px 10px;margin:0 6px 8px 0}
+.chip.new{background:var(--gold);color:#000}.chip.off{background:var(--no);color:#1d0606}
+.see{border:0;background:none;color:inherit;padding:0;min-height:44px;font:700 17px/1.2 "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.stamp{position:absolute;z-index:2;top:38%;padding:4px 18px 8px;font:400 64px/1 var(--px);opacity:0;pointer-events:none;color:#10131a;border:4px solid #000}
+.stamp.y{left:18px;background:var(--yes);transform:rotate(-10deg)}.stamp.n{right:18px;background:var(--no);transform:rotate(10deg)}
+.back{position:absolute;z-index:3;inset:0;background:var(--f);color:var(--b);padding:20px 18px;overflow-y:auto;transform:translateY(101%);visibility:hidden;transition:transform .32s,visibility .32s;cursor:auto}
+.open .back{transform:none;visibility:visible}
+.back p{margin:10px 0;max-width:56ch}
+.back .btn{background:var(--b);color:var(--f);box-shadow:none}
+.lock{display:flex;align-items:center;gap:13px;font:var(--lw,400) 27px/1.05 var(--lf)}
+.lock i{flex:none;width:58px;height:58px;border-radius:22%;background:var(--b);color:var(--f);display:grid;place-items:center}.lock svg{width:66%;height:66%}
+.cols{display:flex;height:34px;border:3px solid var(--b);margin:12px 0}.cols span{flex:1}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.sc strong{grid-column:1/-1;font:400 44px/1 var(--px)}.sc i{display:flex;gap:4px}.sc u{width:34px;height:16px;border:3px solid var(--b)}.sc u.on{background:var(--b)}
+.ad{display:block;font-size:14px;margin-top:8px}
+/* views with a card */
+.play{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;overflow:hidden;padding-top:12px}
+.deck{position:relative;width:calc(100% - 24px);max-width:460px;height:100%}
+.keys{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 0 14px}
+.keys button{min-width:72px;height:64px;padding:0 14px;border:4px solid #000;display:flex;align-items:center;justify-content:center;gap:10px;color:#10131a;cursor:pointer;font:400 26px/1 var(--px);background:var(--gold);box-shadow:0 0 0 4px var(--edge)}
+.keys svg,.btn svg{height:32px;width:auto;fill:currentColor}.btn svg{height:22px}
+.keys .n{background:var(--no)}.keys .y{background:var(--yes)}.keys .q{background:var(--rock);color:var(--pale);min-width:56px;height:52px}.keys .q svg{height:22px}
+.keys button:active{transform:translateY(3px)}.keys button:disabled{opacity:.4;cursor:default}
+#swipe .card{touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .32s cubic-bezier(.2,.8,.3,1);cursor:grab}
+#swipe .card.drag{transition:none;cursor:grabbing}#swipe .card.next{transform:scale(.95) translateY(12px)}
+.side{display:none}
+@media(min-width:900px){
+#swipe{grid-template-columns:minmax(0,1fr) 420px minmax(0,1fr);gap:0 48px;padding-inline:40px}
+#swipe .deck{grid-column:2;width:100%;max-height:660px;align-self:center}#swipe .keys{grid-column:2}
+.side{display:block;grid-row:1;align-self:center}.side.l{grid-column:1;justify-self:end;max-width:360px}.side.r{grid-column:3;justify-self:start;width:100%;max-width:320px}
+.side p{margin-top:12px}.side h2{margin-bottom:12px}
+.mini{display:block;width:max-content;max-width:100%;background:var(--b);color:var(--f);font:var(--lw,400) 19px/1.1 var(--lf);padding:9px 13px;margin:0 0 8px}
+#poster .deck{max-width:1160px}#poster .card{padding:34px 40px 22px}#poster .word{width:60%}
+#poster .art{position:absolute;margin:0;right:3%;top:8%;width:36%;height:84%}#poster .low b{font-size:27px}#poster .low{max-width:56%}
+#poster .back{padding:36px 40px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-content:center}}
+/* kept */
+#kept>div{max-width:652px;margin:auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+#list li{background:var(--b);color:var(--f);border:4px solid #000;padding:14px;display:grid;gap:12px}
+#list .lock{font-size:24px}#list .lock i{background:var(--f);color:var(--b);width:50px;height:50px}#list .lock small{display:block;font:600 15px/1.3 "Hanken Grotesk",sans-serif;overflow-wrap:anywhere}
+#list .btn{background:var(--f);color:var(--b);box-shadow:none}#list .btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 3px currentColor}
+.un{font-weight:700;font-size:15px}.un div{display:flex;flex-wrap:wrap;gap:4px 18px}
+.un a,.un i{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;font-style:normal}
+#toast{position:fixed;z-index:9;left:50%;top:4px;width:max-content;max-width:calc(100% - 24px);translate:-50% 0;background:var(--yes);color:#0a2214;font:400 21px/1 var(--px);padding:5px 16px 6px;border:3px solid #000;opacity:0;transform:translateY(-60px);transition:.25s;pointer-events:none;text-align:center;white-space:pre-line;overflow-wrap:anywhere}
+#toast.on{opacity:1;transform:none}
+@media(max-height:620px){.keys{padding:8px 0}.keys button{height:54px}.keys .q{height:46px}}
+@media(prefers-reduced-motion:reduce){#swipe .card,.back,#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><button type="button" id="home" data-go=""><img src="me.png" alt="" width="34" height="34"><span>Use this name</span></button><nav><button type="button" data-go="swipe">Swipe</button><button type="button" data-go="kept" id="kc">Kept: 0</button></nav></header>
+<main id="start">
+<div class="hero"><img src="cover.jpg" width="2000" height="667" alt="Pixel art ape in a purple suit lying on gold in a cave, with three signs: find, better, names"></div>
+<div class="start in"><h1 tabindex="-1">Choose your name</h1><p>New names with a free .com, every day.<br>Each one comes with a brand.</p><button class="btn" type="button" data-go="swipe" id="sm"></button></div>
+<section class="in"><h2 id="nh"></h2><p id="np"></p><div class="grid" id="new"></div></section>
+<section class="in" id="gone"><h2>Seen here first</h2><p id="gp"></p><ul id="tiles"></ul></section>
+<section class="in" id="oldbox"><h2>Still free</h2><p>Older names nobody took yet.</p><div class="grid" id="old"></div></section>
+<section class="in"><h2>Got a name in mind?</h2><p>Type it and see it as a big poster.</p><form id="mine"><label>Your name<input id="on" maxlength="26" autocomplete="off" placeholder="Harbor Spoon"></label><div><button class="btn">Show it</button></div></form></section>
+<section class="in" id="quest"><h2>Send me on a quest</h2><p>Tell me what you are building. I look at the names you kept and I hunt in the same style.<br>Copy the message and send it to me on X, in private.</p><label>My idea<textarea id="idea" placeholder="an app that answers the phone for hair salons"></textarea></label><label>I need<select id="need"><option>A .com and the same username</option><option>Only a .com</option><option>Only a username</option></select></label><div class="row"><button class="btn" id="cp" type="button">Copy my message</button><a class="btn" href="https://x.com/itsdomainer">Open my X page</a></div></section>
+<footer class="in">I checked every .com on <span data-day></span>. Check again and do a trademark search before you launch.<span id="adf"></span><br>Names picked by <a href="https://x.com/itsdomainer">@itsdomainer</a>.</footer>
+</main>
+<main id="poster" class="play" hidden><div class="deck" id="one"></div><div class="keys"><button class="q" type="button" id="prev" aria-label="Previous name"></button><button class="y" type="button" id="keep"></button><button class="q" type="button" id="next" aria-label="Next name"></button></div></main>
+<main id="swipe" class="play" hidden>
+<div class="side l"><h1>Swipe mode</h1><p>Right arrow to keep a name.<br>Left arrow to pass.</p></div>
+<div class="deck" id="deck"></div>
+<div class="side r"><h2>Names you kept</h2><div id="side"></div></div>
+<div class="keys"><button class="n" type="button" id="no" aria-label="Pass"></button><button class="q" type="button" id="undo" aria-label="Go back one name"></button><button class="y" type="button" id="yes" aria-label="Keep"></button></div>
+</main>
+<main id="kept" hidden><div><h1 id="eh" tabindex="-1"></h1><p id="taste"></p><p id="done"><b>That is all for today.</b><br>I add new names every day. Come back tomorrow.</p><ul id="list"></ul>
+<small id="unh">Tap an app to look at the username there. No page found? It may be free. Try to take it in the app to be sure.</small>
+<div class="row"><button class="btn" type="button" id="again"></button><button class="btn alt" type="button" data-go="quest">Ask for more names</button></div></div></main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const NAMES=/*NAMES*/;
+const CHECKED='/*CHECKED*/'; // day of the last registry check, written by build.py
+// BUY BUTTONS. Without a personal link: leave PARTNER empty.
+// With one: paste it here and put {url} where the address of the shop page goes. The commission note then shows by itself.
+// Example: 'https://namecheap.pxf.io/c/123/456/789?u={url}'
+const PARTNER='',SHOP='https://www.namecheap.com/domains/registration/results/?domain=';
+const LAB=['Easy to say','Easy to spell','Easy to remember','Clear at once','Room to grow'];
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sum=n=>n.m.reduce((a,b)=>a+b),full=n=>n.w.join(' '),shop=id=>PARTNER?PARTNER.replace('{url}',encodeURIComponent(SHOP+id+'.com')):SHOP+id+'.com';
+const day=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch{return''}};
+const copy=async(b,text)=>{const old=b.dataset.t||(b.dataset.t=b.textContent);let ok=true;try{await navigator.clipboard.writeText(text)}catch{ok=false}b.textContent=ok?'Copied':'Copy did not work';setTimeout(()=>b.textContent=old,2000)};
+// Live answer of the .com registry: 404 = free, 200 = taken with its registration date
+const state={},reg={};NAMES.forEach(n=>{if(n.gone){state[n.id]='taken';reg[n.id]=n.gone}});
+const ask=async id=>{if(state[id])return;try{const r=await fetch('https://rdap.verisign.com/com/v1/domain/'+id+'.com');if(r.status===404)state[id]='free';else if(r.ok){const e=((await r.json()).events||[]).find(e=>e.eventAction==='registration');if(e)reg[id]=e.eventDate;state[id]='taken'}}catch{}};
+// "Seen here first" only when the registry date is later than the day the name appeared here
+const first=n=>n.seen&&reg[n.id]&&new Date(reg[n.id])>new Date(n.seen);
+const status=id=>state[id]==='taken'?(reg[id]?'Gone since '+day(reg[id]):'Taken'):state[id]==='free'?'Free right now':'Free on '+day(CHECKED);
+{
+const AD=PARTNER?'<small class="ad">I may earn a commission if you buy with this link.</small>':'';
+const $=i=>document.getElementById(i),go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
+const TASTE={time:'names with a moment in them, like Ten, Supper or Spring',character:'names that sound like a character',action:'names that tell people what to do'};
+const by=Object.fromEntries(NAMES.map(n=>[n.id,n])),last=NAMES.map(n=>n.seen).sort().pop(),fresh=n=>n.seen===last&&!n.old, // old: already picked before the first day online
+ isToday=last===new Date().toISOString().slice(0,10),OPEN=NAMES.filter(n=>!n.gone).map(n=>n.id);
+const css=n=>`--b:${n.b};--f:${n.f};--a:${n.a};--lf:${n.lf};--lw:${n.lw||400}`,svg=(n,c='')=>`<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true">${n.ic}</svg>`;
+const name=n=>n.own||full(n),say=n=>n.own&&!state[n.id]?'Not checked yet':status(n.id);
+const free=(n,k)=>n.u&&n.u[k]?', free '+day(n.u[k]):''; // usernames checked by hand in the app: u={x:'2026-12-27'}
+// Small pixel icons, drawn from text
+const dots=r=>`<svg viewBox="0 0 ${r[0].length} ${r.length}" shape-rendering="crispEdges" aria-hidden="true"><path d="${r.flatMap((l,y)=>[...l].map((c,x)=>c==='#'?`M${x} ${y}h1v1h-1z`:'')).join('')}"/></svg>`;
+const HEART=['.##.##.','#######','#######','.#####.','..###..','...#...'],CROSS=['##...##','.##.##.','..###..','..###..','.##.##.','##...##'],LEFT=['..#...','.##...','######','######','.##...','..#...'],RIGHT=LEFT.map(l=>[...l].reverse().join(''));
+$('no').innerHTML=dots(CROSS);$('yes').innerHTML=dots(HEART);$('undo').innerHTML=$('prev').innerHTML=dots(LEFT);$('next').innerHTML=dots(RIGHT);$('sm').innerHTML=dots(HEART)+'Play swipe mode';
+document.documentElement.style.setProperty('--heart',`url("data:image/svg+xml,${encodeURIComponent(dots(HEART).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#ff5d5d" stroke="#000" stroke-width=".35"'))}")`);
+// Any drawing becomes pixel art: paint it, keep one point per square, let CSS enlarge it
+const pix=(cv,n)=>{const im=new Image,N=32,S=8;im.onload=()=>{const c=cv.getContext('2d'),o=Object.assign(document.createElement('canvas'),{width:N*S,height:N*S}),g=o.getContext('2d');g.drawImage(im,S,S,(N-2)*S,(N-2)*S);const q=g.getImageData(0,0,N*S,N*S).data,d=c.createImageData(N,N),P=[n.b,n.f,n.a].map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)));
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=((y*S+4)*N*S+x*S+4)*4;if(q[k+3]<128)continue;const far=p=>(p[0]-q[k])**2+(p[1]-q[k+1])**2+(p[2]-q[k+2])**2;d.data.set([...P.reduce((a,b)=>far(b)<far(a)?b:a),255],(y*N+x)*4)}c.putImageData(d,0,0)};
+ im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="208" height="208" viewBox="0 0 100 100" color="${n.f}">${n.ic.replace(/var\(--b\)/g,n.b).replace(/var\(--a\)/g,n.a)}</svg>`)};
+const makeOwn=(t,c)=>{const C=[['#5b2bd0','#fff4dd','#ffd23f'],['#c8ff3d','#111111','#5b2bd0'],['#d3222a','#ffffff','#ffd23f'],['#bfe8ff','#0b2447','#ff5a36']][c%4],w=t.replace(/([a-z])([A-Z])/g,'$1 $2').split(/\s+/).filter(Boolean).slice(0,4);
+ return{own:t,id:t.toLowerCase().replace(/[^a-z0-9]/g,''),w,k:'Your name',m:0,b:C[0],f:C[1],a:C[2],lf:'"Dela Gothic One",sans-serif',s:'This is your name as a poster.',ic:`<circle cx="50" cy="50" r="46" fill="currentColor"/><circle cx="86" cy="16" r="12" fill="var(--a)"/><text x="50" y="69" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="52" fill="var(--b)">${esc([...w[0]][0].toUpperCase())}</text>`}};
+// What the visitor did is kept in their own browser only
+let S={i:0,deck:OPEN,kept:[],own:[]};
+try{const o=JSON.parse(store('utn')||'null');if(o&&Array.isArray(o.deck)){(o.own||[]).forEach((t,c)=>{const n=makeOwn(String(t),c);if(n.id&&!by[n.id])by[n.id]=n});
+ const at=Math.min(+o.i||0,o.deck.length),done=o.deck.slice(0,at).filter(d=>by[d]),next=o.deck.slice(at).filter(d=>by[d]&&!by[d].gone),add=OPEN.filter(d=>!done.includes(d)&&!next.includes(d)); // new names come next
+ S={i:done.length,deck:[...done,...add,...next],kept:(o.kept||[]).filter(d=>by[d]),own:o.own||[]}}}catch{}
+const save=()=>store('utn',JSON.stringify(S));
+const setKept=(id,yes)=>{S.kept=S.kept.filter(d=>d!==id);if(yes)S.kept.push(id);save();count()};
+const count=()=>{$('kc').textContent='Kept: '+S.kept.length;document.querySelectorAll('.t').forEach(t=>t.classList.toggle('kept',S.kept.includes(t.dataset.go)))};
+let tt=0;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)};
+const cheer=n=>toast(state[n.id]==='taken'?(first(n)?`Too late, it went on ${day(reg[n.id])}\nYou saw it here first`:`You love it but\n${n.id}.com is taken`):n.own&&!state[n.id]?`${n.own}\nis in your list`:`It's a match!\n${n.id}.com ${state[n.id]?'is free right now':'was free on '+day(CHECKED)}`);
+const check=async n=>{const was=state[n.id];await ask(n.id);document.querySelectorAll(`[data-s="${n.id}"]`).forEach(e=>{e.textContent=say(n);e.classList.toggle('off',e.classList.contains('chip')&&state[n.id]==='taken')});if(!was&&first(n))lists()};
+// ---- the poster card
+const card=(n,hint)=>{const el=document.createElement('article');el.className='card';el.style.cssText=css(n);el.dataset.id=n.id;
+ el.innerHTML=`<h2 class="word" style="font-family:${esc(n.lf)};font-weight:${n.lw||400}" aria-label="${esc(name(n))}">${n.w.map(w=>`<span>${esc(w)}</span>`).join('')}</h2>${svg(n,'art')}
+<div class="low"><b>${hint?'Swipe right to keep a name.<br>Swipe left to pass.':n.s}</b>${fresh(n)&&!n.gone?`<span class="chip new">${isToday?'New today':'New'}</span>`:''}<span class="chip">${n.k}</span><span class="chip" data-s="${n.id}">${say(n)}</span>${n.own?'':'<br><button class="see" type="button">See the brand</button>'}</div>`+
+(n.own?'':`<div class="back" inert><div><div class="lock"><i>${svg(n)}</i><span>${full(n)}</span></div><p><b>${n.s}</b><br>${n.d}</p><div class="cols"><span style="background:${n.b}"></span><span style="background:${n.f}"></span><span style="background:${n.a}"></span></div><p>${n.id}.com</p></div><div><div class="sc"><strong>${sum(n)} / 10</strong>${n.m.map((v,k)=>`<span>${LAB[k]}</span><i role="img" aria-label="${v} out of 2"><u class="${v>0?'on':''}"></u><u class="${v>1?'on':''}"></u></i>`).join('')}</div><p><b>I like it.</b> ${n.y}</p><p><b>Weak point.</b> ${n.z}</p><div class="row">${n.gone?'':`<a class="btn" href="${shop(n.id)}" target="_blank" rel="noopener${PARTNER?' sponsored':''}">Get this .com</a>`}<button class="btn shut" type="button">Back</button></div>${n.gone?'':AD}</div></div>`);
+ return el};
+const fit=el=>{const h=el.querySelector('.word'),W=h.clientWidth,H=el.clientHeight*(el.clientWidth>800?.6:.46),L=/Anton/.test(h.style.fontFamily)?1.17:/Baloo|Fredoka/.test(h.style.fontFamily)?.92:1,sp=[...h.children];if(!W)return;
+ sp.forEach(s=>{s.style.lineHeight=L;s.style.fontSize='100px'});const z=sp.map(s=>Math.min(W/s.offsetWidth*100,H*.6)),k=Math.min(1,H/(z.reduce((a,b)=>a+b)*L));sp.forEach((s,i)=>s.style.fontSize=z[i]*k+'px')};
+const flip=(el,o)=>{const b=el.querySelector('.back');if(!b)return;el.classList.toggle('open',o);b.inert=!o;el.querySelector(o?'.shut':'.see').focus({preventScroll:true})};
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&e.target.closest('.see'))flip(c,true);if(c&&e.target.closest('.shut'))flip(c,false);const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+// ---- home
+const tile=(n,sub)=>`<button class="t" type="button" data-go="${n.id}" style="${esc(css(n))}"><canvas width="32" height="32"></canvas><span><span style="all:unset">${full(n)}${sub?`<small>${n.k}</small>`:''}</span></span></button>`;
+const fill=(box,l,sub)=>{$(box).innerHTML=l.map(n=>tile(n,sub)).join('');[...$(box).children].forEach((t,i)=>pix(t.firstChild,l[i]))};
+const later=n=>{const d=Math.floor((new Date(reg[n.id])-new Date(n.seen))/864e5);return d<1?'Gone the same day':`Gone in ${d} day${d>1?'s':''}`};
+const isFree=n=>state[n.id]!=='taken',browse=()=>NAMES.filter(isFree).map(n=>n.id);
+const lists=()=>{const l=NAMES.filter(first).sort((a,b)=>reg[b.id].localeCompare(reg[a.id])),n=NAMES.filter(n=>fresh(n)&&isFree(n)),o=NAMES.filter(n=>!fresh(n)&&isFree(n));
+ $('nh').textContent=isToday?'New today':'New on '+day(last);$('np').textContent=n.length?'Tap a name to see its poster and its brand.':'All of them are gone already.';fill('new',n,1);fill('old',o);$('oldbox').hidden=!o.length;
+ $('gp').innerHTML=l.length?'These names were free on this page. Then somebody registered them.<br>The dates come from the official .com registry.':'When somebody registers a name from this page, it goes on this wall with its date.<br>No name here yet. Who goes first?';
+ $('tiles').innerHTML=l.map(n=>`<li style="${esc(css(n))}"><canvas width="32" height="32"></canvas><div><h3>${full(n)}</h3>Seen here ${day(n.seen)}<br>Registered ${day(reg[n.id])}<br><b>${later(n)}</b></div><em>Gone</em></li>`).join('');[...$('tiles').children].forEach((t,i)=>pix(t.firstChild,l[i]));count()};
+// ---- poster view
+let cur='';const poster=id=>{cur=id;const n=by[id],c=card(n);$('one').replaceChildren(c);fit(c);check(n);keepText()};
+const keepText=()=>{const k=S.kept.includes(cur);$('keep').innerHTML=dots(HEART)+(k?'Kept':'Keep');$('keep').setAttribute('aria-pressed',k)};
+const step=d=>{const l=browse(),i=l.indexOf(cur);go(l[(i<0?0:i+d+l.length)%l.length]||'')};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('keep').onclick=()=>{const k=!S.kept.includes(cur);setKept(cur,k);keepText();if(k)cheer(by[cur])};
+$('mine').onsubmit=e=>{e.preventDefault();const t=$('on').value.trim(),n=/[a-z0-9]/i.test(t)&&makeOwn(t,S.own.length);if(!n||!n.id)return $('on').focus();if(!by[n.id]){by[n.id]=n;S.own.push(t);save()}go(n.id)};
+// ---- swipe view
+const deck=$('deck'),top=()=>deck.querySelector('.card:not(.next):not(.gone)');
+const stamps=c=>{c.insertAdjacentHTML('beforeend','<span class="stamp y" aria-hidden="true">Keep</span><span class="stamp n" aria-hidden="true">Pass</span>');return c};
+const under=()=>{const n=by[S.deck[S.i+1]];if(!n)return;const c=stamps(card(n));c.classList.add('next');c.inert=true;deck.prepend(c);fit(c);check(n)};
+const side=()=>{$('undo').disabled=!S.i;$('side').innerHTML=S.kept.length?S.kept.slice(-7).map(d=>`<span class="mini" style="${esc(css(by[d]))}">${esc(name(by[d]))}</span>`).join(''):'<p>Nothing yet.<br>Take your time.</p>'};
+const draw=()=>{deck.replaceChildren();const n=by[S.deck[S.i]];if(!n)return;const c=stamps(card(n,!S.i));deck.append(c);fit(c);check(n);under();side()};
+const swipe=(yes,from=0)=>{const el=top();if(!el||$('swipe').hidden)return;const n=by[el.dataset.id];S.i++;setKept(n.id,yes);if(yes)cheer(n);
+ el.classList.add('gone');el.classList.remove('drag');el.inert=true;el.style.transform=`translate(${(yes?1:-1)*(innerWidth/2+400)}px,${from/3}px) rotate(${yes?24:-24}deg)`;el.querySelector(yes?'.y':'.n').style.opacity=1;
+ const nx=deck.querySelector('.next');if(nx){nx.classList.remove('next');nx.inert=false}under();side();setTimeout(()=>{el.remove();if(S.i>=S.deck.length&&!$('swipe').hidden)go('kept')},330)};
+let g=null;
+deck.addEventListener('pointerdown',e=>{const el=top();if(!el||!el.contains(e.target)||e.target.closest('.back,button')||e.button)return;g={el,x:e.clientX,y:e.clientY,t:e.timeStamp,dx:0,dy:0,id:e.pointerId}});
+deck.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;g.dx=e.clientX-g.x;g.dy=e.clientY-g.y;if(!g.on&&Math.abs(g.dx)>6){g.on=1;g.el.classList.add('drag');deck.setPointerCapture(g.id)}
+ if(g.on){g.el.style.transform=`translate(${g.dx}px,${g.dy/3}px) rotate(${g.dx/18}deg)`;g.el.querySelector('.y').style.opacity=Math.max(0,Math.min(1,g.dx/90));g.el.querySelector('.n').style.opacity=Math.max(0,Math.min(1,-g.dx/90))}});
+const drop=e=>{if(!g||e.pointerId!==g.id)return;const q=g;g=null;q.el.classList.remove('drag');const fast=Math.abs(q.dx)>30&&Math.abs(q.dx)/(e.timeStamp-q.t)>.5;
+ if(e.type==='pointerup'&&q.on&&(Math.abs(q.dx)>95||fast))swipe(q.dx>0,q.dy);else{q.el.style.transform='';q.el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);if(e.type==='pointerup'&&!q.on&&Math.abs(q.dy)<8)flip(q.el,true)}};
+deck.addEventListener('pointerup',drop);deck.addEventListener('pointercancel',drop);
+$('yes').onclick=()=>swipe(true);$('no').onclick=()=>swipe(false);$('undo').onclick=()=>{if(!S.i)return;S.i--;setKept(S.deck[S.i],false);draw()};
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!$('swipe').hidden){if(d)swipe(d>0);if(e.key==='Escape'&&top())flip(top(),false)}else if(!$('poster').hidden){if(d)step(d);if(e.key==='Escape')flip($('one').firstChild,false)}});
+// ---- kept view
+const taste=()=>{const r={};S.kept.forEach(d=>{const t=by[d].t;if(t)r[t]=(r[t]||0)+1});const all=t=>NAMES.filter(n=>n.t===t).length,k=Object.keys(r).filter(t=>r[t]>1).sort((a,b)=>r[b]/all(b)-r[a]/all(a)||r[b]-r[a])[0];return k?TASTE[k]:''};
+const APPS=[['x','X','https://x.com/'],['tiktok','TikTok','https://www.tiktok.com/@'],['instagram','Instagram','https://www.instagram.com/'],['youtube','YouTube','https://www.youtube.com/@']];
+const list=()=>{const k=S.kept.length,left=S.deck.length-S.i,t=taste();$('done').hidden=!!left;$('unh').hidden=!k;
+ $('eh').textContent=k?`You kept ${k} name${k>1?'s':''}`:S.i?'You kept nothing. Tough taste.':'Nothing here yet';$('taste').textContent=k?(t?'Your taste: '+t+'.':'Keep a few more and I can tell you your taste.'):'Keep the names you love. They wait for you here.';$('again').textContent=left?`Swipe, ${left} left`:'Swipe them again';
+ $('list').innerHTML=S.kept.map(d=>{const n=by[d];return`<li style="${esc(css(n))}"><div class="lock"><i style="--a:${n.a}">${svg(n)}</i><span>${esc(name(n))}<small>${n.id}.com: <span data-s="${n.id}">${say(n)}</span></small></span></div><div class="row">${state[n.id]==='taken'?'':`<a class="btn" href="${shop(n.id)}" target="_blank" rel="noopener${PARTNER?' sponsored':''}">Get this .com</a>`}<button class="btn alt" type="button" data-x="${n.id}" aria-label="Remove ${esc(name(n))}">Remove</button></div>${state[n.id]==='taken'?'':AD}<div class="un">Is the username free too?<div>${APPS.map(([a,l,u])=>a==='x'&&n.id.length>15?`<i>X: too long by ${n.id.length-15}</i>`:`<a href="${u+n.id}" target="_blank" rel="noopener">${l+free(n,a)}</a>`).join('')}</div></div></li>`}).join('');S.kept.forEach(d=>check(by[d]))};
+$('list').onclick=e=>{const b=e.target.closest('[data-x]');if(b){setKept(b.dataset.x,false);list();$('eh').focus({preventScroll:true})}};
+$('again').onclick=()=>{if(S.i>=S.deck.length){S.i=0;S.deck=[...OPEN];save()}go('swipe')};
+$('idea').value=store('utn-idea');$('idea').oninput=()=>store('utn-idea',$('idea').value);
+$('cp').onclick=e=>{const t=taste();copy(e.currentTarget,`Hi! I looked at your names.\n\nI kept: ${S.kept.map(d=>name(by[d])).join(', ')||'nothing yet'}\n${t?'My taste: '+t+'\n':''}My idea: ${$('idea').value.trim()||'[write it here]'}\nI need: ${$('need').value.replace(/^./,c=>c.toLowerCase())}\n\nCan you find me more like these?`)};
+// ---- the address decides the view: #swipe, #kept, #gone, #quest or a name like #babyslept
+const route=()=>{let h=location.hash.slice(1).toLowerCase();if(h==='swipe'&&S.i>=S.deck.length)h='kept';const v=h==='swipe'||h==='kept'?h:by[h]?'poster':'start';
+ ['start','poster','swipe','kept'].forEach(i=>$(i).hidden=i!==v);document.querySelectorAll('.top [data-go]').forEach(b=>b.dataset.go===h?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('home').removeAttribute('aria-current');
+ if(v==='swipe')draw();if(v==='kept'){list();$('kept').scrollTop=0;$('eh').focus({preventScroll:true})}if(v==='poster')poster(h);if(v==='start'){if(h==='gone'||h==='quest')$(h).scrollIntoView();else $('start').scrollTop=0}};
+document.querySelectorAll('[data-day]').forEach(e=>e.textContent=day(CHECKED));$('adf').innerHTML=PARTNER?'<br>I may earn a commission when you buy a domain with my links.':'';lists();route();addEventListener('hashchange',route);
+const refit=()=>document.querySelectorAll('.card').forEach(fit);document.fonts.ready.then(refit);document.fonts.addEventListener('loadingdone',refit);addEventListener('resize',refit);
+}
+</script>
+</body>
+</html>
