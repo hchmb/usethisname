@@ -63,16 +63,16 @@ section{padding-block:0 38px}section>h2{margin-bottom:8px}section>p{margin-botto
 .t:hover,.t:focus-visible{box-shadow:0 0 0 4px var(--gold)}
 .t i{position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;background:var(--yes);color:#000;font:400 34px/1 var(--px);border:solid #000;border-width:0 4px 4px 0}
 .t.kept::after{content:"";position:absolute;right:6px;top:6px;width:26px;height:26px;background:var(--heart) center/contain no-repeat}
-#cats{display:grid;gap:20px}
-@media(min-width:680px){#cats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1180px){#cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}#cats summary{padding:8px 10px;gap:8px;font-size:26px}#cats summary small{font-size:16px}#cats summary small span{display:none}#cats summary svg{width:34px;height:34px}#cats .sub{min-height:42px;font-size:16px;padding:4px 10px}}
+/* small boxes, an open one takes the whole line */
+#cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:14px}.cat[open]{grid-column:1/-1}.cat[open]::details-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cat .pubs{grid-column:1/-1}@media(min-width:680px){#cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cat[open]::details-content{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cat{border:4px solid #000;box-shadow:0 0 0 4px var(--edge);background:var(--rock)}
-.cat summary::-webkit-details-marker{display:none}.cat summary::after{content:"+";width:14px}.cat[open] summary::after{content:"-"}
-.cat summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;margin:0;padding:10px 14px;background:var(--b);color:var(--f);font:400 32px/1 var(--px)}
-.cat summary svg{width:42px;height:42px;flex:none}.cat h3{font:inherit;margin:0}.cat summary div{flex:1}.cat em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font:600 14px/1.25 "Hanken Grotesk",sans-serif}.cat[open] em{display:none}.cat summary small{margin-left:auto;font:700 15px/1.2 "Hanken Grotesk",sans-serif;white-space:nowrap}
-.sub{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 14px;border:0;border-top:3px solid #000;background:none;color:var(--pale);font:600 17px/1.2 "Hanken Grotesk",sans-serif;text-align:left;cursor:pointer}
+.cat summary::-webkit-details-marker{display:none}.cat summary::after{content:"+";width:14px}.cat[open] summary::after{content:"-"}@media(max-width:679px){.cat:not([open]) summary::after{content:none}#start .cat summary{gap:7px;padding-inline:8px;font-size:clamp(17px,5.8vw,25px)}#start .cat summary svg{width:28px;height:28px}#start #ph{font-size:min(34px,8vw)}}
+.cat summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;margin:0;padding:8px 10px;background:var(--b);color:var(--f);font:400 clamp(20px,6vw,25px)/1 var(--px)}
+.cat summary svg{width:32px;height:32px;flex:none}.cat h3{font:inherit;margin:0}.cat h3{flex:1;min-width:0;white-space:nowrap}
+.sub{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:5px 10px;border:0;border-top:3px solid #000;background:none;color:var(--pale);font:600 16px/1.15 "Hanken Grotesk",sans-serif;text-align:left;cursor:pointer}
 .sub:hover{background:#26304e}.sub:focus-visible{outline-offset:-4px}
-.sub i{width:15px;height:18px;background:var(--lock) center/contain no-repeat}.sub b{font:400 24px/1 var(--px);color:var(--gold)}.sub span{margin-right:auto}
-.sub[aria-pressed=true]{background:var(--yes);color:#0a2214}.sub[aria-pressed=true] b{color:inherit}.sub[aria-pressed=true] i{background:var(--tick) center/contain no-repeat}
+.sub i{flex:none;width:15px;height:18px;background:var(--lock) center/contain no-repeat}.sub span{margin-right:auto}
+.sub[aria-pressed=true]{background:var(--yes);color:#0a2214}.sub[aria-pressed=true] i{background:var(--tick) center/contain no-repeat}
 .askbar{position:sticky;z-index:3;bottom:12px;margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:#000;border:4px solid var(--gold);padding:12px 14px}
 /* a name that went, inside its subcategory */
 .pubs{border-top:3px solid #000}.pubs:empty{display:none}
@@ -306,9 +306,10 @@ document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&e.
 const tile=(n,sub)=>`<button class="t" type="button" data-go="${n.id}" style="${esc(css(n))}"><canvas width="32" height="32"></canvas>${all(n)?'<i title="No account yet on X, Instagram, TikTok and YouTube">+</i>':''}<span><span style="all:unset">${full(n)}${sub?`<small>${n.k}</small>`:''}</span></span></button>`;
 const fill=(box,l,sub)=>{$(box).innerHTML=l.map(n=>tile(n,sub)).join('');[...$(box).children].forEach((t,i)=>pix(t.firstChild,l[i]))};
 // Names of past days are hidden: they only count in their subcategory (g, sub). One that got registered after it was shown here is listed there, crossed out, with a label
-const pubs=()=>{let sum=0;document.querySelectorAll('.cat').forEach(cat=>{let t=0;cat.querySelectorAll('.pubs').forEach(box=>{const l=NAMES.filter(n=>n.g===box.dataset.k&&n.sub===box.dataset.s),c=+box.dataset.c+l.filter(n=>isFree(n)&&!fresh(n)).length;t+=c;box.previousElementSibling.querySelector('b').textContent=c;
+const pubs=()=>{let sum=0;document.querySelectorAll('.pubs').forEach(box=>{const l=NAMES.filter(n=>n.g===box.dataset.k&&n.sub===box.dataset.s);sum+=+box.dataset.c+l.filter(n=>isFree(n)&&!fresh(n)).length;
  box.innerHTML=l.filter(first).map(n=>`<div class="pub off" style="${esc(css(n))}"><button class="nm" type="button" data-go="${n.id}">${full(n)}</button><button class="lb" type="button" aria-expanded="false" aria-describedby="tip-${n.id}"><i>Seen here<br>first</i></button><span class="tip" role="tooltip" id="tip-${n.id}">I showed it here on ${day(n.seen)}.<br>The .com was still free.<br>Somebody took it on ${day(reg[n.id])}.</span></div>`).join('')});
- cat.querySelector('small').firstChild.data=t;sum+=t});$('ph').textContent=sum+' hidden names in '+PRIVATE.cats.length+' categories';$('l2').textContent=`${sum} hidden names`};
+ // The page shows one total, rounded down to the last 50, so "more than" stays true
+ const more=Math.floor((sum-1)/50)*50;$('ph').textContent=`More than ${more} hidden names`;$('l2').textContent=`${more}+ hidden names`};
 document.addEventListener('click',e=>{const b=e.target.closest('.lb');document.querySelectorAll('.lb[aria-expanded=true]').forEach(o=>o!==b&&o.setAttribute('aria-expanded',false));if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
 const isFree=n=>state[n.id]!=='taken',browse=()=>NAMES.filter(n=>isFree(n)&&fresh(n)).map(n=>n.id);
 const lists=()=>{const n=NAMES.filter(n=>fresh(n)&&isFree(n));
@@ -319,8 +320,9 @@ const fan=()=>{const l=NAMES.filter(n=>isFree(n)&&fresh(n)),p=[];[...l.filter(al
 const fanfit=()=>document.querySelectorAll('.pin').forEach(p=>{const W=p.firstChild.clientWidth;W&&p.querySelectorAll('b').forEach(b=>{b.style.fontSize='40px';b.style.fontSize=Math.min(W/b.offsetWidth*40,W*.36)+'px'})});
 // ---- private names: the visitor picks subcategories, the button copies the message and opens X
 const pick=[];const askbar=()=>{$('bar').hidden=!pick.length;$('pk').textContent=pick.length?`${pick.length} picked: ${pick.map(p=>p.startsWith('Ultra')?p:p.split(': ')[1]).join(', ')}`:''};
-{$('pp').innerHTML=`I don't show these names here.<br>Each .com was free on ${day(PRIVATE.day)}.<br>Tap what you need, then ask me.`;
-$('cats').innerHTML=PRIVATE.cats.map(([k,l],i)=>{const C=LOOKS[i%LOOKS.length],t=l.reduce((a,[,c])=>a+c,0);return`<details class="cat"${innerWidth>679?' open':''}><summary style="--b:${C[0]};--f:${C[1]};--a:${C[2]}"><svg viewBox="0 0 100 100" aria-hidden="true">${THEMES[k]}</svg><div><h3>${k}</h3><em>${l.map(([s])=>s).join(', ')}</em></div><small>${t}<span> names</span></small></summary>${l.map(([s,c])=>`<button class="sub" type="button" aria-pressed="false" data-p="${k}: ${s}"><i></i><span>${s}</span><b>${c}</b></button><div class="pubs" data-k="${k}" data-s="${s}" data-c="${c}"></div>`).join('')}</details>`}).join('')}
+{$('pp').innerHTML=`Each .com was free on ${day(PRIVATE.day)}.<br>Tap what you need, then ask me.`;
+const az=l=>[...l].sort((a,b)=>a[0].localeCompare(b[0]));
+$('cats').innerHTML=az(PRIVATE.cats).map(([k,l],i)=>{const C=LOOKS[i%LOOKS.length];return`<details class="cat"><summary style="--b:${C[0]};--f:${C[1]};--a:${C[2]}"><svg viewBox="0 0 100 100" aria-hidden="true">${THEMES[k]}</svg><h3>${k}</h3></summary>${az(l).map(([s,c])=>`<button class="sub" type="button" aria-pressed="false" data-p="${k}: ${s}"><i></i><span>${s}</span></button><div class="pubs" data-k="${k}" data-s="${s}" data-c="${c}"></div>`).join('')}</details>`}).join('')}
 // Ultra rare: .com free and no account on the 4 apps. Only the number is shown, on the level 3 card
 $('l3').textContent=`${(PRIVATE.rare||[]).reduce((a,[,c])=>a+c,0)} ultra rare names`;
 $('cats').onclick=e=>{const b=e.target.closest('.sub');if(!b)return;const i=pick.indexOf(b.dataset.p);i<0?pick.push(b.dataset.p):pick.splice(i,1);b.setAttribute('aria-pressed',i<0);askbar()};
