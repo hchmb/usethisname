@@ -13,8 +13,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--cave);color:var(--pale);font:500 16px/1.4 "Hanken Grotesk",sans-serif}
 a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 max(12px,calc(50vw - 560px));background:#000}
-.top img{display:block;width:224px;height:auto}@media(max-width:400px){.top img{width:196px}}@media(max-width:374px){.top img{width:184px}}@media(max-width:340px){.top img{width:160px}}
+.top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 max(12px,calc(50vw - 560px));background:#000}
+.top img{display:block;width:160px;height:auto}
 .btn{display:inline-block;border:0;background:var(--gold);color:#17120a;font:400 22px/1 var(--px);padding:9px 15px 12px 13px;box-shadow:inset -4px -4px 0 #b57b00;cursor:pointer;white-space:nowrap}.btn:active{transform:translateY(3px)}
 main{max-width:640px;margin:auto;padding-bottom:28px}
 h1{font:400 clamp(58px,17vw,92px)/.95 var(--px);color:var(--gold);text-shadow:4px 4px 0 #7a4b00;text-align:center;margin:18px 0 0}
@@ -37,11 +37,13 @@ h1{font:400 clamp(58px,17vw,92px)/.95 var(--px);color:var(--gold);text-shadow:4p
 #rows .free{background:none;box-shadow:none;border:3px dashed var(--gold);margin:0;padding:6px 8px 6px 10px}#rows .free .rk{grid-row:1}#rows .free b{color:var(--gold);font-size:25px}#rows .free .btn{font-size:20px;padding:8px 13px 11px 11px}
 .note{text-align:center;font-size:13.5px;color:#a9adc2;margin:18px 16px 0}
 #toast{position:fixed;z-index:9;left:50%;top:4px;width:max-content;max-width:calc(100% - 24px);translate:-50% 0;background:var(--yes);color:#0a2214;font:400 21px/1.05 var(--px);padding:5px 16px 7px;border:3px solid #000;text-align:center;white-space:pre-line;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
-#rows i{font-style:normal}@media(max-width:340px){#rows i{display:none}#rows .free b{font-size:21px}#big .ow{font-size:10.5px}.top .btn{font-size:18px;padding-inline:8px 10px}#sort button{font-size:17px}#big{gap:5px;padding-inline:8px}#big .go{font-size:17px}}
+#rows i{font-style:normal}@media(max-width:340px){#rows i{display:none}#rows .free b{font-size:21px}#big .ow{font-size:10.5px}#sort button{font-size:17px}#big{gap:5px;padding-inline:8px}#big .go{font-size:17px}}
+.top .btn.btn{position:relative;display:flex;align-items:center;min-height:0;height:30px;padding:0 8px 2px!important;border:1.5px solid var(--gold);background:none;box-shadow:none;color:var(--gold);font-size:17px!important;line-height:1}.top .btn.btn::after{content:"";position:absolute;inset:-9px -10px}
+@media(hover:hover){.top .btn.btn:hover{background:var(--gold);color:#17120a}}.top .btn.btn:active{background:var(--gold);color:#17120a;transform:none}
 </style>
 </head>
 <body>
-<header class="top"><a href="../"><img src="../header.svg?v=6" alt="Use this name" width="224" height="42"></a><a class="btn" href="../">Back home</a></header>
+<header class="top"><a href="../"><img src="../header.svg?v=6" alt="Use this name" width="160" height="30"></a><a class="btn" href="../">Back home</a></header>
 <main>
 <h1>The Wall</h1>
 <p class="sub">Names for sale by their owners</p>
