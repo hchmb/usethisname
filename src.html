@@ -49,10 +49,7 @@ p{margin:0}
 .pin b{display:block;font-family:var(--lf);font-weight:var(--lw,400);line-height:1;white-space:nowrap;width:max-content}
 .pin svg{width:100%;height:46%}.pin:nth-child(1){transform:rotate(-4deg)}.pin:nth-child(3){transform:rotate(4deg)}.pin:nth-child(2){transform:translateY(-8px)}
 .nt{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:12px}
-.pv{background:var(--rock);border:4px solid #000;box-shadow:0 0 0 4px var(--edge);padding:22px 18px;display:grid;gap:22px;align-items:center}.pv p{margin:12px 0 18px}
-#private{scroll-margin-top:16px}
-.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.doors i{aspect-ratio:.72;background:#000 var(--lock) center/44% no-repeat;border:4px solid var(--edge)}
-@media(min-width:760px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;padding-block:52px}.pv{grid-template-columns:1fr 1fr;padding:32px}#fan{align-items:center}.pin{padding:13px}}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;padding-block:52px}#fan{align-items:center}.pin{padding:13px}}
 section{padding-block:0 38px}section>h2{margin-bottom:8px}section>p{margin-bottom:16px;max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}}
@@ -66,14 +63,18 @@ section{padding-block:0 38px}section>h2{margin-bottom:8px}section>p{margin-botto
 .t:hover,.t:focus-visible{box-shadow:0 0 0 4px var(--gold)}
 .t i{position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;background:var(--yes);color:#000;font:400 34px/1 var(--px);border:solid #000;border-width:0 4px 4px 0}
 .t.kept::after{content:"";position:absolute;right:6px;top:6px;width:26px;height:26px;background:var(--heart) center/contain no-repeat}
-#more,#omore{display:grid;gap:22px;margin-top:30px}
-@media(min-width:760px){#more,#omore{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}}
-#more h3,#omore h3{font:400 30px/1 var(--px);margin:0 0 10px;color:var(--gold)}#omb{margin-top:22px}
-.signs{display:flex;flex-wrap:wrap;gap:12px}
-.sign{position:relative;border:4px solid #000;box-shadow:0 0 0 3px var(--edge);background:var(--b);color:var(--f);min-height:50px;padding:8px 14px;font:var(--lw,400) 20px/1.1 var(--lf);cursor:pointer}
-.sign:hover,.sign:focus-visible{box-shadow:0 0 0 3px var(--gold)}
-.sign i{display:inline-block;margin-left:9px;padding:0 6px 2px;background:var(--yes);color:#000;font:400 24px/1 var(--px);vertical-align:-1px}
-.sign.kept{box-shadow:0 0 0 3px var(--no)}
+#omb{margin-top:22px}
+#cats{display:grid;gap:20px}
+@media(min-width:680px){#cats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){#cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cat{border:4px solid #000;box-shadow:0 0 0 4px var(--edge);background:var(--rock)}
+.cat summary::-webkit-details-marker{display:none}.cat summary::after{content:"+";width:14px}.cat[open] summary::after{content:"-"}
+.cat summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;margin:0;padding:10px 14px;background:var(--b);color:var(--f);font:400 32px/1 var(--px)}
+.cat summary svg{width:42px;height:42px;flex:none}.cat h3{font:inherit;margin:0}.cat summary small{margin-left:auto;font:700 15px/1.2 "Hanken Grotesk",sans-serif;white-space:nowrap}
+.sub{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 14px;border:0;border-top:3px solid #000;background:none;color:var(--pale);font:600 17px/1.2 "Hanken Grotesk",sans-serif;text-align:left;cursor:pointer}
+.sub:hover{background:#26304e}.sub:focus-visible{outline-offset:-4px}
+.sub i{width:15px;height:18px;background:var(--lock) center/contain no-repeat}.sub b{font:400 24px/1 var(--px);color:var(--gold)}.sub span{margin-right:auto}
+.sub[aria-pressed=true]{background:var(--yes);color:#0a2214}.sub[aria-pressed=true] b{color:inherit}.sub[aria-pressed=true] i{background:var(--tick) center/contain no-repeat}
+.askbar{position:sticky;z-index:3;bottom:12px;margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:#000;border:4px solid var(--gold);padding:12px 14px}
 #gone{background:#3a0f1c;padding-block:34px 38px;margin-bottom:38px}
 #tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:0;padding:0;list-style:none}
 #tiles li{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 16px;align-items:center;background:var(--b);color:var(--f);border:4px solid #000;padding:16px;overflow:hidden}
@@ -146,11 +147,11 @@ footer{padding-block:24px;font-size:14px;color:#c3c9dc}footer a{color:inherit}
 <header class="top"><button type="button" id="home" data-go=""><img src="me.png" alt="" width="34" height="34"><span>Use this name</span></button><nav><button type="button" data-go="swipe">Swipe</button><button type="button" data-go="kept" id="kc">Kept: 0</button></nav></header>
 <main id="start">
 <div class="hero in"><div class="offer"><div class="face"><img src="me.png" alt="" width="60" height="60"><span>@itsdomainer</span></div><h1 tabindex="-1">I help AI businesses find the right name and branding</h1><p>Tell me what you are building.<br>I find the name, the .com and the look.</p><div class="row"><a class="btn dark" href="https://x.com/itsdomainer" target="_blank" rel="noopener">Message me on X</a><button class="btn line" type="button" data-go="names">See today's names</button></div></div><div id="fan"></div></div>
-<section class="in" id="names"><div class="nt"><h2 id="nh"></h2><button class="btn" type="button" data-go="swipe" id="sm"></button></div><p id="np"></p><div class="grid" id="new"></div><div id="more"></div></section>
+<section class="in" id="names"><div class="nt"><h2 id="nh"></h2><button class="btn" type="button" data-go="swipe" id="sm"></button></div><p id="np"></p><div class="grid" id="new"></div></section>
+<section class="in" id="private"><h2 id="ph"></h2><p id="pp"></p><div id="cats"></div><div class="askbar"><span id="pk"></span><a class="btn" id="pa" href="https://x.com/itsdomainer" target="_blank" rel="noopener">Ask me on X</a></div></section>
 <section class="in" id="gone"><h2>Seen here first</h2><p id="gp"></p><ul id="tiles"></ul></section>
-<section class="in" id="oldbox"><h2>Still free</h2><p>Older names nobody took yet.</p><div class="grid" id="old"></div><div id="omore"></div><button class="btn alt" type="button" id="omb" hidden></button></section>
+<section class="in" id="oldbox"><h2>Still free</h2><p>Older names nobody took yet.</p><div class="grid" id="old"></div><button class="btn alt" type="button" id="omb" hidden></button></section>
 <section class="in"><h2>Got a name in mind?</h2><p>Type it and see it as a big poster.</p><form id="mine"><label>Your name<input id="on" maxlength="26" autocomplete="off" placeholder="Harbor Spoon"></label><div><button class="btn">Show it</button></div></form></section>
-<section class="in" id="private"><div class="pv"><div><h2>Private names</h2><p>Some names never go on this page.<br>I show them in private, to people who are building something.</p><a class="btn" href="https://x.com/itsdomainer" target="_blank" rel="noopener">Ask me on X</a></div><div class="doors" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></section>
 <section class="in" id="quest"><h2>Send me on a quest</h2><p>Tell me what you are building. I look at the names you kept and I hunt in the same style.<br>Copy the message and send it to me on X, in private.</p><label>My idea<textarea id="idea" placeholder="an app that answers the phone for hair salons"></textarea></label><label>I need<select id="need"><option>A .com and the same username</option><option>Only a .com</option><option>Only a username</option></select></label><div class="row"><button class="btn" id="cp" type="button">Copy my message</button><a class="btn" href="https://x.com/itsdomainer">Open my X page</a></div></section>
 <footer class="in">I checked every .com on <span data-day></span>. Check again and do a trademark search before you launch.<span id="adf"></span><br>Names picked by <a href="https://x.com/itsdomainer">@itsdomainer</a>.</footer>
 </main>
@@ -168,12 +169,14 @@ footer{padding-block:24px;font-size:14px;color:#c3c9dc}footer a{color:inherit}
 <div id="toast" role="status"></div>
 <script>
 const NAMES=/*NAMES*/;
+// Private names: only the numbers are here, never a name.
+const PRIVATE=/*PRIVATE*/;
 const CHECKED='/*CHECKED*/'; // day of the last registry check, written by build.py
 // BUY BUTTONS. Without a personal link: leave PARTNER empty.
 // With one: paste it here and put {url} where the address of the shop page goes. The commission note then shows by itself.
 // Example: 'https://namecheap.pxf.io/c/123/456/789?u={url}'
 const PARTNER='',SHOP='https://www.namecheap.com/domains/registration/results/?domain=';
-// SIMPLE NAMES (lite:1 in names.json) have no drawing, colors or score of their own: the icon comes from the theme (k), colors and font from the name
+// One drawing per category of private names
 const THEMES={
 Work:'<rect x="12" y="32" width="76" height="52" rx="8" fill="currentColor"/><path d="M36 32V20h28v12" fill="none" stroke="currentColor" stroke-width="9"/><path d="M12 54h76" stroke="var(--b)" stroke-width="6"/><rect x="42" y="47" width="16" height="15" fill="var(--a)"/>',
 Money:'<circle cx="42" cy="56" r="34" fill="currentColor"/><circle cx="42" cy="56" r="20" fill="none" stroke="var(--b)" stroke-width="7"/><circle cx="76" cy="26" r="18" fill="var(--a)"/>',
@@ -187,9 +190,7 @@ Travel:'<rect x="16" y="28" width="68" height="58" rx="8" fill="currentColor"/><
 Learning:'<path d="M50 24C38 14 22 12 6 14v64c16-2 32 0 44 10 12-10 28-12 44-10V14c-16-2-32 0-44 10z" fill="currentColor"/><path d="M50 24v64" stroke="var(--b)" stroke-width="6"/><path d="M66 14h16v36l-8-8-8 8z" fill="var(--a)"/>',
 Creators:'<rect x="6" y="20" width="88" height="62" rx="14" fill="currentColor"/><path d="M40 34v34l28-17z" fill="var(--a)"/>',
 Jobs:'<rect x="18" y="8" width="64" height="84" rx="6" fill="currentColor"/><circle cx="50" cy="34" r="13" fill="var(--a)"/><path d="M32 60h36M32 74h24" stroke="var(--b)" stroke-width="7"/>'};
-const LOOKS=[['#ffd23f','#1b1464','#ff4d6d'],['#0f3d3e','#f9f4d9','#ff9f45'],['#ff7a59','#2b0f2e','#fff1c1'],['#cdeafe','#12305c','#ff5a36'],['#4b1fae','#ffffff','#ffd23f'],['#f7efe1','#7a1f2b','#1f8a70'],['#1fae7a','#07251b','#fff3b0'],['#d61f45','#fff4e6','#ffc93c'],['#ffc2dd','#451043','#e02b50'],['#16213e','#ffd9a0','#ff6b6b'],['#d4f25a','#1c2b0a','#7a2ce0'],['#e6dcff','#2d1b69','#ff7a1a']],
- FACES=[['"Dela Gothic One",sans-serif'],['"Alfa Slab One",serif'],['"Shrikhand",serif'],['"Righteous",sans-serif'],['"Bowlby One",sans-serif'],['"Abril Fatface",serif'],['"Chango",sans-serif'],['"Archivo Black",sans-serif'],['"Yeseva One",serif'],['"Baloo 2",sans-serif',800]];
-NAMES.forEach(n=>{if(!n.lite)return;let h=7;for(const c of n.id)h=(h*31+c.charCodeAt(0))%99991;const L=LOOKS[h%LOOKS.length],F=FACES[(h>>4)%FACES.length];n.b=L[0];n.f=L[1];n.a=L[2];n.lf=F[0];n.lw=F[1];n.ic=THEMES[n.k]});
+const LOOKS=[['#ffd23f','#1b1464','#ff4d6d'],['#0f3d3e','#f9f4d9','#ff9f45'],['#ff7a59','#2b0f2e','#fff1c1'],['#cdeafe','#12305c','#ff5a36'],['#4b1fae','#ffffff','#ffd23f'],['#f7efe1','#7a1f2b','#1f8a70'],['#1fae7a','#07251b','#fff3b0'],['#d61f45','#fff4e6','#ffc93c'],['#ffc2dd','#451043','#e02b50'],['#16213e','#ffd9a0','#ff6b6b'],['#d4f25a','#1c2b0a','#7a2ce0'],['#e6dcff','#2d1b69','#ff7a1a']];
 const LAB=['Easy to say','Easy to spell','Easy to remember','Clear at once','Room to grow'];
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sum=n=>n.m.reduce((a,b)=>a+b),full=n=>n.w.join(' '),shop=id=>PARTNER?PARTNER.replace('{url}',encodeURIComponent(SHOP+id+'.com')):SHOP+id+'.com';
 const day=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
@@ -220,6 +221,7 @@ $('no').innerHTML=dots(CROSS);$('yes').innerHTML=dots(HEART);$('undo').innerHTML
 document.documentElement.style.setProperty('--heart',`url("data:image/svg+xml,${encodeURIComponent(dots(HEART).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#ff5d5d" stroke="#000" stroke-width=".35"'))}")`);
 // Any drawing becomes pixel art: paint it, keep one point per square, let CSS enlarge it
 document.documentElement.style.setProperty('--lock',`url("data:image/svg+xml,${encodeURIComponent(dots(['..###..','.#...#.','.#...#.','#######','###.###','###.###','#######']).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#ffc83d"'))}")`);
+document.documentElement.style.setProperty('--tick',`url("data:image/svg+xml,${encodeURIComponent(dots(['......#','.....##','#...##.','##.##..','.###...','..#....']).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#0a2214"'))}")`);
 const pix=(cv,n)=>{const im=new Image,N=32,S=8;im.onload=()=>{const c=cv.getContext('2d'),o=Object.assign(document.createElement('canvas'),{width:N*S,height:N*S}),g=o.getContext('2d');g.drawImage(im,S,S,(N-2)*S,(N-2)*S);const q=g.getImageData(0,0,N*S,N*S).data,d=c.createImageData(N,N),P=[n.b,n.f,n.a].map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)));
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=((y*S+4)*N*S+x*S+4)*4;if(q[k+3]<128)continue;const far=p=>(p[0]-q[k])**2+(p[1]-q[k+1])**2+(p[2]-q[k+2])**2;d.data.set([...P.reduce((a,b)=>far(b)<far(a)?b:a),255],(y*N+x)*4)}c.putImageData(d,0,0)};
  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="208" height="208" viewBox="0 0 100 100" color="${n.f}">${n.ic.replace(/var\(--b\)/g,n.b).replace(/var\(--a\)/g,n.a)}</svg>`)};
@@ -232,15 +234,15 @@ try{const o=JSON.parse(store('utn')||'null');if(o&&Array.isArray(o.deck)){(o.own
  S={i:done.length,deck:[...done,...add,...next],kept:(o.kept||[]).filter(d=>by[d]),own:o.own||[]}}}catch{}
 const save=()=>store('utn',JSON.stringify(S));
 const setKept=(id,yes)=>{S.kept=S.kept.filter(d=>d!==id);if(yes)S.kept.push(id);save();count()};
-const count=()=>{$('kc').textContent='Kept: '+S.kept.length;document.querySelectorAll('.t,.sign').forEach(t=>t.classList.toggle('kept',S.kept.includes(t.dataset.go)))};
+const count=()=>{$('kc').textContent='Kept: '+S.kept.length;document.querySelectorAll('.t').forEach(t=>t.classList.toggle('kept',S.kept.includes(t.dataset.go)))};
 let tt=0;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)};
 const cheer=n=>toast(state[n.id]==='taken'?(first(n)?`Too late, it went on ${day(reg[n.id])}\nYou saw it here first`:`You love it but\n${n.id}.com is taken`):n.own&&!state[n.id]?`${n.own}\nis in your list`:`It's a match!\n${n.id}.com ${state[n.id]?'is free right now':'was free on '+day(CHECKED)}`);
 const check=async n=>{const was=state[n.id];await ask(n.id);document.querySelectorAll(`[data-s="${n.id}"]`).forEach(e=>{e.textContent=say(n);e.classList.toggle('off',e.classList.contains('chip')&&state[n.id]==='taken')});if(!was&&first(n))lists()};
 // ---- the poster card
 const card=(n,hint)=>{const el=document.createElement('article');el.className='card';el.style.cssText=css(n);el.dataset.id=n.id;
  el.innerHTML=`<h2 class="word" style="font-family:${esc(n.lf)};font-weight:${n.lw||400}" aria-label="${esc(name(n))}">${n.w.map(w=>`<span>${esc(w)}</span>`).join('')}</h2>${svg(n,'art')}
-<div class="low"><b>${hint?'Swipe right to keep a name.<br>Swipe left to pass.':n.s||n.d}</b>${fresh(n)&&!n.gone?`<span class="chip new">${isToday?'New today':'New'}</span>`:''}<span class="chip">${n.k}</span><span class="chip" data-s="${n.id}">${say(n)}</span>${plus(n)&&!n.gone?`<span class="chip plus">${plus(n)}</span>`:''}${n.own?'':`<br><button class="see" type="button">${n.lite?'See more':'See the brand'}</button>`}</div>`+
-(n.own?'':`<div class="back" inert><div><div class="lock"><i>${svg(n)}</i><span>${full(n)}</span></div><p>${n.s?`<b>${n.s}</b><br>`:''}${n.d}</p><div class="cols"><span style="background:${n.b}"></span><span style="background:${n.f}"></span><span style="background:${n.a}"></span></div><p>${n.id}.com</p></div><div>${n.lite?'':`<div class="sc"><strong>${sum(n)} / 10${all(n)?' + bonus':''}</strong>${n.m.map((v,k)=>`<span>${LAB[k]}</span><i role="img" aria-label="${v} out of 2"><u class="${v>0?'on':''}"></u><u class="${v>1?'on':''}"></u></i>`).join('')}</div>`}${plus(n)?`<p><b>Bonus.</b> No account named ${n.id} on ${has(n).map(a=>a[1]).join(', ')} on ${day(has(n).map(a=>n.u[a[0]]).sort()[0])}. Try to take it in the app to be sure.</p>`:''}${n.lite?'':`<p><b>I like it.</b> ${n.y}</p><p><b>Weak point.</b> ${n.z}</p>`}<div class="row">${n.gone?'':`<a class="btn" href="${shop(n.id)}" target="_blank" rel="noopener${PARTNER?' sponsored':''}">Get this .com</a>`}<button class="btn shut" type="button">Back</button></div>${n.gone?'':AD}</div></div>`);
+<div class="low"><b>${hint?'Swipe right to keep a name.<br>Swipe left to pass.':n.s}</b>${fresh(n)&&!n.gone?`<span class="chip new">${isToday?'New today':'New'}</span>`:''}<span class="chip">${n.k}</span><span class="chip" data-s="${n.id}">${say(n)}</span>${plus(n)&&!n.gone?`<span class="chip plus">${plus(n)}</span>`:''}${n.own?'':`<br><button class="see" type="button">See the brand</button>`}</div>`+
+(n.own?'':`<div class="back" inert><div><div class="lock"><i>${svg(n)}</i><span>${full(n)}</span></div><p><b>${n.s}</b><br>${n.d}</p><div class="cols"><span style="background:${n.b}"></span><span style="background:${n.f}"></span><span style="background:${n.a}"></span></div><p>${n.id}.com</p></div><div><div class="sc"><strong>${sum(n)} / 10${all(n)?' + bonus':''}</strong>${n.m.map((v,k)=>`<span>${LAB[k]}</span><i role="img" aria-label="${v} out of 2"><u class="${v>0?'on':''}"></u><u class="${v>1?'on':''}"></u></i>`).join('')}</div>${plus(n)?`<p><b>Bonus.</b> No account named ${n.id} on ${has(n).map(a=>a[1]).join(', ')} on ${day(has(n).map(a=>n.u[a[0]]).sort()[0])}. Try to take it in the app to be sure.</p>`:''}<p><b>I like it.</b> ${n.y}</p><p><b>Weak point.</b> ${n.z}</p><div class="row">${n.gone?'':`<a class="btn" href="${shop(n.id)}" target="_blank" rel="noopener${PARTNER?' sponsored':''}">Get this .com</a>`}<button class="btn shut" type="button">Back</button></div>${n.gone?'':AD}</div></div>`);
  return el};
 const fit=el=>{const h=el.querySelector('.word'),W=h.clientWidth,H=el.clientHeight*(el.clientWidth>800?.6:.46),L=/Anton/.test(h.style.fontFamily)?1.17:/Baloo|Fredoka/.test(h.style.fontFamily)?.92:1,sp=[...h.children];if(!W)return;
  sp.forEach(s=>{s.style.lineHeight=L;s.style.fontSize='100px'});const z=sp.map(s=>Math.min(W/s.offsetWidth*100,H*.6)),k=Math.min(1,H/(z.reduce((a,b)=>a+b)*L));sp.forEach((s,i)=>s.style.fontSize=z[i]*k+'px')};
@@ -249,20 +251,25 @@ document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&e.
 // ---- home
 const tile=(n,sub)=>`<button class="t" type="button" data-go="${n.id}" style="${esc(css(n))}"><canvas width="32" height="32"></canvas>${all(n)?'<i title="No account yet on X, Instagram, TikTok and YouTube">+</i>':''}<span><span style="all:unset">${full(n)}${sub?`<small>${n.k}</small>`:''}</span></span></button>`;
 const fill=(box,l,sub)=>{$(box).innerHTML=l.map(n=>tile(n,sub)).join('');[...$(box).children].forEach((t,i)=>pix(t.firstChild,l[i]))};
-// Simple names: one row of signs per theme
-const signs=(box,l)=>{const g={};l.forEach(n=>(g[n.k]=g[n.k]||[]).push(n));$(box).innerHTML=Object.keys(g).map(k=>`<div><h3>${k}</h3><div class="signs">${g[k].map(n=>`<button class="sign" type="button" data-go="${n.id}" style="${esc(css(n))}">${full(n)}${all(n)?'<i title="No account yet on X, Instagram, TikTok and YouTube">+</i>':''}</button>`).join('')}</div></div>`).join('')};
-let allOld=false;const OLDMAX=50;
+let allOld=false;
 const later=n=>{const d=Math.floor((new Date(reg[n.id])-new Date(n.seen))/864e5);return d<1?'Gone the same day':`Gone in ${d} day${d>1?'s':''}`};
 const isFree=n=>state[n.id]!=='taken',browse=()=>NAMES.filter(isFree).map(n=>n.id);
 const lists=()=>{const l=NAMES.filter(first).sort((a,b)=>reg[b.id].localeCompare(reg[a.id])),n=NAMES.filter(n=>fresh(n)&&isFree(n)),o=NAMES.filter(n=>!fresh(n)&&isFree(n));
- $('nh').textContent=(n.length?n.length+' new names ':'New names ')+(isToday?'today':'on '+day(last));$('np').innerHTML=n.length?'Tap a name to see its poster and its brand.'+(NAMES.some(all)?'<br>A green + means I found no account with this username on X, Instagram, TikTok and YouTube.':''):'All of them are gone already.';fill('new',n.filter(n=>!n.lite),1);signs('more',n.filter(n=>n.lite));fill('old',o.filter(n=>!n.lite).slice(0,allOld?1e4:36));const ol=o.filter(n=>n.lite);signs('omore',allOld?ol:ol.slice(0,OLDMAX));$('omb').hidden=allOld||o.length-ol.length<=36&&ol.length<=OLDMAX;$('omb').textContent=`Show all ${o.length} names`;$('oldbox').hidden=!o.length;
+ $('nh').textContent=(n.length?n.length+' new names ':'New names ')+(isToday?'today':'on '+day(last));$('np').innerHTML=n.length?'Tap a name to see its poster and its brand.'+(NAMES.some(all)?'<br>A green + means I found no account with this username on X, Instagram, TikTok and YouTube.':''):'All of them are gone already.';fill('new',n,1);fill('old',allOld?o:o.slice(0,36));$('omb').hidden=allOld||o.length<=36;$('omb').textContent=`Show all ${o.length} names`;$('oldbox').hidden=!o.length;
  $('gp').innerHTML=l.length?'These names were free on this page. Then somebody registered them.<br>The dates come from the official .com registry.':'When somebody registers a name from this page, it goes on this wall with its date.<br>No name here yet. Who goes first?';
  $('tiles').innerHTML=l.map(n=>`<li style="${esc(css(n))}"><canvas width="32" height="32"></canvas><div><h3>${full(n)}</h3>Seen here ${day(n.seen)}<br>Registered ${day(reg[n.id])}<br><b>${later(n)}</b></div><em>Gone</em></li>`).join('');[...$('tiles').children].forEach((t,i)=>pix(t.firstChild,l[i]));count()};
 $('omb').onclick=()=>{allOld=true;lists()};
 // Three of today's names next to the offer
-const fan=()=>{const l=NAMES.filter(n=>isFree(n)&&fresh(n)),g=[l.filter(n=>!n.lite&&all(n)),l.filter(n=>n.lite&&all(n)),l],p=[];const add=(b,k)=>{const n=b.filter(n=>!p.includes(n)&&!p.some(q=>q.b===n.b))[k||0];if(n)p.push(n)};add(g[0]);add(g[1]);add(g[1]);while(p.length<3&&l.length>p.length)p.push(l.find(n=>!p.includes(n)));
+const fan=()=>{const l=NAMES.filter(n=>isFree(n)&&fresh(n)),p=[];[...l.filter(all),...l].forEach(n=>{if(p.length<3&&!p.some(q=>q.b===n.b||q===n))p.push(n)});
  $('fan').innerHTML=p.map(n=>`<button class="pin" type="button" data-go="${n.id}" aria-label="${esc(full(n))}" style="${esc(css(n))}"><span>${n.w.map(w=>`<b>${esc(w)}</b>`).join('')}</span>${svg(n)}</button>`).join('');fanfit()};
 const fanfit=()=>document.querySelectorAll('.pin').forEach(p=>{const W=p.firstChild.clientWidth;W&&p.querySelectorAll('b').forEach(b=>{b.style.fontSize='40px';b.style.fontSize=Math.min(W/b.offsetWidth*40,W*.36)+'px'})});
+// ---- private names: the visitor picks subcategories, the button copies the message and opens X
+const pick=[];const askbar=()=>{$('pk').textContent=pick.length?`${pick.length} picked: ${pick.map(p=>p.split(': ')[1]).join(', ')}`:'Tap what you need, then ask me.'};
+{const all=PRIVATE.cats.reduce((a,[,l])=>a+l.reduce((x,[,c])=>x+c,0),0);$('ph').textContent=all+' private names';
+$('pp').innerHTML=`I don't show these names here. Each .com was free on ${day(PRIVATE.day)}.${PRIVATE.fresh?`<br>${PRIVATE.fresh} of them are new${PRIVATE.day===new Date().toISOString().slice(0,10)?' today':''}.`:''}`;
+$('cats').innerHTML=PRIVATE.cats.map(([k,l],i)=>{const C=LOOKS[i%LOOKS.length],t=l.reduce((a,[,c])=>a+c,0);return`<details class="cat"${innerWidth>679?' open':''}><summary style="--b:${C[0]};--f:${C[1]};--a:${C[2]}"><svg viewBox="0 0 100 100" aria-hidden="true">${THEMES[k]}</svg><h3>${k}</h3><small>${t} name${t>1?'s':''}</small></summary>${l.map(([s,c])=>`<button class="sub" type="button" aria-pressed="false" data-p="${k}: ${s}"><i></i><span>${s}</span><b>${c}</b></button>`).join('')}</details>`}).join('')}
+$('cats').onclick=e=>{const b=e.target.closest('.sub');if(!b)return;const i=pick.indexOf(b.dataset.p);i<0?pick.push(b.dataset.p):pick.splice(i,1);b.setAttribute('aria-pressed',i<0);askbar()};
+$('pa').onclick=()=>{navigator.clipboard?.writeText(`Hi! I saw usethisname.com.\n\nI would like to see your private names for:\n${pick.map(p=>'- '+p).join('\n')||'- '}\n\nI am building: `).then(()=>toast('Message copied\nPaste it to me on X'),()=>{})};askbar();
 // ---- poster view
 let cur='';const poster=id=>{cur=id;const n=by[id],c=card(n);$('one').replaceChildren(c);fit(c);check(n);keepText()};
 const keepText=()=>{const k=S.kept.includes(cur);$('keep').innerHTML=dots(HEART)+(k?'Kept':'Keep');$('keep').setAttribute('aria-pressed',k)};

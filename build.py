@@ -2,7 +2,7 @@
 Run: python3 -I build.py OUTPUT_FOLDER            (needs only Python and internet)
 names.json: newest names first. seen = first day online. gone = registration date, written by this script.
 old = 1: picked before the first day online, so not shown as new.
-lite = 1: simple name, only id, w, k (one of THEMES in src.html), t, s, d, seen, u. Its icon, colors and font come from src.html."""
+private.json: only how many private names wait in each category, never a name."""
 import json, os, shutil, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -37,7 +37,8 @@ out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 data = json.dumps(names, ensure_ascii=False).replace("</script", "<\\/script")
 page = open(os.path.join(here, "src.html"), encoding="utf-8").read()
-page = page.replace("/*NAMES*/", data).replace("/*CHECKED*/", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+private = open(os.path.join(here, "private.json"), encoding="utf-8").read()
+page = page.replace("/*NAMES*/", data).replace("/*PRIVATE*/", private).replace("/*CHECKED*/", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 for f in ("me.png", "share.jpg", "cover.jpg"):
     shutil.copy(os.path.join(here, f), out)
