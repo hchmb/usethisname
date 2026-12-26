@@ -98,7 +98,7 @@ section{padding-block:0 38px}section>h2{margin-bottom:8px}section>p{margin-botto
 .hero.in{margin-bottom:0}.mq{display:flex;align-items:center;gap:16px;background:#000;margin-bottom:12px;height:42px;overflow:hidden}.mq b{flex:none;font-size:16px}
 .mv{flex:1;min-width:0;display:flex;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 24px,#000 calc(100% - 24px),#0000);mask:linear-gradient(90deg,#0000,#000 24px,#000 calc(100% - 24px),#0000)}
 .mv ul{flex:none;display:flex;align-items:center;margin:0;padding:0;list-style:none;animation:mv 28s linear infinite}.mv li{display:flex;align-items:center;gap:8px;margin-right:34px;font-weight:700;font-size:17px;white-space:nowrap}.mv .ext{font:400 26px/1 var(--px);color:var(--gold)}.mv svg{width:20px;height:20px;fill:currentColor}
-.mv:hover ul{animation-play-state:paused}@keyframes mv{to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.mv{overflow-x:auto}.mv ul{animation:none}.mv ul+ul{display:none}}
+@keyframes mv{to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.mv{overflow-x:auto}.mv ul{animation:none}.mv ul+ul{display:none}}
 @media(max-width:679px){.hero.in{position:relative;padding-block:9px 10px}.mq{height:36px;margin-bottom:8px}#start #levels h2{font-size:24px}#start #levels{padding-bottom:22px}#start .lv{gap:9px;margin-top:6px}#start .lv ul{line-height:1.27;margin-top:3px}}
 .offer .ask1{font:400 24px/1 var(--px);margin:0 0 2px}@media(max-width:679px){#start .hero .ask1{font-size:clamp(19px,5.6vw,24px);margin:0 0 3px}}
 /* the ape says the headline: pixel speech bubble, its tail points at him */
@@ -419,12 +419,17 @@ $('cats').onclick=e=>{const b=e.target.closest('.sub');if(!b)return;const i=pick
 /* an old copy saved by the browser reloads itself once when a newer page is online */
 if(location.protocol==='https:')fetch(location.pathname,{method:'HEAD',cache:'no-cache'}).then(r=>{const v=r.headers.get('last-modified');if(!v||Date.parse(v)-Date.parse(document.lastModified)<2000||sessionStorage.v===v)return;sessionStorage.v=v;return fetch(location.pathname,{cache:'reload'}).then(()=>location.reload())}).catch(()=>{});
 {const t=$('tw');let x=0,stop=false,seen=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(t);
-['pointerenter','touchstart','focusin'].forEach(e=>t.addEventListener(e,()=>stop=true,{passive:true}));t.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')stop=false});t.addEventListener('focusout',()=>stop=false);let w;t.addEventListener('touchend',()=>{clearTimeout(w);w=setTimeout(()=>stop=false,4000)});
+/* It never stops by itself. Only a sideways swipe moves it by hand, then it goes on. Keyboard focus pauses it */
+let sx=0,sy=0,hand=false,was=-1,still=0;const free=()=>stop=t.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
+t.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+t.addEventListener('touchmove',e=>{const dx=Math.abs(e.touches[0].clientX-sx),dy=Math.abs(e.touches[0].clientY-sy);if(dx>8&&dx>dy)hand=drag=true},{passive:true});
+let drag=false;['touchend','touchcancel'].forEach(e=>t.addEventListener(e,()=>{drag=false},{passive:true}));
+t.addEventListener('focusin',free);t.addEventListener('focusout',()=>stop=false);['pageshow','focus'].forEach(e=>addEventListener(e,free));document.addEventListener('visibilitychange',()=>{drag=hand=false;free()});
 /* endless: the card that leaves on one side comes back on the other */
 const q=[...t.querySelectorAll('li')],W=q[1].offsetLeft-q[0].offsetLeft;let hi=0,lo=0;const next=()=>{const c=q.shift();c.style.order=++hi;q.push(c)},back=()=>{const c=q.pop();c.style.order=--lo;q.unshift(c)};
 const wrap=()=>{let v=x;while(v>=2*W){next();v-=W}while(v<W/2){back();v+=W}if(v!==x)t.scrollLeft=x=v};back();t.scrollLeft=x=W;
-t.addEventListener('scrollend',()=>{if(stop){x=t.scrollLeft;wrap()}});
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(stop||!seen){x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(hand){const p=t.scrollLeft;still=p===was?still+1:0;was=p;x=p;if(!drag&&still>1){hand=false;wrap()}return} /* after a swipe: wait until the row has finished sliding */
+ if(stop||!seen){x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30)}
 // ---- alive: the bubble writes itself, then again after 5 seconds while it is on screen (or on a tap on the character), the names pop when they come on screen
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,T=h.textContent;let k=0,w=0,on=true;h.setAttribute('aria-label',T);
 const again=()=>{clearTimeout(w);w=setTimeout(()=>on&&!document.hidden?say():again(),5000)},say=()=>{clearInterval(k);clearTimeout(w);let i=0;h.innerHTML='<span></span><span style="visibility:hidden"></span>';h.lastChild.textContent=T;o.classList.add('talk');k=setInterval(()=>{i++;h.firstChild.textContent=T.slice(0,i);h.lastChild.textContent=T.slice(i);if(i>=T.length){clearInterval(k);o.classList.remove('talk');again()}},45)};say();new IntersectionObserver(e=>on=e[0].isIntersecting).observe(h);o.querySelector('.face').onclick=say;
