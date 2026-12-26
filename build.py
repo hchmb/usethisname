@@ -2,18 +2,14 @@
 Run: python3 -I build.py OUTPUT_FOLDER            (needs only Python and internet)
 names.json: newest names first. seen = first day online. gone = registration date, written by this script.
 g, sub = category and subcategory the name moves into after its day, hidden (both must exist in private.json).
-tk = apps where the username is taken for sure, like ["x"]. An app in neither u nor tk shows "?".
-top = 1: the first of the 3 cards and the poster on a laptop (else the first one whose username looks free on the 4 apps).
-old = 1: not a name of the day (picked before the first day online, or removed on 26 Dec when 9 a day became 3), so it only counts in its category.
-3 names a day, from 3 different categories.
-The newsletter gets 6 names a day. The page shows 3 of them, the day after: the other 3 never come here.
-The page shows the names of the day before: today's names go in names.json only the next morning, with seen = the day they were chosen.
+The home page shows no names since 26 Dec 2026: the 6 names of the day go only to the newsletter. names.json stays as the list of the names that were shown.
+To bring the names of the day back: they are in the git history, commit "Main button, How it works, niches inside level 2, fewer tweets, Wall hidden".
 px = the drawing: c = colors by letter, g = 14 to 16 rows of 8 letters, the left half, mirrored by the page. "." is empty, K the dark outline.
 The Wall: hidden on the home page until it has 3 names (its part and the footer link are in the git history, commit "Real examples under each niche"). /wall stays reachable.
 private.json: only how many private names wait in each category, never a name."""
 import json, os, re, shutil, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime
 
 here = os.path.dirname(os.path.abspath(__file__))
 path = os.path.join(here, "names.json")
@@ -47,10 +43,9 @@ json.dump(names, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
-data = json.dumps(names, ensure_ascii=False).replace("</script", "<\\/script")
 page = open(os.path.join(here, "src.html"), encoding="utf-8").read()
 private = open(os.path.join(here, "private.json"), encoding="utf-8").read()
-page = page.replace("/*NAMES*/", data).replace("/*PRIVATE*/", private).replace("/*CHECKED*/", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+page = page.replace("/*PRIVATE*/", private)
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 for f in ("ape.webp", "faces.jpg", "share.jpg", "cover.jpg", "logo.svg", "header.svg", "icon-48.png", "icon-180.png"):
     shutil.copy(os.path.join(here, f), out)

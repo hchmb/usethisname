@@ -1,8 +1,8 @@
 # usethisname.com
 
-3 new names with an available .com, every day.
+I find names with an available .com for creators, companies and AI businesses.
 
-- `names.json`: the names, newest first. `seen` is the first day a name was on the site
+- `names.json`: the names that were shown on the site, newest first. `seen` is the first day
 - `private.json`: how many private names wait in each category. The names are not in this project
 - `src.html`: the page
 - `wall.html`, `wall.json`: The Wall, names for sale by their owners, and its list of spots
