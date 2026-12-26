@@ -1,7 +1,8 @@
 """Checks every name at the .com registry, writes the names that went into names.json, then builds the site folder.
 Run: python3 -I build.py OUTPUT_FOLDER            (needs only Python and internet)
 names.json: newest names first. seen = first day online. gone = registration date, written by this script.
-old = 1: picked before the first day online, so not shown as new."""
+old = 1: picked before the first day online, so not shown as new.
+lite = 1: simple name, only id, w, k (one of THEMES in src.html), t, s, d, seen, u. Its icon, colors and font come from src.html."""
 import json, os, shutil, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
