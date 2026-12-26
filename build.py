@@ -2,6 +2,7 @@
 Run: python3 -I build.py OUTPUT_FOLDER            (needs only Python and internet)
 names.json: newest names first. seen = first day online. gone = registration date, written by this script.
 g, sub = category and subcategory the name moves into after its day, hidden (both must exist in private.json).
+top = 1: the name of the day, the only one shown on the home page (else the first one whose username looks free on the 4 apps).
 old = 1: picked before the first day online, so not shown as new.
 private.json: only how many private names wait in each category, never a name."""
 import json, os, shutil, sys, time, urllib.error, urllib.request
