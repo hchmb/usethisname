@@ -6,6 +6,7 @@
    "Bulldog"
   ],
   "g": "Money",
+  "sub": "Unpaid bills",
   "k": "Unpaid bills",
   "b": "#e9e2d0",
   "f": "#2b1d16",
@@ -37,6 +38,7 @@
    "You Forgot"
   ],
   "g": "Money",
+  "sub": "Unpaid bills",
   "k": "Unpaid bills",
   "b": "#ff9ecb",
   "f": "#3b1240",
@@ -68,6 +70,7 @@
    "Paid"
   ],
   "g": "Money",
+  "sub": "Unpaid bills",
   "k": "Unpaid bills",
   "b": "#c4192d",
   "f": "#ffffff",
@@ -95,6 +98,7 @@
    "Client"
   ],
   "g": "Money",
+  "sub": "Unpaid bills",
   "k": "Unpaid bills",
   "b": "#cfe3f2",
   "f": "#1d2f52",
@@ -128,6 +132,7 @@
    "Pajamas"
   ],
   "g": "Work",
+  "sub": "Meetings",
   "k": "Founders",
   "b": "#3f2bbf",
   "f": "#fff1d6",
@@ -161,6 +166,7 @@
    "Owl"
   ],
   "g": "Travel",
+  "sub": "Packing",
   "k": "Travel",
   "b": "#0f7a8a",
   "f": "#fff3df",
@@ -194,6 +200,7 @@
    "Slept"
   ],
   "g": "Family",
+  "sub": "Babies",
   "k": "Parents",
   "b": "#ffd9c7",
   "f": "#3b1d4a",
@@ -226,6 +233,7 @@
    "Detective"
   ],
   "g": "Home",
+  "sub": "Cleaning",
   "k": "Lost things",
   "b": "#f2c230",
   "f": "#22252e",
@@ -257,6 +265,7 @@
    "Umbrella"
   ],
   "g": "Money",
+  "sub": "Saving",
   "k": "Insurance",
   "b": "#17484f",
   "f": "#eaf6ea",
@@ -289,6 +298,7 @@
    "By Ten"
   ],
   "g": "Health",
+  "sub": "Sleep",
   "k": "Sleep",
   "b": "#1d2a6b",
   "f": "#ece6ff",
@@ -321,6 +331,7 @@
    "Clerk"
   ],
   "g": "Shops",
+  "sub": "Phone calls",
   "k": "Phone calls",
   "b": "#c5301d",
   "f": "#fff6e6",
@@ -356,6 +367,7 @@
    "Jar"
   ],
   "g": "Money",
+  "sub": "Saving",
   "k": "Savings",
   "b": "#1c62bd",
   "f": "#ffffff",
@@ -390,6 +402,7 @@
    "Coffee"
   ],
   "g": "Creators",
+  "sub": "Posts",
   "k": "Creators",
   "b": "#ff5a36",
   "f": "#2a0b04",
@@ -424,6 +437,7 @@
    "Print"
   ],
   "g": "Legal",
+  "sub": "Contracts",
   "k": "Contracts",
   "b": "#efe3c6",
   "f": "#1c1a17",
@@ -457,6 +471,7 @@
    "Fox"
   ],
   "g": "Food",
+  "sub": "Recipes",
   "k": "Cooking",
   "b": "#7a1f3d",
   "f": "#ffe9c9",
@@ -491,6 +506,7 @@
    "Supper"
   ],
   "g": "Money",
+  "sub": "Unpaid bills",
   "k": "Unpaid bills",
   "b": "#0e5a45",
   "f": "#fff3d1",
@@ -526,6 +542,7 @@
    "It Twice"
   ],
   "g": "Learning",
+  "sub": "Homework",
   "k": "Learning",
   "b": "#ffd23f",
   "f": "#1b1626",
@@ -555,6 +572,7 @@
    "Spring"
   ],
   "g": "Jobs",
+  "sub": "Career change",
   "k": "Jobs",
   "b": "#f7a8c4",
   "f": "#3a0a26",
@@ -590,6 +608,7 @@
    "Fox"
   ],
   "g": "Shops",
+  "sub": "Reviews",
   "k": "Reviews",
   "b": "#d64c0c",
   "f": "#fffaf0",
@@ -625,6 +644,7 @@
    "Lunch"
   ],
   "g": "Work",
+  "sub": "Paperwork",
   "k": "Quotes",
   "b": "#f4b41f",
   "f": "#2b1803",
@@ -661,6 +681,7 @@
    "Planned"
   ],
   "g": "Work",
+  "sub": "Calendars",
   "k": "Planning",
   "b": "#0d6b57",
   "f": "#f4f7df",
@@ -695,6 +716,7 @@
    "Night"
   ],
   "g": "Money",
+  "sub": "Receipts",
   "k": "Bookkeeping",
   "b": "#29276b",
   "f": "#fbe9c8",

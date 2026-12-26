@@ -1,7 +1,7 @@
 """Checks every name at the .com registry, writes the names that went into names.json, then builds the site folder.
 Run: python3 -I build.py OUTPUT_FOLDER            (needs only Python and internet)
 names.json: newest names first. seen = first day online. gone = registration date, written by this script.
-g = category the name moves into after its day (must exist in private.json).
+g, sub = category and subcategory the name moves into after its day, hidden (both must exist in private.json).
 old = 1: picked before the first day online, so not shown as new.
 private.json: only how many private names wait in each category, never a name."""
 import json, os, shutil, sys, time, urllib.error, urllib.request
@@ -11,8 +11,8 @@ from datetime import datetime, timezone
 here = os.path.dirname(os.path.abspath(__file__))
 path = os.path.join(here, "names.json")
 names = json.load(open(path, encoding="utf-8"))
-cats = {c[0] for c in json.load(open(os.path.join(here, "private.json"), encoding="utf-8"))["cats"]}
-lost = [n["id"] for n in names if n.get("g") not in cats]
+cats = {(c, s) for c, l in json.load(open(os.path.join(here, "private.json"), encoding="utf-8"))["cats"] for s, _ in l}
+lost = [n["id"] for n in names if (n.get("g"), n.get("sub")) not in cats]
 if lost:
     raise SystemExit(f"No such category for: {lost}")
 

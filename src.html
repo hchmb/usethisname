@@ -74,24 +74,23 @@ section{padding-block:0 38px}section>h2{margin-bottom:8px}section>p{margin-botto
 .sub i{width:15px;height:18px;background:var(--lock) center/contain no-repeat}.sub b{font:400 24px/1 var(--px);color:var(--gold)}.sub span{margin-right:auto}
 .sub[aria-pressed=true]{background:var(--yes);color:#0a2214}.sub[aria-pressed=true] b{color:inherit}.sub[aria-pressed=true] i{background:var(--tick) center/contain no-repeat}
 .askbar{position:sticky;z-index:3;bottom:12px;margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:#000;border:4px solid var(--gold);padding:12px 14px}
-/* names of past days, inside their category */
+/* a name that went, inside its subcategory */
 .pubs{border-top:3px solid #000}.pubs:empty{display:none}
 .pub{position:relative;display:flex;align-items:stretch;background:var(--b);color:var(--f);border-bottom:3px solid #000}.pub:last-child{border-bottom:0}
 .pub button{border:0;background:none;color:inherit;cursor:pointer;min-height:48px}
 .pub .nm{flex:1;min-width:0;padding:6px 10px 6px 14px;text-align:left;font:var(--lw,400) 20px/1.1 var(--lf);overflow-wrap:anywhere}
 .pub .nm:hover{text-decoration:underline;text-underline-offset:4px}.pub button:focus-visible{outline-offset:-4px}
-.pub.off .nm{opacity:.6;text-decoration:line-through}
+.pub.off .nm{text-decoration:line-through}
 .pub .lb{flex:none;padding:0 10px 0 0}.pub .lb i{display:block;background:var(--gold);color:#000;border:2px solid #000;padding:4px 7px;font:700 13px/1.15 "Hanken Grotesk",sans-serif;font-style:normal}
 .tip{position:absolute;z-index:4;right:8px;bottom:calc(100% - 4px);width:236px;background:#fff;color:#111;border:3px solid #000;padding:10px 12px;font:600 15px/1.35 "Hanken Grotesk",sans-serif;text-align:left;visibility:hidden}
 .lb:hover+.tip,.lb:focus-visible+.tip,.lb[aria-expanded=true]+.tip{visibility:visible}
-.more{display:block;width:100%;min-height:44px;border:0;background:#000;color:var(--gold);font:700 16px/1.2 "Hanken Grotesk",sans-serif;cursor:pointer}
-.cat .eye{display:inline-block;margin-top:6px;background:var(--f);color:var(--b);padding:2px 7px;font:700 13px/1.3 "Hanken Grotesk",sans-serif}.cat[open] .eye,.cat .eye:empty{display:none}
-.two{display:flex;gap:10px}.askbar .btn.line{color:var(--gold);box-shadow:inset 0 0 0 4px var(--gold)}@media(max-width:679px){.askbar{padding:10px}.two{width:100%}.two .btn{flex:1;padding-inline:6px;font-size:21px;justify-content:center;text-align:center;white-space:nowrap}}
+.two{display:flex;gap:10px}.askbar[hidden]{display:none}.join{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:#000;padding-block:12px 14px}.join p{margin:0;font-weight:600}.join .btn.line{color:var(--gold);box-shadow:inset 0 0 0 4px var(--gold)}@media(max-width:679px){.two{width:100%}.two .btn{flex:1;padding-inline:6px;font-size:21px;justify-content:center;text-align:center;white-space:nowrap}}
 .need{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-bottom:18px}.need>b{grid-column:1/-1}
 .need .big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px;border:4px solid #000;background:#fff;color:#111;font:400 25px/1 var(--px);cursor:pointer}
 .need i{width:20px;height:20px;border:3px solid #111}.need [aria-pressed=true]{background:var(--yes)}.need [aria-pressed=true] i{border:0;background:var(--tick) center/contain no-repeat}
 .opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}@media(max-width:679px){.opts{display:grid;grid-template-columns:repeat(3,1fr)}.opts b{grid-column:1/-1}.opts button{padding-inline:4px!important}}.opts[hidden]{display:none}.opts b{width:100%}
 .opts button{min-height:46px;padding:6px 14px;border:3px solid #000;background:#fff;color:#111;font:700 17px/1.2 "Hanken Grotesk",sans-serif;cursor:pointer}
+#rare{margin-bottom:34px;border:solid var(--gold);border-width:4px 0;background:#000;padding-block:22px 24px}#rare[hidden]{display:none}#rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}#rl .sub{border:3px solid var(--gold);padding-inline:10px;white-space:nowrap}
 #quest{background:#4b1fae;padding-block:38px}#quest>*{max-width:640px}
 label{display:block;font-weight:700;margin-bottom:14px}
 input,textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:12px;border:4px solid #000;border-radius:0;background:#fff;color:#111;font:400 17px/1.4 "Hanken Grotesk",sans-serif}
@@ -156,9 +155,11 @@ footer{padding-block:24px;font-size:14px;color:#c3c9dc}footer a{color:inherit}
 <div id="app">
 <header class="top"><button type="button" id="home" data-go=""><img src="me.png" alt="" width="34" height="34"><span>Use this name</span></button><nav><button type="button" data-go="swipe">Swipe</button><button type="button" data-go="kept" id="kc">Kept: 0</button></nav></header>
 <main id="start">
-<div class="hero in"><div class="offer"><div class="face"><img src="me.png" alt="" width="60" height="60"><span>@itsdomainer</span></div><h1 tabindex="-1">I help AI businesses find the right name and branding</h1><p>Tell me what you are building.<br>I find the name, the .com and the look.</p><div class="row"><a class="btn dark" href="https://x.com/itsdomainer" target="_blank" rel="noopener">Message me on X</a><button class="btn line" type="button" data-go="names">See today's names</button></div></div><div id="fan"></div></div>
+<div class="in join"><p>Hidden names are for my followers.</p><div class="two"><a class="btn line" href="https://x.com/intent/follow?screen_name=itsdomainer" target="_blank" rel="noopener">1. Follow me</a><a class="btn ask" href="https://x.com/itsdomainer" target="_blank" rel="noopener">2. Ask me on X</a></div></div>
+<div class="hero in"><div class="offer"><div class="face"><img src="me.png" alt="" width="60" height="60"><span>@itsdomainer</span></div><h1 tabindex="-1">I help AI businesses find the right name and branding</h1><p>Tell me what you are building.<br>I find the name, the .com and the look.</p><div class="row"><button class="btn dark" type="button" data-go="names">See today's names</button></div></div><div id="fan"></div></div>
 <section class="in" id="names"><div class="nt"><h2 id="nh"></h2><button class="btn" type="button" data-go="swipe" id="sm"></button></div><p id="np"></p><div class="grid" id="new"></div></section>
-<section class="in" id="private"><h2 id="ph"></h2><p id="pp"></p><div id="cats"></div><div class="askbar"><span id="pk"></span><div class="two"><a class="btn line" id="fo" href="https://x.com/intent/follow?screen_name=itsdomainer" target="_blank" rel="noopener">1. Follow me</a><a class="btn" id="pa" href="https://x.com/itsdomainer" target="_blank" rel="noopener">2. Ask me on X</a></div></div></section>
+<section class="in" id="rare" hidden><h2 id="rh"></h2><p id="rp"></p><div id="rl"></div></section>
+<section class="in" id="private"><h2 id="ph"></h2><p id="pp"></p><div id="cats"></div><div class="askbar" id="bar" hidden><span id="pk"></span><a class="btn ask" href="https://x.com/itsdomainer" target="_blank" rel="noopener">Ask me on X</a></div></section>
 <section class="in" id="quest"><h2>Send me on a quest</h2><p>Tell me what you are building.<br>I look at the names you kept.<br>Then I hunt in the same style.<br>Copy the message and send it to me on X.</p><label>My idea<textarea id="idea" placeholder="an app that answers the phone for hair salons"></textarea></label><div class="need" id="need" role="group" aria-labelledby="nl"><b id="nl">I need (tap one or both)</b><button type="button" class="big" aria-pressed="true" aria-controls="ld" data-n="a domain"><i></i>Domain</button><button type="button" class="big" aria-pressed="false" aria-controls="lu" data-n="a username"><i></i>Username</button><div class="opts" id="ld" role="group" aria-label="Domain endings"><b>Which endings?</b><button type="button" aria-pressed="true">.com</button><button type="button" aria-pressed="false">.ai</button><button type="button" aria-pressed="false">.io</button><button type="button" aria-pressed="false">.app</button><button type="button" aria-pressed="false">.co</button><button type="button" aria-pressed="false">.eth</button></div><div class="opts" id="lu" role="group" aria-label="Apps" hidden><b>On which apps?</b><button type="button" aria-pressed="false">X</button><button type="button" aria-pressed="false">Instagram</button><button type="button" aria-pressed="false">TikTok</button><button type="button" aria-pressed="false">YouTube</button><button type="button" aria-pressed="false">Twitch</button><button type="button" aria-pressed="false">LinkedIn</button></div></div><div class="row"><button class="btn" id="cp" type="button">Copy my message</button><a class="btn" href="https://x.com/itsdomainer">Open my X page</a></div></section>
 <footer class="in">I checked every .com on <span data-day></span>. Check again and do a trademark search before you launch.<span id="adf"></span><br>Names picked by <a href="https://x.com/itsdomainer">@itsdomainer</a>.</footer>
 </main>
@@ -222,7 +223,7 @@ const AD=PARTNER?'<small class="ad">I may earn a commission if you buy with this
 const $=i=>document.getElementById(i),go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
 const TASTE={time:'names with a moment in them, like Ten, Supper or Spring',character:'names that sound like a character',action:'names that tell people what to do'};
 const by=Object.fromEntries(NAMES.map(n=>[n.id,n])),last=NAMES.map(n=>n.seen).sort().pop(),fresh=n=>n.seen===last&&!n.old, // old: already picked before the first day online
- isToday=last===new Date().toISOString().slice(0,10),OPEN=NAMES.filter(n=>!n.gone).map(n=>n.id);
+ isToday=last===new Date().toISOString().slice(0,10),OPEN=NAMES.filter(n=>!n.gone&&fresh(n)).map(n=>n.id); // only the names of the day are shown
 const css=n=>`--b:${n.b};--f:${n.f};--a:${n.a};--lf:${n.lf};--lw:${n.lw||400}`,svg=(n,c='')=>`<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true">${n.ic}</svg>`;
 const name=n=>n.own||full(n),say=n=>n.own&&!state[n.id]?'Not checked yet':status(n.id);
 const free=(n,k)=>n.u&&n.u[k]?': no account, '+day(n.u[k]):''; // no public account with this name that day: u={x:'2026-12-27'}
@@ -245,7 +246,7 @@ const makeOwn=(t,c)=>{const C=[['#5b2bd0','#fff4dd','#ffd23f'],['#c8ff3d','#1111
 // What the visitor did is kept in their own browser only
 let S={i:0,deck:OPEN,kept:[],own:[]};
 try{const o=JSON.parse(store('utn')||'null');if(o&&Array.isArray(o.deck)){(o.own||[]).forEach((t,c)=>{const n=makeOwn(String(t),c);if(n.id&&!by[n.id])by[n.id]=n});
- const at=Math.min(+o.i||0,o.deck.length),done=o.deck.slice(0,at).filter(d=>by[d]),next=o.deck.slice(at).filter(d=>by[d]&&!by[d].gone),add=OPEN.filter(d=>!done.includes(d)&&!next.includes(d)); // new names come next
+ const at=Math.min(+o.i||0,o.deck.length),done=o.deck.slice(0,at).filter(d=>by[d]),next=o.deck.slice(at).filter(d=>OPEN.includes(d)),add=OPEN.filter(d=>!done.includes(d)&&!next.includes(d)); // new names come next
  S={i:done.length,deck:[...done,...add,...next],kept:(o.kept||[]).filter(d=>by[d]),own:o.own||[]}}}catch{}
 const save=()=>store('utn',JSON.stringify(S));
 const setKept=(id,yes)=>{S.kept=S.kept.filter(d=>d!==id);if(yes)S.kept.push(id);save();count()};
@@ -266,25 +267,27 @@ document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&e.
 // ---- home
 const tile=(n,sub)=>`<button class="t" type="button" data-go="${n.id}" style="${esc(css(n))}"><canvas width="32" height="32"></canvas>${all(n)?'<i title="No account yet on X, Instagram, TikTok and YouTube">+</i>':''}<span><span style="all:unset">${full(n)}${sub?`<small>${n.k}</small>`:''}</span></span></button>`;
 const fill=(box,l,sub)=>{$(box).innerHTML=l.map(n=>tile(n,sub)).join('');[...$(box).children].forEach((t,i)=>pix(t.firstChild,l[i]))};
-// Names of past days sit in their category (g). One that got registered after it was shown here keeps a label
-const wide=new Set,pubs=()=>document.querySelectorAll('.pubs').forEach(box=>{const k=box.dataset.k,l=NAMES.filter(n=>n.g===k&&(isFree(n)?!fresh(n):first(n))),few=wide.has(k)||l.length<6?l:l.slice(0,4),f=l.filter(isFree).length;
- box.closest('.cat').querySelector('.eye').textContent=f?`${f} name${f>1?'s':''} to see`:'';
- box.innerHTML=few.map(n=>`<div class="pub${isFree(n)?'':' off'}" style="${esc(css(n))}"><button class="nm" type="button" data-go="${n.id}">${full(n)}</button>${isFree(n)?'':`<button class="lb" type="button" aria-expanded="false" aria-describedby="tip-${n.id}"><i>Seen here<br>first</i></button><span class="tip" role="tooltip" id="tip-${n.id}">I showed it here on ${day(n.seen)}.<br>The .com was still free.<br>Somebody took it on ${day(reg[n.id])}.</span>`}</div>`).join('')+(few.length<l.length?`<button class="more" type="button" data-more="${k}">Show ${l.length-few.length} more</button>`:'')});
+// Names of past days are hidden: they only count in their subcategory (g, sub). One that got registered after it was shown here is listed there, crossed out, with a label
+const pubs=()=>{let sum=0;document.querySelectorAll('.cat').forEach(cat=>{let t=0;cat.querySelectorAll('.pubs').forEach(box=>{const l=NAMES.filter(n=>n.g===box.dataset.k&&n.sub===box.dataset.s),c=+box.dataset.c+l.filter(n=>isFree(n)&&!fresh(n)).length;t+=c;box.previousElementSibling.querySelector('b').textContent=c;
+ box.innerHTML=l.filter(first).map(n=>`<div class="pub off" style="${esc(css(n))}"><button class="nm" type="button" data-go="${n.id}">${full(n)}</button><button class="lb" type="button" aria-expanded="false" aria-describedby="tip-${n.id}"><i>Seen here<br>first</i></button><span class="tip" role="tooltip" id="tip-${n.id}">I showed it here on ${day(n.seen)}.<br>The .com was still free.<br>Somebody took it on ${day(reg[n.id])}.</span></div>`).join('')});
+ cat.querySelector('small').firstChild.data=t;sum+=t});$('ph').textContent=sum+' hidden names in '+PRIVATE.cats.length+' categories'};
 document.addEventListener('click',e=>{const b=e.target.closest('.lb');document.querySelectorAll('.lb[aria-expanded=true]').forEach(o=>o!==b&&o.setAttribute('aria-expanded',false));if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
-const isFree=n=>state[n.id]!=='taken',browse=()=>NAMES.filter(isFree).map(n=>n.id);
+const isFree=n=>state[n.id]!=='taken',browse=()=>NAMES.filter(n=>isFree(n)&&fresh(n)).map(n=>n.id);
 const lists=()=>{const n=NAMES.filter(n=>fresh(n)&&isFree(n));
- $('nh').textContent=(n.length?n.length+' new names ':'New names ')+(isToday?'today':'on '+day(last));$('np').innerHTML=n.length?'Tap a name to see its poster and its brand.'+(NAMES.some(all)?'<br>A green + means I found no account with this username on X, Instagram, TikTok and YouTube.':''):'All of them are gone already.';fill('new',n,1);pubs();count()};
+ $('nh').textContent=(n.length?n.length+' new names ':'New names ')+(isToday?'today':'on '+day(last));$('np').innerHTML=n.length?'Tap a name to see its poster and its brand.'+(NAMES.some(all)?'<br>A green + means the username looks free too.':''):'All of them are gone already.';fill('new',n,1);pubs();count()};
 // Three of today's names next to the offer
 const fan=()=>{const l=NAMES.filter(n=>isFree(n)&&fresh(n)),p=[];[...l.filter(all),...l].forEach(n=>{if(p.length<3&&!p.some(q=>q.b===n.b||q===n))p.push(n)});
  $('fan').innerHTML=p.map(n=>`<button class="pin" type="button" data-go="${n.id}" aria-label="${esc(full(n))}" style="${esc(css(n))}"><span>${n.w.map(w=>`<b>${esc(w)}</b>`).join('')}</span>${svg(n)}</button>`).join('');fanfit()};
 const fanfit=()=>document.querySelectorAll('.pin').forEach(p=>{const W=p.firstChild.clientWidth;W&&p.querySelectorAll('b').forEach(b=>{b.style.fontSize='40px';b.style.fontSize=Math.min(W/b.offsetWidth*40,W*.36)+'px'})});
 // ---- private names: the visitor picks subcategories, the button copies the message and opens X
-const pick=[];const askbar=()=>{$('pk').innerHTML=pick.length?`${pick.length} picked: ${pick.map(p=>p.split(': ')[1]).join(', ')}`:'Private names are for my followers.<br>Tap what you need.'};
-{const all=PRIVATE.cats.reduce((a,[,l])=>a+l.reduce((x,[,c])=>x+c,0),0);$('ph').textContent=all+' private names in '+PRIVATE.cats.length+' categories';
-$('pp').innerHTML=`Private names have a lock.<br>Each .com was free on ${day(PRIVATE.day)}.${PRIVATE.fresh?`<br>${PRIVATE.fresh} of them are new${PRIVATE.day===new Date().toISOString().slice(0,10)?' today':''}.`:''}<br>The colorful names are open.<br>Tap one to see its poster.`;
-$('cats').innerHTML=PRIVATE.cats.map(([k,l],i)=>{const C=LOOKS[i%LOOKS.length],t=l.reduce((a,[,c])=>a+c,0);return`<details class="cat"${innerWidth>679?' open':''}><summary style="--b:${C[0]};--f:${C[1]};--a:${C[2]}"><svg viewBox="0 0 100 100" aria-hidden="true">${THEMES[k]}</svg><div><h3>${k}</h3><em>${l.map(([s])=>s).join(', ')}</em><b class="eye"></b></div><small>${t}<span> names</span></small></summary><div class="pubs" data-k="${k}"></div>${l.map(([s,c])=>`<button class="sub" type="button" aria-pressed="false" data-p="${k}: ${s}"><i></i><span>${s}</span><b>${c}</b></button>`).join('')}</details>`}).join('')}
-$('cats').onclick=e=>{const m=e.target.closest('.more');if(m){wide.add(m.dataset.more);pubs();return}const b=e.target.closest('.sub');if(!b)return;const i=pick.indexOf(b.dataset.p);i<0?pick.push(b.dataset.p):pick.splice(i,1);b.setAttribute('aria-pressed',i<0);askbar()};
-$('pa').onclick=()=>{navigator.clipboard?.writeText(`Hi! I saw usethisname.com.\n\nI would like to see your private names for:\n${pick.map(p=>'- '+p).join('\n')||'- '}\n\nI am building: `).then(()=>toast('Message copied\nPaste it to me on X'),()=>{})};askbar();
+const pick=[];const askbar=()=>{$('bar').hidden=!pick.length;$('pk').textContent=pick.length?`${pick.length} picked: ${pick.map(p=>p.startsWith('Ultra')?p:p.split(': ')[1]).join(', ')}`:''};
+{$('pp').innerHTML=`I don't show these names here.<br>Each .com was free on ${day(PRIVATE.day)}.<br>Tap what you need, then ask me.`;
+$('cats').innerHTML=PRIVATE.cats.map(([k,l],i)=>{const C=LOOKS[i%LOOKS.length],t=l.reduce((a,[,c])=>a+c,0);return`<details class="cat"${innerWidth>679?' open':''}><summary style="--b:${C[0]};--f:${C[1]};--a:${C[2]}"><svg viewBox="0 0 100 100" aria-hidden="true">${THEMES[k]}</svg><div><h3>${k}</h3><em>${l.map(([s])=>s).join(', ')}</em></div><small>${t}<span> names</span></small></summary>${l.map(([s,c])=>`<button class="sub" type="button" aria-pressed="false" data-p="${k}: ${s}"><i></i><span>${s}</span><b>${c}</b></button><div class="pubs" data-k="${k}" data-s="${s}" data-c="${c}"></div>`).join('')}</details>`}).join('')}
+// Ultra rare: .com free and no account on the 4 apps. Only the category is shown, never the name
+{const l=PRIVATE.rare||[],t=l.reduce((a,[,c])=>a+c,0);$('rare').hidden=!t;$('rh').textContent=t+' ultra rare names for members';$('rp').innerHTML=`On ${day(PRIVATE.rareDay||PRIVATE.day)}, the .com was free.<br>The username looked free too:<br>X, Instagram, TikTok and YouTube.<br>Members are my followers. It is free.`;
+$('rl').innerHTML=l.map(([k,c])=>`<button class="sub" type="button" aria-pressed="false" data-p="Ultra rare: ${k}"><i></i><span>${k}</span><b>${c}</b></button>`).join('')}
+$('cats').onclick=$('rl').onclick=e=>{const b=e.target.closest('.sub');if(!b)return;const i=pick.indexOf(b.dataset.p);i<0?pick.push(b.dataset.p):pick.splice(i,1);b.setAttribute('aria-pressed',i<0);askbar()};
+document.querySelectorAll('.ask').forEach(a=>a.onclick=()=>{navigator.clipboard?.writeText(`Hi! I saw usethisname.com.\n\nI would like to see your hidden names for:\n${pick.map(p=>'- '+p).join('\n')||'- '}\n\nI am building: `).then(()=>toast('Message copied\nPaste it to me on X'),()=>{})});askbar();
 // ---- poster view
 let cur='';const poster=id=>{cur=id;const n=by[id],c=card(n);$('one').replaceChildren(c);fit(c);check(n);keepText()};
 const keepText=()=>{const k=S.kept.includes(cur);$('keep').innerHTML=dots(HEART)+(k?'Kept':'Keep');$('keep').setAttribute('aria-pressed',k)};
@@ -321,7 +324,7 @@ $('cp').onclick=e=>{const t=taste();copy(e.currentTarget,`Hi! I looked at your n
 // ---- the address decides the view: #swipe, #kept, #quest, #names, #private or a name like #babyslept
 const route=()=>{let h=location.hash.slice(1).toLowerCase();if(h==='swipe'&&S.i>=S.deck.length)h='kept';const v=h==='swipe'||h==='kept'?h:by[h]?'poster':'start';
  ['start','poster','swipe','kept'].forEach(i=>$(i).hidden=i!==v);document.querySelectorAll('.top [data-go]').forEach(b=>b.dataset.go===h?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('home').removeAttribute('aria-current');
- if(v==='swipe')draw();if(v==='kept'){list();$('kept').scrollTop=0;$('eh').focus({preventScroll:true})}if(v==='poster')poster(h);if(v==='start'){if(['quest','names','private'].includes(h))$(h).scrollIntoView();else $('start').scrollTop=0}};
+ if(v==='swipe')draw();if(v==='kept'){list();$('kept').scrollTop=0;$('eh').focus({preventScroll:true})}if(v==='poster')poster(h);if(v==='start'){if(['quest','names','private','rare'].includes(h))$(h).scrollIntoView();else $('start').scrollTop=0}};
 document.querySelectorAll('[data-day]').forEach(e=>e.textContent=day(CHECKED));$('adf').innerHTML=PARTNER?'<br>I may earn a commission when you buy a domain with my links.':'';lists();fan();route();addEventListener('hashchange',route);
 const refit=()=>{document.querySelectorAll('.card').forEach(fit);fanfit()};document.fonts.ready.then(refit);document.fonts.addEventListener('loadingdone',refit);addEventListener('resize',refit);
 }
