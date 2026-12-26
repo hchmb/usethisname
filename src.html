@@ -39,10 +39,20 @@ p{margin:0}
 .btn.alt{background:var(--rock);color:var(--pale);box-shadow:inset 0 0 0 4px var(--edge)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 /* home */
-.hero{position:relative}
-.hero img{display:block;width:100%;height:auto;aspect-ratio:1.72;object-fit:cover;object-position:48% 50%}
-@media(min-width:760px){.hero img{aspect-ratio:4;object-position:50% 80%}}
-.start{display:grid;justify-items:center;text-align:center;gap:12px;padding-block:18px 30px}
+.hero{background:var(--gold);color:#17120a;display:grid;gap:26px;padding-block:26px 30px;margin-bottom:34px;overflow:hidden}
+.offer{display:grid;gap:16px;justify-items:start;align-content:center}
+.offer h1{color:inherit;font-size:clamp(43px,5.6vw,76px);line-height:.92;max-width:13em}.offer p{font-size:19px;font-weight:600}
+.face{display:flex;align-items:center;gap:12px;font-weight:700}.face img{width:60px;height:60px;border-radius:50%;border:4px solid #17120a}
+.btn.dark{background:#17120a;color:#fff;box-shadow:none}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 4px #17120a}
+#fan{display:flex;justify-content:center;gap:10px}
+.pin{flex:1;max-width:210px;aspect-ratio:.72;border:4px solid #17120a;background:var(--b);color:var(--f);padding:9px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left;overflow:hidden}
+.pin b{display:block;font-family:var(--lf);font-weight:var(--lw,400);line-height:1;white-space:nowrap;width:max-content}
+.pin svg{width:100%;height:46%}.pin:nth-child(1){transform:rotate(-4deg)}.pin:nth-child(3){transform:rotate(4deg)}.pin:nth-child(2){transform:translateY(-8px)}
+.nt{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pv{background:var(--rock);border:4px solid #000;box-shadow:0 0 0 4px var(--edge);padding:22px 18px;display:grid;gap:22px;align-items:center}.pv p{margin:12px 0 18px}
+#private{scroll-margin-top:16px}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.doors i{aspect-ratio:.72;background:#000 var(--lock) center/44% no-repeat;border:4px solid var(--edge)}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;padding-block:52px}.pv{grid-template-columns:1fr 1fr;padding:32px}#fan{align-items:center}.pin{padding:13px}}
 section{padding-block:0 38px}section>h2{margin-bottom:8px}section>p{margin-bottom:16px;max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}}
@@ -135,12 +145,12 @@ footer{padding-block:24px;font-size:14px;color:#c3c9dc}footer a{color:inherit}
 <div id="app">
 <header class="top"><button type="button" id="home" data-go=""><img src="me.png" alt="" width="34" height="34"><span>Use this name</span></button><nav><button type="button" data-go="swipe">Swipe</button><button type="button" data-go="kept" id="kc">Kept: 0</button></nav></header>
 <main id="start">
-<div class="hero"><img src="cover.jpg" width="2000" height="667" alt="Pixel art ape in a purple suit lying on gold in a cave, with three signs: find, better, names"></div>
-<div class="start in"><h1 tabindex="-1">Choose your name</h1><p>30 new names with a free .com, every day.<br>Tap one to see it as a poster.</p><button class="btn" type="button" data-go="swipe" id="sm"></button></div>
-<section class="in"><h2 id="nh"></h2><p id="np"></p><div class="grid" id="new"></div><div id="more"></div></section>
+<div class="hero in"><div class="offer"><div class="face"><img src="me.png" alt="" width="60" height="60"><span>@itsdomainer</span></div><h1 tabindex="-1">I help AI businesses find the right name and branding</h1><p>Tell me what you are building.<br>I find the name, the .com and the look.</p><div class="row"><a class="btn dark" href="https://x.com/itsdomainer" target="_blank" rel="noopener">Message me on X</a><button class="btn line" type="button" data-go="names">See today's names</button></div></div><div id="fan"></div></div>
+<section class="in" id="names"><div class="nt"><h2 id="nh"></h2><button class="btn" type="button" data-go="swipe" id="sm"></button></div><p id="np"></p><div class="grid" id="new"></div><div id="more"></div></section>
 <section class="in" id="gone"><h2>Seen here first</h2><p id="gp"></p><ul id="tiles"></ul></section>
 <section class="in" id="oldbox"><h2>Still free</h2><p>Older names nobody took yet.</p><div class="grid" id="old"></div><div id="omore"></div><button class="btn alt" type="button" id="omb" hidden></button></section>
 <section class="in"><h2>Got a name in mind?</h2><p>Type it and see it as a big poster.</p><form id="mine"><label>Your name<input id="on" maxlength="26" autocomplete="off" placeholder="Harbor Spoon"></label><div><button class="btn">Show it</button></div></form></section>
+<section class="in" id="private"><div class="pv"><div><h2>Private names</h2><p>Some names never go on this page.<br>I show them in private, to people who are building something.</p><a class="btn" href="https://x.com/itsdomainer" target="_blank" rel="noopener">Ask me on X</a></div><div class="doors" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></section>
 <section class="in" id="quest"><h2>Send me on a quest</h2><p>Tell me what you are building. I look at the names you kept and I hunt in the same style.<br>Copy the message and send it to me on X, in private.</p><label>My idea<textarea id="idea" placeholder="an app that answers the phone for hair salons"></textarea></label><label>I need<select id="need"><option>A .com and the same username</option><option>Only a .com</option><option>Only a username</option></select></label><div class="row"><button class="btn" id="cp" type="button">Copy my message</button><a class="btn" href="https://x.com/itsdomainer">Open my X page</a></div></section>
 <footer class="in">I checked every .com on <span data-day></span>. Check again and do a trademark search before you launch.<span id="adf"></span><br>Names picked by <a href="https://x.com/itsdomainer">@itsdomainer</a>.</footer>
 </main>
@@ -209,6 +219,7 @@ const HEART=['.##.##.','#######','#######','.#####.','..###..','...#...'],CROSS=
 $('no').innerHTML=dots(CROSS);$('yes').innerHTML=dots(HEART);$('undo').innerHTML=$('prev').innerHTML=dots(LEFT);$('next').innerHTML=dots(RIGHT);$('sm').innerHTML=dots(HEART)+'Play swipe mode';
 document.documentElement.style.setProperty('--heart',`url("data:image/svg+xml,${encodeURIComponent(dots(HEART).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#ff5d5d" stroke="#000" stroke-width=".35"'))}")`);
 // Any drawing becomes pixel art: paint it, keep one point per square, let CSS enlarge it
+document.documentElement.style.setProperty('--lock',`url("data:image/svg+xml,${encodeURIComponent(dots(['..###..','.#...#.','.#...#.','#######','###.###','###.###','#######']).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" fill="#ffc83d"'))}")`);
 const pix=(cv,n)=>{const im=new Image,N=32,S=8;im.onload=()=>{const c=cv.getContext('2d'),o=Object.assign(document.createElement('canvas'),{width:N*S,height:N*S}),g=o.getContext('2d');g.drawImage(im,S,S,(N-2)*S,(N-2)*S);const q=g.getImageData(0,0,N*S,N*S).data,d=c.createImageData(N,N),P=[n.b,n.f,n.a].map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)));
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=((y*S+4)*N*S+x*S+4)*4;if(q[k+3]<128)continue;const far=p=>(p[0]-q[k])**2+(p[1]-q[k+1])**2+(p[2]-q[k+2])**2;d.data.set([...P.reduce((a,b)=>far(b)<far(a)?b:a),255],(y*N+x)*4)}c.putImageData(d,0,0)};
  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="208" height="208" viewBox="0 0 100 100" color="${n.f}">${n.ic.replace(/var\(--b\)/g,n.b).replace(/var\(--a\)/g,n.a)}</svg>`)};
@@ -248,6 +259,10 @@ const lists=()=>{const l=NAMES.filter(first).sort((a,b)=>reg[b.id].localeCompare
  $('gp').innerHTML=l.length?'These names were free on this page. Then somebody registered them.<br>The dates come from the official .com registry.':'When somebody registers a name from this page, it goes on this wall with its date.<br>No name here yet. Who goes first?';
  $('tiles').innerHTML=l.map(n=>`<li style="${esc(css(n))}"><canvas width="32" height="32"></canvas><div><h3>${full(n)}</h3>Seen here ${day(n.seen)}<br>Registered ${day(reg[n.id])}<br><b>${later(n)}</b></div><em>Gone</em></li>`).join('');[...$('tiles').children].forEach((t,i)=>pix(t.firstChild,l[i]));count()};
 $('omb').onclick=()=>{allOld=true;lists()};
+// Three of today's names next to the offer
+const fan=()=>{const l=NAMES.filter(n=>isFree(n)&&fresh(n)),g=[l.filter(n=>!n.lite&&all(n)),l.filter(n=>n.lite&&all(n)),l],p=[];const add=(b,k)=>{const n=b.filter(n=>!p.includes(n)&&!p.some(q=>q.b===n.b))[k||0];if(n)p.push(n)};add(g[0]);add(g[1]);add(g[1]);while(p.length<3&&l.length>p.length)p.push(l.find(n=>!p.includes(n)));
+ $('fan').innerHTML=p.map(n=>`<button class="pin" type="button" data-go="${n.id}" aria-label="${esc(full(n))}" style="${esc(css(n))}"><span>${n.w.map(w=>`<b>${esc(w)}</b>`).join('')}</span>${svg(n)}</button>`).join('');fanfit()};
+const fanfit=()=>document.querySelectorAll('.pin').forEach(p=>{const W=p.firstChild.clientWidth;W&&p.querySelectorAll('b').forEach(b=>{b.style.fontSize='40px';b.style.fontSize=Math.min(W/b.offsetWidth*40,W*.36)+'px'})});
 // ---- poster view
 let cur='';const poster=id=>{cur=id;const n=by[id],c=card(n);$('one').replaceChildren(c);fit(c);check(n);keepText()};
 const keepText=()=>{const k=S.kept.includes(cur);$('keep').innerHTML=dots(HEART)+(k?'Kept':'Keep');$('keep').setAttribute('aria-pressed',k)};
@@ -281,12 +296,12 @@ $('list').onclick=e=>{const b=e.target.closest('[data-x]');if(b){setKept(b.datas
 $('again').onclick=()=>{if(S.i>=S.deck.length){S.i=0;S.deck=[...OPEN];save()}go('swipe')};
 $('idea').value=store('utn-idea');$('idea').oninput=()=>store('utn-idea',$('idea').value);
 $('cp').onclick=e=>{const t=taste();copy(e.currentTarget,`Hi! I looked at your names.\n\nI kept: ${S.kept.map(d=>name(by[d])).join(', ')||'nothing yet'}\n${t?'My taste: '+t+'\n':''}My idea: ${$('idea').value.trim()||'[write it here]'}\nI need: ${$('need').value.replace(/^./,c=>c.toLowerCase())}\n\nCan you find me more like these?`)};
-// ---- the address decides the view: #swipe, #kept, #gone, #quest or a name like #babyslept
+// ---- the address decides the view: #swipe, #kept, #gone, #quest, #names, #private or a name like #babyslept
 const route=()=>{let h=location.hash.slice(1).toLowerCase();if(h==='swipe'&&S.i>=S.deck.length)h='kept';const v=h==='swipe'||h==='kept'?h:by[h]?'poster':'start';
  ['start','poster','swipe','kept'].forEach(i=>$(i).hidden=i!==v);document.querySelectorAll('.top [data-go]').forEach(b=>b.dataset.go===h?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('home').removeAttribute('aria-current');
- if(v==='swipe')draw();if(v==='kept'){list();$('kept').scrollTop=0;$('eh').focus({preventScroll:true})}if(v==='poster')poster(h);if(v==='start'){if(h==='gone'||h==='quest')$(h).scrollIntoView();else $('start').scrollTop=0}};
-document.querySelectorAll('[data-day]').forEach(e=>e.textContent=day(CHECKED));$('adf').innerHTML=PARTNER?'<br>I may earn a commission when you buy a domain with my links.':'';lists();route();addEventListener('hashchange',route);
-const refit=()=>document.querySelectorAll('.card').forEach(fit);document.fonts.ready.then(refit);document.fonts.addEventListener('loadingdone',refit);addEventListener('resize',refit);
+ if(v==='swipe')draw();if(v==='kept'){list();$('kept').scrollTop=0;$('eh').focus({preventScroll:true})}if(v==='poster')poster(h);if(v==='start'){if(['gone','quest','names','private'].includes(h))$(h).scrollIntoView();else $('start').scrollTop=0}};
+document.querySelectorAll('[data-day]').forEach(e=>e.textContent=day(CHECKED));$('adf').innerHTML=PARTNER?'<br>I may earn a commission when you buy a domain with my links.':'';lists();fan();route();addEventListener('hashchange',route);
+const refit=()=>{document.querySelectorAll('.card').forEach(fit);fanfit()};document.fonts.ready.then(refit);document.fonts.addEventListener('loadingdone',refit);addEventListener('resize',refit);
 }
 </script>
 </body>
