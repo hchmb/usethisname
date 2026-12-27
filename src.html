@@ -238,6 +238,8 @@ footer small{display:block;margin-top:12px;font:400 13.5px/1.3 "Hanken Grotesk",
 .mv .ext{color:inherit}.mv .ext em{font-style:normal;color:var(--gold)}
 /* tweets with a mouse: the hand says the row can be dragged */
 @media(hover:hover) and (pointer:fine){.tw{user-select:none;-webkit-user-select:none}.tw,.tw .cl{cursor:grab}.tw .cl :is(u,.sm){cursor:pointer}.tw.grab,.tw.grab *{cursor:grabbing!important}}
+/* the answers 2 and 3 are cut at the comma */
+.hero .offer h1{white-space:pre-line}@media(max-width:340px){#start .hero .offer h1{font-size:21px}}
 /* under the levels: a question goes to X */
 #start .ns{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:none;margin:16px 3px 0;padding:0}.ns b{font:700 18px/1.3 "Hanken Grotesk",sans-serif;color:#FFF1DC}.ns .up{text-decoration:none}@media(min-width:1000px){#start .ns{justify-content:flex-start;gap:18px}}
 /* footer on one line on wide screens: logo, links, back to top */
@@ -358,7 +360,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!r
  if(v)return;if(stop||over||held||!seen){if(!held)x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30);return start};
 row($('tw'));
 // one answer for each question, in the same order. The first question and the first answer are in the page
-const ASK=[document.querySelector('.ask1').textContent,'Your idea needs a name?','Is your name already taken?'],SAY=[document.querySelector('.hero h1').textContent,'Share your idea, I find a name made for it...','No problem, I find you a better one...'];
+const ASK=[document.querySelector('.ask1').textContent,'Your idea needs a name?','Is your name already taken?'],SAY=[document.querySelector('.hero h1').textContent,'Share your idea,\nI find the right\u00a0name...','No problem,\nI find you a better\u00a0one...'];
 // ---- alive: the question above and the answer in the bubble are a conversation on ONE clock: the question writes itself very fast in front of an empty bubble, the answer starts right after its last letter, 5 seconds to read, then the next question. Only while they are on screen (or on a tap on the character). The first question is in the page: search engines, screen readers and visitors without animations get that one
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,a=o.querySelector('.ask1'),Q=ASK;let k=0,w=0,n=-1,on=true;h.setAttribute('aria-label',SAY[0]);a.setAttribute('role','text');a.setAttribute('aria-label',Q[0]);
 const set=(e,t)=>{e.innerHTML='<span aria-hidden="true"></span><span aria-hidden="true" style="visibility:hidden"></span>';return i=>{e.firstChild.textContent=t.slice(0,i);e.lastChild.textContent=t.slice(i)}},
