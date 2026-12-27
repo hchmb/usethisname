@@ -70,6 +70,10 @@ os.makedirs(os.path.join(out, "wall"), exist_ok=True)
 page = open(os.path.join(here, "wall.html"), encoding="utf-8").read().replace("/*WALL*/", json.dumps(wall, ensure_ascii=False).replace("</", "<\\/"))
 open(os.path.join(out, "wall", "index.html"), "w", encoding="utf-8").write(page)
 
+# THANKS (usethisname.com/thanks): PayPal brings the client here after the payment (Auto-return in each payment link)
+os.makedirs(os.path.join(out, "thanks"), exist_ok=True)
+shutil.copy(os.path.join(here, "thanks.html"), os.path.join(out, "thanks", "index.html"))
+
 # TERMS and PRIVACY (usethisname.com/terms and /privacy), texts in legal.md
 runpy.run_path(os.path.join(here, "legal.py"))
 print(len(names), "names,", sum(not n.get("gone") for n in names), "still free")
