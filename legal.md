@@ -22,7 +22,7 @@ You pay once, by PayPal, before I start.
 There is no subscription.
 
 ## You buy the domain yourself
-Its price is not included.
+The domain purchase is not included.
 You register it in your own name.
 You take the usernames yourself, in each app.
 
