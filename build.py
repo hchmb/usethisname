@@ -50,7 +50,7 @@ version = hashlib.sha256(page.encode()).hexdigest()[:12]
 page = page.replace("/*VERSION*/", version)
 open(os.path.join(out, "version.txt"), "w").write(version)
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-for f in ("ape.webp", "faces.jpg", "share.jpg", "404.html", "_headers", "robots.txt", "sitemap.xml", "logo.svg", "header.svg", "favicon.ico", "site.webmanifest", "icon-48.png", "icon-96.png", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask-512.png"):
+for f in ("ape.webp", "faces.jpg", "share.jpg", "404.html", "_headers", "robots.txt", "sitemap.xml", "logo.svg", "header.svg", "mark.svg", "favicon.ico", "site.webmanifest", "icon-48.png", "icon-96.png", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask-512.png"):
     shutil.copy(os.path.join(here, f), out)
 
 shutil.copytree(os.path.join(here, "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)

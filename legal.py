@@ -10,6 +10,9 @@ CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-displa
 :root{color-scheme:dark;--gold:#FF7F66;--soft:#D5E6DD;--ln:#2A5E4B;--px:"Outfit",sans-serif}*{box-sizing:border-box}
 body{margin:0;background:#0A2B21;color:#FFF1DC;font:400 16px/1.5 "Hanken Grotesk",sans-serif}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .in{padding-inline:max(16px,calc(50vw - 560px))}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:auto;height:52px}
+/* the sentence next to the logo in the header */
+.tl{display:grid;font:800 clamp(21.5px,6.77vw,26.6px)/.853 "Outfit",sans-serif;letter-spacing:-.2px;text-align:left;white-space:nowrap;color:#FFF1DC}.tl em{font-style:normal;color:#FF7F66}
+.top a:first-child{display:flex;align-items:center;gap:9px;text-decoration:none}
 .top a+a{font:400 20px/1 var(--px);padding:8px 12px 10px;border:1.5px solid #3C7D66;border-radius:12px;color:#FFF1DC;text-decoration:none}.top a+a:hover,footer a:hover{color:var(--gold)}
 .head{background:#0E3B2E;padding-block:26px 24px}h1{margin:0;font:400 clamp(44px,12vw,72px)/1 var(--px);color:var(--gold)}.head p{margin:8px 0 0;font-size:15px;color:var(--soft)}
 main{padding-block:6px 40px}section{padding-block:18px;border-bottom:1.5px solid var(--ln)}section:last-child{border:0}h2{margin:0 0 6px;font:400 23px/1.1 var(--px);color:#FFF1DC}section p{margin:0;color:var(--soft)}
@@ -36,7 +39,7 @@ for name, other in (("Terms", "Privacy"), ("Privacy", "Terms")):
 {CSS}
 </style>
 </head>
-<body><header class="top in"><a href="../"><img src="../header.svg?v=8" alt="usethisname, home page" width="93" height="52"></a><a href="../">Home</a></header>
+<body><header class="top in"><a href="../"><img src="../mark.svg" alt="usethisname, home page" width="52" height="52"><b class="tl"><span>use this name</span><em>before they do</em></b></a><a href="../">Home</a></header>
 <div class="head in"><h1>{name}</h1><p>Last updated: {DATE}</p></div>
 <main class="in">
 {rows}</main>
