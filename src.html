@@ -358,7 +358,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!r
  if(v)return;if(stop||over||held||!seen){if(!held)x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30);return start};
 row($('tw'));
 // one answer for each question, in the same order. The first question and the first answer are in the page
-const ASK=[document.querySelector('.ask1').textContent,'Your idea needs a name?','Is your name already taken?'],SAY=[document.querySelector('.hero h1').textContent,'Tell me about it, I find a name made for it...','No problem, I find you a better one...'];
+const ASK=[document.querySelector('.ask1').textContent,'Your idea needs a name?','Is your name already taken?'],SAY=[document.querySelector('.hero h1').textContent,'Share your idea, I find a name made for it...','No problem, I find you a better one...'];
 // ---- alive: the question above and the answer in the bubble are a conversation on ONE clock: the question writes itself very fast in front of an empty bubble, the answer starts right after its last letter, 5 seconds to read, then the next question. Only while they are on screen (or on a tap on the character). The first question is in the page: search engines, screen readers and visitors without animations get that one
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,a=o.querySelector('.ask1'),Q=ASK;let k=0,w=0,n=-1,on=true;h.setAttribute('aria-label',SAY[0]);a.setAttribute('role','text');a.setAttribute('aria-label',Q[0]);
 const set=(e,t)=>{e.innerHTML='<span aria-hidden="true"></span><span aria-hidden="true" style="visibility:hidden"></span>';return i=>{e.firstChild.textContent=t.slice(0,i);e.lastChild.textContent=t.slice(i)}},
