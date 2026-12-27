@@ -9,7 +9,7 @@ DATE, MAIL, X = "27 December 2026", "hello@usethisname.com", "https://x.com/itsd
 CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(../fonts/hanken.woff2) format("woff2")}@font-face{font-family:"Outfit";size-adjust:79%;font-display:swap;src:url(../fonts/outfit.woff2) format("woff2")}
 :root{color-scheme:dark;--gold:#FF7F66;--soft:#D5E6DD;--ln:#2A5E4B;--px:"Outfit",sans-serif}*{box-sizing:border-box}
 body{margin:0;background:#0A2B21;color:#FFF1DC;font:400 16px/1.5 "Hanken Grotesk",sans-serif}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.in{padding-inline:max(16px,calc(50vw - 560px))}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:auto;height:44px}
+.in{padding-inline:max(16px,calc(50vw - 560px))}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:auto;height:52px}
 .top a+a{font:400 20px/1 var(--px);padding:8px 12px 10px;border:1.5px solid #3C7D66;border-radius:12px;color:#FFF1DC;text-decoration:none}.top a+a:hover,footer a:hover{color:var(--gold)}
 .head{background:#0E3B2E;padding-block:26px 24px}h1{margin:0;font:400 clamp(44px,12vw,72px)/1 var(--px);color:var(--gold)}.head p{margin:8px 0 0;font-size:15px;color:var(--soft)}
 main{padding-block:6px 40px}section{padding-block:18px;border-bottom:1.5px solid var(--ln)}section:last-child{border:0}h2{margin:0 0 6px;font:400 23px/1.1 var(--px);color:#FFF1DC}section p{margin:0;color:var(--soft)}
@@ -31,12 +31,12 @@ for name, other in (("Terms", "Privacy"), ("Privacy", "Terms")):
 <meta name="description" content="{name} of usethisname.com.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://usethisname.com/{name.lower()}/">
-<link rel="icon" type="image/png" sizes="48x48" href="../icon-48.png?v=6"><link rel="icon" type="image/png" sizes="96x96" href="../icon-96.png?v=6"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=6"><link rel="icon" type="image/svg+xml" sizes="any" href="../logo.svg?v=6"><link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png?v=6"><link rel="manifest" href="../site.webmanifest?v=6">
+<link rel="icon" type="image/png" sizes="48x48" href="../icon-48.png?v=7"><link rel="icon" type="image/png" sizes="96x96" href="../icon-96.png?v=7"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=7"><link rel="icon" type="image/svg+xml" sizes="any" href="../logo.svg?v=7"><link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png?v=7"><link rel="manifest" href="../site.webmanifest?v=7">
 <style>
 {CSS}
 </style>
 </head>
-<body><header class="top in"><a href="../"><img src="../header.svg?v=7" alt="usethisname, home page" width="80" height="44"></a><a href="../">Home</a></header>
+<body><header class="top in"><a href="../"><img src="../header.svg?v=8" alt="usethisname, home page" width="93" height="52"></a><a href="../">Home</a></header>
 <div class="head in"><h1>{name}</h1><p>Last updated: {DATE}</p></div>
 <main class="in">
 {rows}</main>
