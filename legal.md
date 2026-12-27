@@ -10,7 +10,8 @@ Contact: hello@usethisname.com
 You can also send me a message on X.
 
 ## What I sell
-I look for names and I send you ideas.
+Level 2: 5 ready-made names, in your niche.
+Levels 3 to 5: 5 tailor-made names, for your idea.
 You buy my search work.
 The domain and the usernames are not included.
 What each level includes is on the home page.
@@ -27,7 +28,7 @@ You take the usernames yourself, in each app.
 
 ## When you get your names
 Levels 2 to 5: in 72 hours or less.
-The time starts after your payment and your idea.
+It starts after your payment and your message.
 If I am late, you can ask for a full refund.
 This ends when I send the names.
 
@@ -48,7 +49,7 @@ To ask, write to hello@usethisname.com.
 
 ## Each name sold once
 I don't sell the same name to two clients.
-Someone else can still have the same idea alone.
+Someone else can still think of it alone.
 
 ## No trademark service
 I don't check trademarks and I give no legal advice.
