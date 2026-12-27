@@ -8,7 +8,7 @@ text = open(os.path.join(here, "legal.md"), encoding="utf-8").read()
 DATE, MAIL, X = "27 December 2026", "hello@usethisname.com", "https://x.com/itsdomainer"
 CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(../fonts/hanken.woff2) format("woff2")}@font-face{font-family:"Jersey 20";font-display:swap;src:url(../fonts/jersey.woff2) format("woff2")}
 :root{color-scheme:dark;--gold:#ffc83d;--soft:#d3d9ec;--ln:#2b3350;--px:"Jersey 20",sans-serif}*{box-sizing:border-box}
-body{margin:0;background:#0b0d1a;color:#f6f1e3;font:400 16px/1.5 "Hanken Grotesk",sans-serif}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body{margin:0;background:#0b0d1a;color:#f6f1e3;font:400 16px/1.5 "Hanken Grotesk",sans-serif}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .in{padding-inline:max(16px,calc(50vw - 560px))}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:54px;background:#000}.top img{display:block;width:160px;height:auto}
 .top a+a{font:400 20px/1 var(--px);padding:8px 12px 10px;border:1.5px solid var(--gold);text-decoration:none}
 .head{background:#161d36;padding-block:26px 24px}h1{margin:0;font:400 clamp(44px,12vw,72px)/1 var(--px);color:var(--gold)}.head p{margin:8px 0 0;font-size:15px;color:var(--soft)}
