@@ -64,9 +64,15 @@ The terms of the day you paid stay yours.
 # Privacy
 
 ## What this site keeps
-No account, no ads, no visitor tracking.
+No account, no ads, no cookies.
 Your browser can keep the version of the page.
 It is only used to show you the newest version.
+
+## Visitor statistics
+Umami counts visits, without cookies.
+It uses your IP address, device and city.
+It also sees which site you came from.
+I never see who you are.
 
 ## Hosting
 Cloudflare hosts the site.

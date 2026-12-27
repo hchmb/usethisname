@@ -5,7 +5,8 @@ import html, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 out = sys.argv[1]
 text = open(os.path.join(here, "legal.md"), encoding="utf-8").read()
-DATE, MAIL, X = "27 December 2026", "hello@usethisname.com", "https://x.com/itsdomainer"
+DATE = {"Terms": "27 December 2026", "Privacy": "28 December 2026"}
+MAIL, X = "hello@usethisname.com", "https://x.com/itsdomainer"
 CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(../fonts/hanken.woff2) format("woff2")}@font-face{font-family:"Outfit";size-adjust:79%;font-display:swap;src:url(../fonts/outfit.woff2) format("woff2")}
 :root{color-scheme:dark;--gold:#FF7F66;--soft:#D5E6DD;--ln:#2A5E4B;--px:"Outfit",sans-serif}*{box-sizing:border-box}
 body{margin:0;background:#0A2B21;color:#FFF1DC;font:400 16px/1.5 "Hanken Grotesk",sans-serif}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -38,7 +39,7 @@ for name, other in (("Terms", "Privacy"), ("Privacy", "Terms")):
 </style>
 </head>
 <body><header class="top in"><a href="../"><img src="../block.svg" alt="usethisname: use this name before they do, home page" width="141" height="30"></a><a href="../">Home</a></header>
-<div class="head in"><h1>{name}</h1><p>Last updated: {DATE}</p></div>
+<div class="head in"><h1>{name}</h1><p>Last updated: {DATE[name]}</p></div>
 <main class="in">
 {rows}</main>
 <footer class="in"><a href="../">Home</a><a href="../{other.lower()}/">{other}</a><a href="{X}" target="_blank" rel="noopener">Contact</a></footer></body>

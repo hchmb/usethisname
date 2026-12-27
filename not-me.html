@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* www and http go to the one address */if(/^(www\.)?usethisname\.com$/.test(location.hostname)&&(location.hostname[0]==="w"||location.protocol==="http:"))location.replace("https://usethisname.com"+location.pathname+location.search+location.hash)</script>
+<title>Visits on this device, usethisname</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png?v=7"><link rel="icon" type="image/svg+xml" sizes="any" href="/logo.svg?v=7">
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:400 800;src:url(/fonts/hanken.woff2) format("woff2")}@font-face{font-family:"Outfit";size-adjust:79%;src:url(/fonts/outfit.woff2) format("woff2")}
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;text-align:center;background:#0A2B21;color:#FFF1DC;font:500 18px/1.4 "Hanken Grotesk",sans-serif}
+img{display:block;width:auto;height:46px}h1{margin:34px 0 0;font:400 clamp(44px,12vw,72px)/1 "Outfit",sans-serif;color:#FF7F66}p{margin:14px 0 24px}button{border:0;cursor:pointer;border-radius:12px;min-height:50px;padding:0 28px 3px;background:#FFF1DC;color:#0A2B21;font:400 22px/1 "Outfit",sans-serif}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body><a href="/"><img src="/block.svg" alt="usethisname: use this name before they do" width="215" height="46"></a><h1 id="h" role="status"></h1><p id="p"></p><button id="b" type="button"></button>
+<script>
+// Opening this page takes the browser out of the visit count. count.html reads the same key, and so does Umami.
+const KEY='umami.disabled',$=i=>document.getElementById(i);
+const set=off=>{
+  try{off?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY);off=localStorage.getItem(KEY)==='1'}
+  catch{$('h').textContent='Not saved';$('p').textContent="This browser can't remember it.";$('b').hidden=true;return}
+  $('h').textContent=off?'Not counted':'Counted';
+  $('p').textContent=off?'Your visits in this browser are ignored.':'Your visits in this browser are counted.';
+  $('b').textContent=off?'Count me again':"Don't count me";
+  $('b').onclick=()=>set(!off)};
+set(true);
+</script></body>
+</html>
