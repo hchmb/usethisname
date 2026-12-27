@@ -236,6 +236,8 @@ footer small{display:block;margin-top:12px;font:400 13.5px/1.3 "Hanken Grotesk",
 #said .tp{gap:10px}#said .tp span{margin-left:0}
 /* moving row: the extensions in cream like the apps, only the dot in coral */
 .mv .ext{color:inherit}.mv .ext em{font-style:normal;color:var(--gold)}
+/* tweets with a mouse: the hand says the row can be dragged */
+@media(hover:hover) and (pointer:fine){.tw{user-select:none;-webkit-user-select:none}.tw,.tw .cl{cursor:grab}.tw .cl :is(u,.sm){cursor:pointer}.tw.grab,.tw.grab *{cursor:grabbing!important}}
 /* under the levels: a question goes to X */
 #start .ns{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:none;margin:16px 3px 0;padding:0}.ns b{font:700 18px/1.3 "Hanken Grotesk",sans-serif;color:#FFF1DC}.ns .up{text-decoration:none}@media(min-width:1000px){#start .ns{justify-content:flex-start;gap:18px}}
 /* footer on one line on wide screens: logo, links, back to top */
@@ -325,12 +327,21 @@ $('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;const on=b.g
 if(location.protocol==='https:'){const V='/*VERSION*/',look=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(!/^[0-9a-f]{12}$/.test(v)||v===V||sessionStorage.v===v)return;sessionStorage.v=v;return fetch(location.pathname,{cache:'reload'}).then(()=>location.reload())}).catch(()=>{});look();document.addEventListener('visibilitychange',()=>document.hidden||look())}
 /* a row of cards that moves by itself. Every row goes to the left at the same speed. Returns the function that reads the cards again */
 const row=t=>{let x=0,stop=false,seen=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(t);
-/* It never stops by itself. Only a sideways swipe moves it by hand, then it goes on. Keyboard focus pauses it */
+/* It never stops by itself. On a phone a sideways swipe moves it, then it goes on. With a mouse it stops while the mouse is on it, and can be dragged both ways. Keyboard focus pauses it */
 let sx=0,sy=0,hand=false,was=-1,still=0;const free=()=>stop=t.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
 t.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 t.addEventListener('touchmove',e=>{const dx=Math.abs(e.touches[0].clientX-sx),dy=Math.abs(e.touches[0].clientY-sy);if(dx>8&&dx>dy)hand=drag=true},{passive:true});
 let drag=false;['touchend','touchcancel'].forEach(e=>t.addEventListener(e,()=>{drag=false},{passive:true}));
-t.addEventListener('focusin',free);t.addEventListener('focusout',()=>stop=false);['pageshow','focus'].forEach(e=>addEventListener(e,free));document.addEventListener('visibilitychange',()=>{drag=hand=false;free()});
+t.addEventListener('focusin',free);t.addEventListener('focusout',()=>stop=false);['pageshow','focus'].forEach(e=>addEventListener(e,free));document.addEventListener('visibilitychange',()=>{drag=hand=over=false;drop();free()});
+/* the mouse: a move of more than 5 pixels is a drag, and never opens a tweet. Less is a normal click */
+let over=false,held=false,moved=false,from=0,mx=0;const mouse=e=>e.pointerType==='mouse',drop=()=>{if(!held)return;held=false;t.classList.remove('grab');if(moved)setTimeout(()=>moved=false)};
+t.addEventListener('pointerenter',e=>{if(mouse(e))over=true});t.addEventListener('pointerleave',e=>{if(mouse(e))over=false});
+t.addEventListener('pointerdown',e=>{if(!mouse(e)||e.button)return;held=true;moved=hand=false;from=mx=e.clientX;x=t.scrollLeft});
+t.addEventListener('pointermove',e=>{if(!mouse(e))return;if(!held){over=true;return}if(!(e.buttons&1)){drop();return}
+ if(!moved){if(Math.abs(e.clientX-from)<6)return;moved=true;t.setPointerCapture(e.pointerId);t.classList.add('grab')}
+ x-=e.clientX-mx;mx=e.clientX;if(W)wrap();t.scrollLeft=x});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>t.addEventListener(n,drop));addEventListener('pointerup',drop);addEventListener('blur',drop);
+t.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);t.addEventListener('dragstart',e=>e.preventDefault());
 /* endless: the card that leaves on one side comes back on the other */
 let q=[],W=0,hi=0,lo=0;const next=()=>{const c=q.shift();c.style.order=++hi;q.push(c)},back=()=>{const c=q.pop();c.style.order=--lo;q.unshift(c)};
 const wrap=()=>{let v=x;while(v>=2*W){next();v-=W}while(v<W/2){back();v+=W}if(v!==x)t.scrollLeft=x=v};
@@ -338,7 +349,7 @@ const start=()=>{hi=lo=W=0;t.querySelectorAll('li').forEach(l=>l.style.order='')
 /* measured on screen only. Too few cards to fill the row: it stays still */
 const ready=()=>{if(W)return true;q=[...t.querySelectorAll('li')].filter(l=>l.offsetWidth);const w=q.length>1?q[1].offsetLeft-q[0].offsetLeft:0;if(w<=0||(q.length-2)*w<t.clientWidth)return false;W=w;back();t.scrollLeft=x=W;return true};ready();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!ready())return;if(hand){const p=t.scrollLeft;still=p===was?still+1:0;was=p;x=p;if(!drag&&still>1){hand=false;wrap()}return} /* after a swipe: wait until the row has finished sliding */
- if(stop||!seen){x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30);return start};
+ if(stop||over||held||!seen){if(!held)x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30);return start};
 row($('tw'));
 // ---- alive: the bubble writes itself, then again after 5 seconds while it is on screen (or on a tap on the character), the names pop when they come on screen
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,T=h.textContent;let k=0,w=0,on=true;h.setAttribute('aria-label',T);
