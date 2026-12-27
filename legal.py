@@ -6,15 +6,15 @@ here = os.path.dirname(os.path.abspath(__file__))
 out = sys.argv[1]
 text = open(os.path.join(here, "legal.md"), encoding="utf-8").read()
 DATE, MAIL, X = "27 December 2026", "hello@usethisname.com", "https://x.com/itsdomainer"
-CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(../fonts/hanken.woff2) format("woff2")}@font-face{font-family:"Jersey 20";font-display:swap;src:url(../fonts/jersey.woff2) format("woff2")}
-:root{color-scheme:dark;--gold:#ffc83d;--soft:#d3d9ec;--ln:#2b3350;--px:"Jersey 20",sans-serif}*{box-sizing:border-box}
-body{margin:0;background:#0b0d1a;color:#f6f1e3;font:400 16px/1.5 "Hanken Grotesk",sans-serif}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.in{padding-inline:max(16px,calc(50vw - 560px))}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:54px;background:#000}.top img{display:block;width:160px;height:auto}
-.top a+a{font:400 20px/1 var(--px);padding:8px 12px 10px;border:1.5px solid var(--gold);text-decoration:none}
-.head{background:#161d36;padding-block:26px 24px}h1{margin:0;font:400 clamp(44px,12vw,72px)/1 var(--px);color:var(--gold)}.head p{margin:8px 0 0;font-size:15px;color:var(--soft)}
-main{padding-block:6px 40px}section{padding-block:18px;border-bottom:1.5px solid var(--ln)}section:last-child{border:0}h2{margin:0 0 6px;font:400 23px/1.1 var(--px);color:#fff6e0}section p{margin:0;color:var(--soft)}
+CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(../fonts/hanken.woff2) format("woff2")}@font-face{font-family:"Outfit";size-adjust:79%;font-display:swap;src:url(../fonts/outfit.woff2) format("woff2")}
+:root{color-scheme:dark;--gold:#FF7F66;--soft:#D5E6DD;--ln:#2A5E4B;--px:"Outfit",sans-serif}*{box-sizing:border-box}
+body{margin:0;background:#0A2B21;color:#FFF1DC;font:400 16px/1.5 "Hanken Grotesk",sans-serif}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.in{padding-inline:max(16px,calc(50vw - 560px))}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:auto;height:44px}
+.top a+a{font:400 20px/1 var(--px);padding:8px 12px 10px;border:1.5px solid var(--gold);border-radius:12px;text-decoration:none}
+.head{background:#0E3B2E;padding-block:26px 24px}h1{margin:0;font:400 clamp(44px,12vw,72px)/1 var(--px);color:var(--gold)}.head p{margin:8px 0 0;font-size:15px;color:var(--soft)}
+main{padding-block:6px 40px}section{padding-block:18px;border-bottom:1.5px solid var(--ln)}section:last-child{border:0}h2{margin:0 0 6px;font:400 23px/1.1 var(--px);color:#FFF1DC}section p{margin:0;color:var(--soft)}
 @media(min-width:900px){section{display:grid;grid-template-columns:420px 1fr;padding-block:24px}h2{font-size:28px;margin:0}section p{font-size:17px}}
-footer{border-top:2px solid #39466b;padding-block:20px 26px;display:flex;flex-wrap:wrap;gap:12px 26px;font-size:15px}footer a{color:var(--soft);text-decoration:none}"""
+footer{border-top:2px solid #3C7D66;padding-block:20px 26px;display:flex;flex-wrap:wrap;gap:12px 26px;font-size:15px}footer a{color:var(--soft);text-decoration:none}"""
 
 for name, other in (("Terms", "Privacy"), ("Privacy", "Terms")):
     part = re.search(rf"^# {name}\n(.*?)(?=^# |\Z)", text, re.S | re.M).group(1)
@@ -31,12 +31,12 @@ for name, other in (("Terms", "Privacy"), ("Privacy", "Terms")):
 <meta name="description" content="{name} of usethisname.com.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://usethisname.com/{name.lower()}/">
-<link rel="icon" type="image/png" sizes="48x48" href="../icon-48.png"><link rel="icon" type="image/svg+xml" href="../logo.svg"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../icon-48.png?v=2"><link rel="icon" type="image/svg+xml" href="../logo.svg?v=2"><link rel="apple-touch-icon" href="../icon-180.png?v=2">
 <style>
 {CSS}
 </style>
 </head>
-<body><header class="top in"><a href="../"><img src="../header.svg?v=6" alt="usethisname, home page" width="160" height="30"></a><a href="../">Home</a></header>
+<body><header class="top in"><a href="../"><img src="../header.svg?v=7" alt="usethisname, home page" width="80" height="44"></a><a href="../">Home</a></header>
 <div class="head in"><h1>{name}</h1><p>Last updated: {DATE}</p></div>
 <main class="in">
 {rows}</main>
