@@ -357,9 +357,12 @@ const ready=()=>{if(W)return true;q=[...t.querySelectorAll('li')].filter(l=>l.of
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!ready())return;if(hand){v=0;const p=t.scrollLeft;still=p===was?still+1:0;was=p;x=p;if(!drag&&still>1){hand=false;wrap()}return} /* after a swipe: wait until the row has finished sliding */
  if(v)return;if(stop||over||held||!seen){if(!held)x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30);return start};
 row($('tw'));
-// ---- alive: the bubble writes itself, then again after 5 seconds while it is on screen (or on a tap on the character), the names pop when they come on screen
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,T=h.textContent;let k=0,w=0,on=true;h.setAttribute('aria-label',T);
-const again=()=>{clearTimeout(w);w=setTimeout(()=>on&&!document.hidden?say():again(),5000)},say=()=>{clearInterval(k);clearTimeout(w);let i=0;h.innerHTML='<span></span><span style="visibility:hidden"></span>';h.lastChild.textContent=T;o.classList.add('talk');k=setInterval(()=>{i++;h.firstChild.textContent=T.slice(0,i);h.lastChild.textContent=T.slice(i);if(i>=T.length){clearInterval(k);o.classList.remove('talk');again()}},45)};say();new IntersectionObserver(e=>on=e[0].isIntersecting).observe(h);o.querySelector('.face').onclick=say;}
+// one answer for each question, in the same order. The first question and the first answer are in the page
+const ASK=[document.querySelector('.ask1').textContent,'Your idea needs a name?','Is your name already taken?'],SAY=[document.querySelector('.hero h1').textContent,'Tell me about it, I find a name made for it...','No problem, I find you a better one...'];
+// ---- alive: the question above and the answer in the bubble write themselves together on ONE clock: same start, same end, same 5 seconds of pause, then the next question. Only while they are on screen (or on a tap on the character). The first question is in the page: search engines, screen readers and visitors without animations get that one
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,a=o.querySelector('.ask1'),Q=ASK;let k=0,w=0,n=-1,on=true;h.setAttribute('aria-label',SAY[0]);a.setAttribute('role','text');a.setAttribute('aria-label',Q[0]);
+const set=(e,t)=>{e.innerHTML='<span aria-hidden="true"></span><span aria-hidden="true" style="visibility:hidden"></span>';return p=>{const i=Math.round(t.length*p);e.firstChild.textContent=t.slice(0,i);e.lastChild.textContent=t.slice(i)}},
+again=()=>{clearTimeout(w);w=setTimeout(()=>on&&!document.hidden?say():again(),5000)},say=()=>{clearInterval(k);clearTimeout(w);n=(n+1)%Q.length;const T=SAY[n],q=set(a,Q[n]),r=set(h,T);let i=0;q(0);r(0);o.classList.add('talk');k=setInterval(()=>{i++;q(i/T.length);r(i/T.length);if(i>=T.length){clearInterval(k);o.classList.remove('talk');again()}},45)};say();new IntersectionObserver(e=>on=e[0].isIntersecting).observe(h);o.querySelector('.face').onclick=say;}
 if(FORM){$('l1').disabled=false;$('l1').textContent='Get the newsletter';$('l1').onclick=()=>open(FORM,'_blank','noopener')}
 // levels 3 to 5: the extension goes in the message, the same choice shows in the 3 levels
 document.querySelectorAll('.ext5').forEach(g=>g.onclick=e=>{const t=e.target.closest('button')?.textContent;if(!t)return;document.querySelectorAll('.ext5 button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===t));document.querySelectorAll('.lv .ask:not(#l2)').forEach(a=>a.dataset.m=a.dataset.m.replace(/My extension: .*/,'My extension: '+t))});
@@ -375,7 +378,9 @@ route();addEventListener('hashchange',route);
 // The button of the top bar hides while the big yellow box button is on screen
 new IntersectionObserver(e=>$('app').classList.toggle('athero',e[0].isIntersecting)).observe($('hb'));
 // the bubble ends where its longest line ends. The hidden rest of the sentence is always there, so the size never changes while it writes itself
-const bubble=()=>{const h=document.querySelector('.hero h1');h.style.width='';if(!h.offsetWidth)return;const g=document.createRange();g.selectNodeContents(h);const l=[...g.getClientRects()],c=getComputedStyle(h);h.style.width=Math.ceil(Math.max(...l.map(a=>a.right))-Math.min(...l.map(a=>a.left))+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+parseFloat(c.borderLeftWidth)*2+1)+'px'};
+/* measured with the 3 answers: the bubble keeps one size, so the page never moves */
+const bubble=()=>{const h=document.querySelector('.hero h1');h.style.width=h.style.minHeight='';if(!h.offsetWidth)return;const now=[...h.childNodes],c=getComputedStyle(h),g=document.createRange(),each=f=>Math.max(...SAY.map(t=>{h.textContent=t;return f()}));
+h.style.width=Math.ceil(each(()=>{g.selectNodeContents(h);const l=[...g.getClientRects()];return Math.max(...l.map(a=>a.right))-Math.min(...l.map(a=>a.left))})+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+parseFloat(c.borderLeftWidth)*2+1)+'px';h.style.minHeight=each(()=>h.offsetHeight)+'px';h.replaceChildren(...now)};
 new ResizeObserver(bubble).observe(document.querySelector('.offer'));
 document.fonts.ready.then(bubble);document.fonts.addEventListener('loadingdone',bubble);addEventListener('resize',bubble);
 }
