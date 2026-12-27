@@ -31,7 +31,7 @@ for name, other in (("Terms", "Privacy"), ("Privacy", "Terms")):
 <meta name="description" content="{name} of usethisname.com.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://usethisname.com/{name.lower()}/">
-<link rel="icon" type="image/png" sizes="48x48" href="../icon-48.png?v=3"><link rel="icon" type="image/png" sizes="96x96" href="../icon-96.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=3"><link rel="icon" type="image/svg+xml" sizes="any" href="../logo.svg?v=3"><link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png?v=3"><link rel="manifest" href="../site.webmanifest?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="../icon-48.png?v=4"><link rel="icon" type="image/png" sizes="96x96" href="../icon-96.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=4"><link rel="icon" type="image/svg+xml" sizes="any" href="../logo.svg?v=4"><link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png?v=4"><link rel="manifest" href="../site.webmanifest?v=4">
 <style>
 {CSS}
 </style>
