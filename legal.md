@@ -34,7 +34,8 @@ If I am late, you can ask for a full refund.
 This ends when I send the names.
 
 ## Available at that moment
-I check each domain just before I send it.
+Every name is available when I send it.
+I check the domain and the usernames you ordered just before.
 Someone else can take a name before you do.
 An app can refuse a username that looks available.
 
