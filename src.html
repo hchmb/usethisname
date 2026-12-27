@@ -329,27 +329,31 @@ if(location.protocol==='https:'){const V='/*VERSION*/',look=()=>fetch('version.t
 const row=t=>{let x=0,stop=false,seen=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(t);
 /* It never stops by itself. On a phone a sideways swipe moves it, then it goes on. With a mouse it stops while the mouse is on it, and can be dragged both ways. Keyboard focus pauses it */
 let sx=0,sy=0,hand=false,was=-1,still=0;const free=()=>stop=t.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
-t.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+t.addEventListener('touchstart',e=>{v=0;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 t.addEventListener('touchmove',e=>{const dx=Math.abs(e.touches[0].clientX-sx),dy=Math.abs(e.touches[0].clientY-sy);if(dx>8&&dx>dy)hand=drag=true},{passive:true});
 let drag=false;['touchend','touchcancel'].forEach(e=>t.addEventListener(e,()=>{drag=false},{passive:true}));
-t.addEventListener('focusin',free);t.addEventListener('focusout',()=>stop=false);['pageshow','focus'].forEach(e=>addEventListener(e,free));document.addEventListener('visibilitychange',()=>{drag=hand=over=false;drop();free()});
+t.addEventListener('focusin',free);t.addEventListener('focusout',()=>stop=false);['pageshow','focus'].forEach(e=>addEventListener(e,free));document.addEventListener('visibilitychange',()=>{drag=hand=over=false;v=0;drop();free()});
 /* the mouse: a move of more than 5 pixels is a drag, and never opens a tweet. Less is a normal click */
-let over=false,held=false,moved=false,from=0,mx=0;const mouse=e=>e.pointerType==='mouse',drop=()=>{if(!held)return;held=false;t.classList.remove('grab');if(moved)setTimeout(()=>moved=false)};
+let over=false,held=false,moved=false,from=0,mx=0;const mouse=e=>e.pointerType==='mouse',drop=e=>{if(!held)return;held=false;t.classList.remove('grab');if(!moved)return;setTimeout(()=>moved=false);if(e&&e.type==='pointerup')throwIt(e.timeStamp)};
+/* a hard pull: the row keeps sliding the same way and slows down gently. v is in pixels per ms, 1.4 at most so it stays calm: about 4 cards */
+let v=0,caught=false,path=[];const calm=matchMedia('(prefers-reduced-motion:reduce)'),throwIt=now=>{const p=path.filter(a=>now-a[0]<100);const z=p[p.length-1];if(calm.matches||!W||p.length<2||now-z[0]>60)return;
+ const s=(p[0][1]-z[1])/Math.max(z[0]-p[0][0],16);if(Math.abs(s)<.25)return;v=Math.max(-1.4,Math.min(1.4,s));let last=0;
+ requestAnimationFrame(function go(n){if(!v)return;const d=last?Math.min(n-last,50):16;last=n;x+=v*d;v*=Math.exp(-d/800);wrap();t.scrollLeft=x;if(Math.abs(v)<.02)v=0;else requestAnimationFrame(go)})};
 t.addEventListener('pointerenter',e=>{if(mouse(e))over=true});t.addEventListener('pointerleave',e=>{if(mouse(e))over=false});
-t.addEventListener('pointerdown',e=>{if(!mouse(e)||e.button)return;held=true;moved=hand=false;from=mx=e.clientX;x=t.scrollLeft});
+t.addEventListener('pointerdown',e=>{if(!mouse(e)||e.button)return;held=true;caught=Math.abs(v)>.3;v=0;moved=hand=false;from=mx=e.clientX;path=[[e.timeStamp,mx]];x=t.scrollLeft});
 t.addEventListener('pointermove',e=>{if(!mouse(e))return;if(!held){over=true;return}if(!(e.buttons&1)){drop();return}
  if(!moved){if(Math.abs(e.clientX-from)<6)return;moved=true;t.setPointerCapture(e.pointerId);t.classList.add('grab')}
- x-=e.clientX-mx;mx=e.clientX;if(W)wrap();t.scrollLeft=x});
+ x-=e.clientX-mx;mx=e.clientX;path.push([e.timeStamp,mx]);if(path.length>40)path.shift();if(W)wrap();t.scrollLeft=x});
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>t.addEventListener(n,drop));addEventListener('pointerup',drop);addEventListener('blur',drop);
-t.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);t.addEventListener('dragstart',e=>e.preventDefault());
+t.addEventListener('click',e=>{if(moved||caught){e.preventDefault();e.stopPropagation()}},true);t.addEventListener('dragstart',e=>e.preventDefault());
 /* endless: the card that leaves on one side comes back on the other */
 let q=[],W=0,hi=0,lo=0;const next=()=>{const c=q.shift();c.style.order=++hi;q.push(c)},back=()=>{const c=q.pop();c.style.order=--lo;q.unshift(c)};
 const wrap=()=>{let v=x;while(v>=2*W){next();v-=W}while(v<W/2){back();v+=W}if(v!==x)t.scrollLeft=x=v};
 const start=()=>{hi=lo=W=0;t.querySelectorAll('li').forEach(l=>l.style.order='');t.scrollLeft=x=0};start();
 /* measured on screen only. Too few cards to fill the row: it stays still */
 const ready=()=>{if(W)return true;q=[...t.querySelectorAll('li')].filter(l=>l.offsetWidth);const w=q.length>1?q[1].offsetLeft-q[0].offsetLeft:0;if(w<=0||(q.length-2)*w<t.clientWidth)return false;W=w;back();t.scrollLeft=x=W;return true};ready();
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!ready())return;if(hand){const p=t.scrollLeft;still=p===was?still+1:0;was=p;x=p;if(!drag&&still>1){hand=false;wrap()}return} /* after a swipe: wait until the row has finished sliding */
- if(stop||over||held||!seen){if(!held)x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30);return start};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!ready())return;if(hand){v=0;const p=t.scrollLeft;still=p===was?still+1:0;was=p;x=p;if(!drag&&still>1){hand=false;wrap()}return} /* after a swipe: wait until the row has finished sliding */
+ if(v)return;if(stop||over||held||!seen){if(!held)x=t.scrollLeft;return}x++;wrap();t.scrollLeft=x},30);return start};
 row($('tw'));
 // ---- alive: the bubble writes itself, then again after 5 seconds while it is on screen (or on a tap on the character), the names pop when they come on screen
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero h1'),o=h.parentNode,T=h.textContent;let k=0,w=0,on=true;h.setAttribute('aria-label',T);
