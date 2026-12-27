@@ -7,7 +7,7 @@ To bring the names of the day back: they are in the git history, commit "Main bu
 px = the drawing: c = colors by letter, g = 14 to 16 rows of 8 letters, the left half, mirrored by the page. "." is empty, K the dark outline.
 The Wall: hidden on the home page until it has 3 names (its part and the footer link are in the git history, commit "Real examples under each niche"). /wall stays reachable.
 private.json: only how many private names wait in each category, never a name."""
-import json, os, re, runpy, shutil, sys, time, urllib.error, urllib.request
+import hashlib, json, os, re, runpy, shutil, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
@@ -46,6 +46,9 @@ os.makedirs(out, exist_ok=True)
 page = open(os.path.join(here, "src.html"), encoding="utf-8").read()
 private = open(os.path.join(here, "private.json"), encoding="utf-8").read()
 page = page.replace("/*PRIVATE*/", private)
+version = hashlib.sha256(page.encode()).hexdigest()[:12]
+page = page.replace("/*VERSION*/", version)
+open(os.path.join(out, "version.txt"), "w").write(version)
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 for f in ("ape.webp", "faces.jpg", "share.jpg", "404.html", "_headers", "robots.txt", "sitemap.xml", "logo.svg", "header.svg", "icon-48.png", "icon-180.png"):
     shutil.copy(os.path.join(here, f), out)

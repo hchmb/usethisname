@@ -47,9 +47,9 @@ After I send them: no refund.
 If your law gives you more rights, you keep them.
 To ask, write to hello@usethisname.com.
 
-## Each name sold once
-I don't sell the same name to two clients.
-Someone else can still think of it alone.
+## I never sell the same name twice
+The names I send you go to no other client.
+Someone else can still think of one alone.
 
 ## No trademark service
 I don't check trademarks and I give no legal advice.
@@ -63,7 +63,7 @@ The terms of the day you paid stay yours.
 
 ## What this site keeps
 No account, no ads, no visitor tracking.
-Your browser can keep the date of the page.
+Your browser can keep the version of the page.
 It is only used to show you the newest version.
 
 ## Hosting
