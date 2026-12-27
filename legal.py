@@ -9,7 +9,7 @@ DATE, MAIL, X = "27 December 2026", "hello@usethisname.com", "https://x.com/itsd
 CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(../fonts/hanken.woff2) format("woff2")}@font-face{font-family:"Outfit";size-adjust:79%;font-display:swap;src:url(../fonts/outfit.woff2) format("woff2")}
 :root{color-scheme:dark;--gold:#FF7F66;--soft:#D5E6DD;--ln:#2A5E4B;--px:"Outfit",sans-serif}*{box-sizing:border-box}
 body{margin:0;background:#0A2B21;color:#FFF1DC;font:400 16px/1.5 "Hanken Grotesk",sans-serif}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.in{padding-inline:max(16px,calc(50vw - 560px))}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:42px;height:42px}
+.in{padding-inline:max(16px,calc(50vw - 560px))}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:35px;height:35px}
 /* the sentence next to the logo in the header */
 .tl{display:grid;font:800 21.4px/.853 "Outfit",sans-serif;letter-spacing:-.2px;text-align:left;white-space:nowrap;color:#FFF1DC}.tl em{font-style:normal;color:#FF7F66}
 .top a:first-child{display:flex;align-items:center;gap:9px;text-decoration:none}
@@ -39,7 +39,7 @@ for name, other in (("Terms", "Privacy"), ("Privacy", "Terms")):
 {CSS}
 </style>
 </head>
-<body><header class="top in"><a href="../"><img src="../mark.svg" alt="usethisname, home page" width="42" height="42"><b class="tl"><span>use this name</span><em>before they do</em></b></a><a href="../">Home</a></header>
+<body><header class="top in"><a href="../"><img src="../mark.svg" alt="usethisname, home page" width="35" height="35"><b class="tl"><span>use this name</span><em>before they do</em></b></a><a href="../">Home</a></header>
 <div class="head in"><h1>{name}</h1><p>Last updated: {DATE}</p></div>
 <main class="in">
 {rows}</main>
