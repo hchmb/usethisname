@@ -11,6 +11,7 @@ You can also send me a message on X.
 
 ## What I sell
 Level 2: 5 ready-made names, in your niche.
+In level 2, you choose the .com or 1 username.
 Levels 3 to 5: 5 tailor-made names, for your idea.
 You buy my search work.
 The domain and the usernames are not included.
