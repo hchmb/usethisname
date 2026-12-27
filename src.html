@@ -240,6 +240,8 @@ footer small{display:block;margin-top:12px;font:400 13.5px/1.3 "Hanken Grotesk",
 @media(hover:hover) and (pointer:fine){.tw{user-select:none;-webkit-user-select:none}.tw,.tw .cl{cursor:grab}.tw .cl :is(u,.sm){cursor:pointer}.tw.grab,.tw.grab *{cursor:grabbing!important}}
 /* the answers 2 and 3 are cut at the comma */
 .hero .offer h1{white-space:pre-line}@media(max-width:340px){#start .hero .offer h1{font-size:21px}}
+/* wide screens: the question starts at the left edge of the bubble. Same place for the 3 questions */
+@media(min-width:1000px){.hero .offer{display:grid;grid-template-columns:var(--ape) auto;justify-content:center;justify-items:center}.hero .offer>*{grid-column:1/-1}.hero .offer .face{grid-column:1;grid-row:2}.hero .offer h1{grid-column:2;grid-row:2;justify-self:start}.hero .offer .ask1{grid-column:2;grid-row:1;justify-self:start;text-align:left;white-space:nowrap}}
 /* under the levels: a question goes to X */
 #start .ns{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:none;margin:16px 3px 0;padding:0}.ns b{font:700 18px/1.3 "Hanken Grotesk",sans-serif;color:#FFF1DC}.ns .up{text-decoration:none}@media(min-width:1000px){#start .ns{justify-content:flex-start;gap:18px}}
 /* footer on one line on wide screens: logo, links, back to top */
