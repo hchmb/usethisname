@@ -10,7 +10,7 @@ CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-displa
 :root{color-scheme:dark;--gold:#FF7F66;--soft:#D5E6DD;--ln:#2A5E4B;--px:"Outfit",sans-serif}*{box-sizing:border-box}
 body{margin:0;background:#0A2B21;color:#FFF1DC;font:400 16px/1.5 "Hanken Grotesk",sans-serif}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .in{padding-inline:max(16px,calc(50vw - 560px))}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:auto;height:44px}
-.top a+a{font:400 20px/1 var(--px);padding:8px 12px 10px;border:1.5px solid var(--gold);border-radius:12px;text-decoration:none}
+.top a+a{font:400 20px/1 var(--px);padding:8px 12px 10px;border:1.5px solid #3C7D66;border-radius:12px;color:#FFF1DC;text-decoration:none}.top a+a:hover,footer a:hover{color:var(--gold)}
 .head{background:#0E3B2E;padding-block:26px 24px}h1{margin:0;font:400 clamp(44px,12vw,72px)/1 var(--px);color:var(--gold)}.head p{margin:8px 0 0;font-size:15px;color:var(--soft)}
 main{padding-block:6px 40px}section{padding-block:18px;border-bottom:1.5px solid var(--ln)}section:last-child{border:0}h2{margin:0 0 6px;font:400 23px/1.1 var(--px);color:#FFF1DC}section p{margin:0;color:var(--soft)}
 @media(min-width:900px){section{display:grid;grid-template-columns:420px 1fr;padding-block:24px}h2{font-size:28px;margin:0}section p{font-size:17px}}
