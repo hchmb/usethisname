@@ -81,7 +81,9 @@ AI tools can help me search.
 I never sell your idea or publish it.
 
 ## When you subscribe
+Your email goes from the page straight to Kit.
 Kit keeps your email and sends the newsletter.
+Kit sees your IP address when you subscribe.
 Kit can show me if an email was opened.
 Every email has an unsubscribe link.
 
