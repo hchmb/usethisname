@@ -448,7 +448,7 @@ document.querySelectorAll('#la button,#l2a button').forEach(b=>{b.innerHTML=(LOG
 document.querySelectorAll('.in4 li').forEach(b=>{b.innerHTML=LOGO[b.textContent]+b.textContent}); // levels 4 and 5: the 4 apps are included, nothing to choose
 $('la').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('la').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('l3').dataset.m=$('l3').dataset.m.replace(/My app: .*/,'My app: '+b.textContent)};
 // PayPal: one payment link per level. Its note takes 200 characters: the maxlength of the 2 fields keep the order under that. An empty one keeps the old way, the message on X
-const PAY={2:'',3:'',4:'',5:''};
+const PAY={2:'https://www.paypal.com/ncp/payment/QH2NXP4LFUFF4',3:'https://www.paypal.com/ncp/payment/H8DRBEGWWUDHG',4:'https://www.paypal.com/ncp/payment/WTD6TMXVTHXC8',5:'https://www.paypal.com/ncp/payment/LYGAUFHXHPA9E'};
 let pay=null;
 const order=(n,m)=>{const v=m.split('\n').slice(1).map(l=>l.replace(/^(I want: a |My extension: |My app: |My niche: )/,'')),price=document.querySelectorAll('.lv details')[n-1].querySelector('strong').textContent;pay={n,v};$('oi').textContent=[`Level ${n}`,price,...v].join(' | ');$('ot').hidden=$('otl').hidden=n===2;$('oe').textContent='';$('od').showModal();$(n===2?'oc':'ot').focus()};
 $('ox').onclick=()=>$('od').close();
