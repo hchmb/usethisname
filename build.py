@@ -2,7 +2,7 @@
 Run: python3 -I build.py OUTPUT_FOLDER            (needs only Python and internet)
 names.json: newest names first. seen = first day online. gone = registration date, written by this script.
 g, sub = category and subcategory the name moves into after its day, hidden (both must exist in private.json).
-The home page shows no names since 26 Dec 2026: the 6 names of the day go only to the newsletter. names.json stays as the list of the names that were shown.
+The home page shows no names since 26 Dec 2026: the 5 names of the day go only to the newsletter. names.json stays as the list of the names that were shown.
 To bring the names of the day back: they are in the git history, commit "Main button, How it works, niches inside level 2, fewer tweets, Wall hidden".
 px = the drawing: c = colors by letter, g = 14 to 16 rows of 8 letters, the left half, mirrored by the page. "." is empty, K the dark outline.
 The Wall: hidden on the home page until it has 3 names (its part and the footer link are in the git history, commit "Real examples under each niche"). /wall stays reachable.
