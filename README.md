@@ -6,6 +6,7 @@ I find names with an available .com for creators, companies and AI businesses.
 - `private.json`: how many private names wait in each category. The names are not in this project
 - `src.html`: the page
 - `wall.html`, `wall.json`: The Wall, names for sale by their owners, and its list of spots
+- `legal.md`, `legal.py`: the Terms and Privacy pages
 - `build.py`: checks every name at the .com registry, writes the date when one is registered, builds the site
 
 Cloudflare builds the site after each change (`wrangler.jsonc`). The history of this project shows when each name was first added.

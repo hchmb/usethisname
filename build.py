@@ -7,7 +7,7 @@ To bring the names of the day back: they are in the git history, commit "Main bu
 px = the drawing: c = colors by letter, g = 14 to 16 rows of 8 letters, the left half, mirrored by the page. "." is empty, K the dark outline.
 The Wall: hidden on the home page until it has 3 names (its part and the footer link are in the git history, commit "Real examples under each niche"). /wall stays reachable.
 private.json: only how many private names wait in each category, never a name."""
-import json, os, re, shutil, sys, time, urllib.error, urllib.request
+import json, os, re, runpy, shutil, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
@@ -66,4 +66,7 @@ if len({w["spot"] for w in wall}) != len(wall):
 os.makedirs(os.path.join(out, "wall"), exist_ok=True)
 page = open(os.path.join(here, "wall.html"), encoding="utf-8").read().replace("/*WALL*/", json.dumps(wall, ensure_ascii=False).replace("</", "<\\/"))
 open(os.path.join(out, "wall", "index.html"), "w", encoding="utf-8").write(page)
+
+# TERMS and PRIVACY (usethisname.com/terms and /privacy), texts in legal.md
+runpy.run_path(os.path.join(here, "legal.py"))
 print(len(names), "names,", sum(not n.get("gone") for n in names), "still free")
