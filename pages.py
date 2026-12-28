@@ -1,6 +1,7 @@
 """Builds the 5 pages that Google can show under usethisname.com: domains/, usernames/, prices/, newsletter/ and questions/.
 Run by build.py, or alone: python3 -I pages.py OUTPUT_FOLDER      (the folder of the site, it already has fonts/, block.svg and the icons)
 Prices and Questions are read from src.html, so a price or an answer is changed in one place only.
+The Google descriptions stay under 80 characters, so they are rarely cut.
 The words of Domains and Usernames follow what people type in Google (its suggestions, December 2026).
 Titles stay under 38 characters: one line on Google, on phones too. No price in a title. Refunds are not on these pages: order box and Terms only."""
 import html, os, re, sys
@@ -54,7 +55,7 @@ usernames = rows([
     ("How to choose a good username", ["Easy to say, easy to type.", "15 characters or less: the limit on X.", "No year in it, it gets old fast."]),
     ("Not taken, but unavailable?", ["You see no profile, the app still says no.", "A closed account can keep its username.", "The answer comes when you register it."]),
     ("How it works", ["Tell me your idea in one message.", "I find the usernames and check them.", "You get 5 names in 72 hours or less.", "Take yours fast, it can go at any time."]),
-]) + end("Do you need the domain too?", "domains", "Find a domain name for your business")
+]) + end("Do you need the domain too?", "domains", "Find a domain name for yourself")
 
 # the 5 levels, as they are on the home page
 prices, n = "", 0
@@ -90,15 +91,15 @@ ext = chips(f'<li class="x"><span><i>.</i>{e}</span></li>' for e in ("com", "ai"
 app = chips(f"<li>{s}{a}</li>" for a, s in APPS.items())
 # folder: Google title, Google description, title on the page, lines under it, the rest of the top, the page
 PAGES = {
-    "Domains": ("Find a Domain Name for Your Business", "Tell me your idea. I find 5 available domain names for your business, each one checked at the registry and ready to register.",
-                "Find a domain name for your business", ["Tell me your idea.", "I find the names still available."], ext + START, domains),
-    "Usernames": ("Find an Available Username", "Is your username taken? I find an available username for X, Instagram, TikTok and YouTube, easy to say and ready to register.",
+    "Domains": ("Domains | Find a Domain Name", "Find a domain name for you or your business. All available, ready to register.",
+                "Find a domain name for you or your business", ["Tell me your idea.", "I find the names still available."], ext + START, domains),
+    "Usernames": ("Usernames | Find Available Usernames", "Find yours on X, Instagram, TikTok, YouTube. All available, ready to register.",
                   "Find an available username", ["Tell me your idea.", "I find the username still available."], app + START, usernames),
-    "Prices": ("Prices | Domains & Usernames", "Start from $9, up to the full brand. Pick a domain, a username or both. Every name I send is available.",
+    "Prices": ("Prices | Domains & Usernames", "Start from $9, up to the full brand. Every name I send is available.",
                "Prices", ["Every name I send is available.", "No reseller, no crazy price."], "", prices),
-    "Newsletter": ("Domain Newsletter | Names & Sales", "Names, top sales and tips, every day. 5 available .com names, the biggest domain sales and one tip, in one short email.",
+    "Newsletter": ("Newsletter | Names & Top Sales", "Names, top sales and tips, every day. One short email, unsubscribe anytime.",
                    "Names, top sales and tips, every day", ["One short email a day."], FORM, newsletter),
-    "Questions": ("Questions | Domains & Usernames", "How it works, in short answers. Is the domain included? Is the name really available? Can I choose the extension?",
+    "Questions": ("Questions | Domains & Usernames", "How it works, in short answers. Is the domain included? Is the name available?",
                   "Your questions", ["Short answers, before you start."], "", questions),
 }
 for name, (title, desc, h1, lines, more, body) in PAGES.items():
