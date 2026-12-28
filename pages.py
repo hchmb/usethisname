@@ -93,7 +93,7 @@ for name, (title, desc, h1, body) in PAGES.items():
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="https://usethisname.com/share.jpg?v=6"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="48x48" href="../icon-48.png?v=7"><link rel="icon" type="image/png" sizes="96x96" href="../icon-96.png?v=7"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=7"><link rel="icon" type="image/svg+xml" sizes="any" href="../logo.svg?v=7"><link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png?v=7"><link rel="manifest" href="../site.webmanifest?v=7">
+<link rel="icon" type="image/png" sizes="48x48" href="../icon-48.png?v=8"><link rel="icon" type="image/png" sizes="96x96" href="../icon-96.png?v=8"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=8"><link rel="icon" type="image/svg+xml" sizes="any" href="../logo.svg?v=8"><link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png?v=8"><link rel="manifest" href="../site.webmanifest?v=8">
 <style>
 {CSS}
 </style>
