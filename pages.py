@@ -66,7 +66,7 @@ ext = chips(f'<li class="x"><span><i>.</i>{e}</span></li>' for e in ("com", "ai"
 app = chips(f"<li>{s}{a}</li>" for a, s in APPS.items())
 # folder: Google title, Google description, title on the page, the rest of the page
 PAGES = {
-    "Names": ("Find a Name", "Domain or username on X, Instagram, TikTok, YouTube.", "Find a name for you or your business",
+    "Names": ("Find a Name", "Domain in your favorite extension or username on X, Instagram, TikTok, YouTube.", "Find a name for you or your business",
               say("Is your name already taken?", "I find a domain or a username.", "All available, ready to register.") + ext + app + btn("Start from $9", "levels")),
     "Prices": ("Service & Prices", "You pay for my search, not for the name.", "Prices", say("You pay for my search, not for the name.", "I find it, you register it yourself.") + prices + btn("Pick my level", "levels")),
     "Newsletter": ("Newsletter", "Names, top sales and tips, every day.", "Names, top sales and tips, every day",
