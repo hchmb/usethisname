@@ -94,11 +94,11 @@ PAGES = {
                 "Find a domain name for your business", ["Tell me your idea.", "I find the names still available."], ext + START, domains),
     "Usernames": ("Find an Available Username", "Is your username taken? I find an available username for X, Instagram, TikTok and YouTube, easy to say and ready to register.",
                   "Find an available username", ["Tell me your idea.", "I find the username still available."], app + START, usernames),
-    "Prices": ("Prices | Domains & Usernames", "5 levels, from the daily newsletter to the full brand. Pick a domain, a username or both. Every name I send is available.",
+    "Prices": ("Prices | Domains & Usernames", "Start from $9, up to the full brand. Pick a domain, a username or both. Every name I send is available.",
                "Prices", ["Every name I send is available.", "No reseller, no crazy price."], "", prices),
     "Newsletter": ("Domain Newsletter | Names & Sales", "Names, top sales and tips, every day. 5 available .com names, the biggest domain sales and one tip, in one short email.",
                    "Names, top sales and tips, every day", ["One short email a day."], FORM, newsletter),
-    "Questions": ("Questions | Domains & Usernames", "How it works and delivery. Is the domain included, is the name really available, how long does it take: short answers.",
+    "Questions": ("Questions | Domains & Usernames", "How it works, in short answers. Is the domain included? Is the name really available? Can I choose the extension?",
                   "Your questions", ["Short answers, before you start."], "", questions),
 }
 for name, (title, desc, h1, lines, more, body) in PAGES.items():
