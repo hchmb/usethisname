@@ -20,11 +20,11 @@ CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-displa
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#0A2B21;color:#FFF1DC;font:400 17px/1.45 "Hanken Grotesk",sans-serif}p,h1{margin:0}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .in{padding-inline:max(16px,calc(50vw - 560px))}
 .top{flex:none;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:auto;height:30.24px}
-.top .sm{display:flex;align-items:center;height:30px;padding:0 10px 2px;border:1.5px solid #3C7D66;border-radius:12px;color:#FFF1DC;font:400 17px/1 var(--px);text-decoration:none}.top .sm:hover{color:var(--gold)}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:18px;text-align:center}
 h1{font:400 clamp(29px,8.9vw,54px)/1.06 var(--px);color:var(--gold);text-wrap:balance}.say{margin-top:14px;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0;list-style:none}.chips li{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1.5px solid #3C7D66;border-radius:12px;font:700 15px/1 "Hanken Grotesk",sans-serif}.chips svg{width:16px;height:16px;fill:currentColor}.chips .x{font:400 19px/1 var(--px);padding-bottom:2px}.chips i{font-style:normal;color:var(--gold)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:22px;padding:5px 22px 7px;border:0;border-radius:12px;background:#FFF1DC;color:#0A2B21;font:400 25px/1 var(--px);text-decoration:none;cursor:pointer}.btn:hover{background:var(--gold)}
+.home{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:12px;padding:4px 18px 6px;border:1.5px solid #3C7D66;border-radius:12px;color:#FFF1DC;font:400 19px/1 var(--px);text-decoration:none}.home:hover{color:var(--gold);border-color:var(--gold)}
 .list{width:min(100%,540px);margin:14px 0 0;padding:0;list-style:none;text-align:left}.list li{border-bottom:1.5px solid var(--ln)}.list li:last-child{border:0}
 .lvl li{display:flex;align-items:center;gap:12px;padding:8px 0;font:400 clamp(19px,5.6vw,23px)/1.1 var(--px);white-space:nowrap}.lvl i{flex:none;display:grid;place-items:center;width:32px;height:36px;border-radius:9px;background:var(--b);color:var(--f);font-style:normal}.lvl strong{margin-left:auto;font-weight:400;color:var(--gold)}
 .qa li{padding:9px 0 10px}.qa b{display:block;font:400 clamp(18px,5.4vw,22px)/1.2 var(--px)}.qa span{display:block;margin-top:2px;font-size:min(16px,4.4vw);color:var(--soft)}
@@ -34,7 +34,7 @@ footer{flex:none;border-top:1.5px solid var(--ln);padding-block:14px 16px;displa
 @media(max-width:479px){.chips{gap:6px}.chips li{gap:5px;padding:0 9px;font-size:13px}.chips svg{width:14px;height:14px}}
 @media(max-width:385px){.chips{gap:4px}.chips li{padding:0 7px;gap:4px;font-size:12.5px}}
 @media(max-width:350px){body{font-size:15px}}
-@media(max-height:620px){main{padding-block:10px}.lvl li{padding:5px 0}.qa li{padding:5px 0 6px}.btn{margin-top:14px}}"""
+@media(max-height:620px){main{padding-block:10px}.lvl li{padding:5px 0}.qa li{padding:5px 0 6px}.btn{margin-top:14px}form{margin-top:12px}form .btn{margin-top:8px}form p{margin-top:6px}.pv{margin-top:0}.say{margin-top:9px}.home{margin-top:9px}}"""
 
 esc = lambda t: html.escape(t, quote=False)
 chips = lambda l: '<ul class="chips">' + "".join(l) + "</ul>"
@@ -94,8 +94,8 @@ for name, (title, desc, h1, body) in PAGES.items():
 {CSS}
 </style>
 </head>
-<body><header class="top in"><a href="../"><img src="../block.svg" alt="usethisname: use this name before they do, home page" width="141" height="30"></a><a class="sm" href="../">Home</a></header>
-<main class="in"><h1>{esc(h1)}</h1>{body}</main>
+<body><header class="top in"><a href="../"><img src="../block.svg" alt="usethisname: use this name before they do, home page" width="141" height="30"></a></header>
+<main class="in"><h1>{esc(h1)}</h1>{body}<a class="home" href="../">Take me to the homepage</a></main>
 <footer class="in">{foot}</footer>{JS if name == "Newsletter" else ""}</body>
 </html>
 """
