@@ -50,7 +50,7 @@ version = hashlib.sha256(page.encode()).hexdigest()[:12]
 page = page.replace("/*VERSION*/", version)
 open(os.path.join(out, "version.txt"), "w").write(version)
 open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-for f in ("ape.webp", "faces.jpg", "share.jpg", "email-logo.png", "404.html", "_headers", "robots.txt", "sitemap.xml", "logo.svg", "header.svg", "mark.svg", "block.svg", "favicon.ico", "site.webmanifest", "icon-48.png", "icon-96.png", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask-512.png"):
+for f in ("ape.webp", "faces.jpg", "share.jpg", "email-logo.png", "404.html", "_headers", "_redirects", "robots.txt", "sitemap.xml", "logo.svg", "header.svg", "mark.svg", "block.svg", "favicon.ico", "site.webmanifest", "icon-48.png", "icon-96.png", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask-512.png"):
     shutil.copy(os.path.join(here, f), out)
 
 shutil.copytree(os.path.join(here, "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
@@ -87,7 +87,7 @@ UMAMI_ID = "91908657-583e-4a0f-a595-a4be32567b09"  # the website ID given by Uma
 if not re.fullmatch(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", UMAMI_ID):
     raise SystemExit("UMAMI_ID is missing in build.py")
 count = open(os.path.join(here, "count.html"), encoding="utf-8").read().replace("UMAMI_ID", UMAMI_ID)
-for f in ("index.html", "wall/index.html", "terms/index.html", "privacy/index.html", "names/index.html", "domains/index.html", "usernames/index.html", "prices/index.html", "newsletter/index.html", "questions/index.html"):
+for f in ("index.html", "wall/index.html", "terms/index.html", "privacy/index.html", "names/index.html", "prices/index.html", "newsletter/index.html", "questions/index.html"):
     f = os.path.join(out, f)
     page = open(f, encoding="utf-8").read()
     if page.count("</head>") != 1:
