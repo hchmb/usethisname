@@ -2,6 +2,7 @@
 Run by build.py, or alone: python3 -I pages.py OUTPUT_FOLDER      (the folder of the site, it already has fonts/, block.svg and the icons)
 Prices and Questions are read from src.html, so a price or an answer is changed in one place only.
 The Google descriptions stay under 80 characters, so they are rarely cut.
+Each page fits on one screen, phone and laptop, no scrolling (his ask, 28 December): a few lines, one button to the home page.
 The words of Domains and Usernames follow what people type in Google (its suggestions, December 2026).
 Titles stay under 38 characters: one line on Google, on phones too. No price in a title. Refunds are not on these pages: order box and Terms only."""
 import html, os, re, sys
@@ -16,69 +17,42 @@ LINKS = ("Domains", "Usernames", "Prices", "Newsletter", "Questions")
 
 CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(../fonts/hanken.woff2) format("woff2")}@font-face{font-family:"Outfit";size-adjust:79%;font-display:swap;src:url(../fonts/outfit.woff2) format("woff2")}
 :root{color-scheme:dark;--gold:#FF7F66;--soft:#DCEBE2;--ln:#2A5E4B;--px:"Outfit",sans-serif}*{box-sizing:border-box}
-body{margin:0;background:#0A2B21;color:#FFF1DC;font:400 17px/1.45 "Hanken Grotesk",sans-serif}p,h1,h2{margin:0}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#0A2B21;color:#FFF1DC;font:400 17px/1.45 "Hanken Grotesk",sans-serif}p,h1{margin:0}a{color:var(--gold);text-underline-offset:3px}:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .in{padding-inline:max(16px,calc(50vw - 560px))}
-.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:auto;height:30.24px}.top a:first-child{text-decoration:none}
-.top .sm{display:flex;align-items:center;height:30px;padding:0 8px 2px;border:1.5px solid var(--gold);border-radius:12px;font:400 17px/1 var(--px);text-decoration:none;white-space:nowrap}.top .sm:hover{background:var(--gold);color:#0A2B21}
-.head{background:#0E3B2E;padding-block:22px 28px}h1{font:400 clamp(30px,9vw,54px)/1.04 var(--px);color:var(--gold);text-wrap:balance}.head p{margin-top:12px;color:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}.chips li{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1.5px solid #3C7D66;border-radius:12px;font:700 15px/1 "Hanken Grotesk",sans-serif}.chips svg{width:16px;height:16px;fill:currentColor}.chips .x{font:400 19px/1 var(--px);padding-bottom:2px}.chips i{font-style:normal;color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:5px 20px 7px;border:0;border-radius:12px;background:#FFF1DC;color:#0A2B21;font:400 25px/1 var(--px);text-decoration:none;cursor:pointer}.btn:hover{background:var(--gold)}
-main{padding-block:8px 30px}section{padding-block:18px;border-bottom:1.5px solid var(--ln)}section:last-of-type{border:0}h2{margin-bottom:6px;font:400 23px/1.15 var(--px)}section p,section li{color:var(--soft)}section b{color:#FFF1DC}
-section ul{margin:0;padding:0;list-style:none}section li{position:relative;padding-left:18px}section li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:3px;background:var(--gold)}
-.lvl h2{display:flex;align-items:center;gap:11px;white-space:nowrap}.lvl h2 i{flex:none;display:grid;place-items:center;width:32px;height:36px;border-radius:9px;background:var(--b);color:var(--f);font-style:normal}.lvl h2 strong{margin-left:auto;font-weight:400;color:var(--gold)}
-.end{padding-top:14px}.end p{color:var(--soft)}
-form label{display:block;margin-top:18px;font-weight:700}form input{display:block;width:min(100%,340px);height:46px;margin-top:8px;padding:0 14px;border:1.5px solid #3C7D66;border-radius:12px;background:#0A2B21;color:#FFF1DC;font:400 17px/1 "Hanken Grotesk",sans-serif}form input::placeholder{color:#9DBDAE;opacity:1}form input[aria-invalid]{border-color:var(--gold)}form .btn{width:min(100%,340px);margin-top:10px}.head form p{font-size:14px;margin-top:8px}.head form .bad{color:#FF9C88}.ok b{display:block;font:400 22px/1.3 var(--px)}.ok span{display:block}
-@media(min-width:900px){.head{padding-block:40px 44px}.head p,section p,section li{font-size:19px}.head form p{font-size:15px}section{display:grid;grid-template-columns:460px 1fr;padding-block:26px}h2{font-size:28px;margin:0}.lvl h2{padding-right:70px;align-self:start}}
-footer{border-top:2px solid #3C7D66;padding-block:20px 26px;display:flex;flex-wrap:wrap;gap:12px 26px;font-size:15px}footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--gold)}footer [aria-current]{color:#FFF1DC;font-weight:700}
-@media(max-width:479px){footer{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}.chips{gap:6px}.chips li{gap:5px;padding:0 9px;font-size:13px}.chips svg{width:14px;height:14px}}
-@media(max-width:350px){body{font-size:15px}.lvl h2{font-size:19px;gap:8px}}"""
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;height:64px;background:#0E3B2E}.top img{display:block;width:auto;height:30.24px}
+.top .sm{display:flex;align-items:center;height:30px;padding:0 10px 2px;border:1.5px solid #3C7D66;border-radius:12px;color:#FFF1DC;font:400 17px/1 var(--px);text-decoration:none}.top .sm:hover{color:var(--gold)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:18px;text-align:center}
+h1{font:400 clamp(29px,8.9vw,54px)/1.06 var(--px);color:var(--gold);text-wrap:balance}.say{margin-top:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0;list-style:none}.chips li{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1.5px solid #3C7D66;border-radius:12px;font:700 15px/1 "Hanken Grotesk",sans-serif}.chips svg{width:16px;height:16px;fill:currentColor}.chips .x{font:400 19px/1 var(--px);padding-bottom:2px}.chips i{font-style:normal;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:22px;padding:5px 22px 7px;border:0;border-radius:12px;background:#FFF1DC;color:#0A2B21;font:400 25px/1 var(--px);text-decoration:none;cursor:pointer}.btn:hover{background:var(--gold)}
+.list{width:min(100%,540px);margin:14px 0 0;padding:0;list-style:none;text-align:left}.list li{border-bottom:1.5px solid var(--ln)}.list li:last-child{border:0}
+.lvl li{display:flex;align-items:center;gap:12px;padding:8px 0;font:400 clamp(19px,5.6vw,23px)/1.1 var(--px);white-space:nowrap}.lvl i{flex:none;display:grid;place-items:center;width:32px;height:36px;border-radius:9px;background:var(--b);color:var(--f);font-style:normal}.lvl strong{margin-left:auto;font-weight:400;color:var(--gold)}
+.qa li{padding:9px 0 10px}.qa b{display:block;font:400 clamp(18px,5.4vw,22px)/1.2 var(--px)}.qa span{display:block;margin-top:2px;font-size:min(16px,4.4vw);color:var(--soft)}
+form{width:min(100%,340px);margin-top:18px}form label{display:block;text-align:left;font-weight:700}form input{display:block;width:100%;height:46px;margin-top:8px;padding:0 14px;border:1.5px solid #3C7D66;border-radius:12px;background:#0E3B2E;color:#FFF1DC;font:400 17px/1 "Hanken Grotesk",sans-serif}form input::placeholder{color:#9DBDAE;opacity:1}form input[aria-invalid]{border-color:var(--gold)}form .btn{width:100%;margin-top:10px}form p{margin-top:10px;font-size:14px;color:var(--soft)}form .bad{color:#FF9C88}form .ok{font-size:15px}.ok b{display:block;font:400 22px/1.3 var(--px);color:#FFF1DC}.ok span{display:block}.pv{margin-top:4px;font-size:14px}
+footer{flex:none;border-top:1.5px solid var(--ln);padding-block:14px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(9px,3.2vw,26px);font-size:clamp(12.5px,3.5vw,15px)}footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--gold)}footer [aria-current]{color:#FFF1DC;font-weight:700}
+@media(min-width:900px){.say{margin-top:18px;font-size:20px}.list{margin-top:20px}.qa span{font-size:17px}.btn{margin-top:28px}}
+@media(max-width:479px){.chips{gap:6px}.chips li{gap:5px;padding:0 9px;font-size:13px}.chips svg{width:14px;height:14px}}
+@media(max-width:385px){.chips{gap:4px}.chips li{padding:0 7px;gap:4px;font-size:12.5px}}
+@media(max-width:350px){body{font-size:15px}}
+@media(max-height:620px){main{padding-block:10px}.lvl li{padding:5px 0}.qa li{padding:5px 0 6px}.btn{margin-top:14px}}"""
 
 esc = lambda t: html.escape(t, quote=False)
-def rows(l):
-    return "".join(f"<section><h2>{esc(t)}</h2><p>{'<br>'.join(b)}</p></section>\n" for t, b in l)
 chips = lambda l: '<ul class="chips">' + "".join(l) + "</ul>"
-START = '<a class="btn" href="../#levels">Start from $9</a>'
-def end(line, to, word):
-    return f'<div class="end"><p>{line}<br><a href="../{to}/">{word}</a></p>{START}</div>'
+say = lambda *l: f'<p class="say">{"<br>".join(l)}</p>'
+btn = lambda word, part: f'<a class="btn" href="../#{part}">{word}</a>'
 
-domains = rows([
-    ("Find available domain names", ["Tell me your idea in one message.", "I hunt through 100 names.", "The best 5 reach you, all available.", "Made for your idea, from level 3."]),
-    ("Is your domain name taken?", ["The owner can ask any price.", "A longer copy of it is easy to forget.", "I find a better one, still available."]),
-    ("How to find one that isn't taken", ["Put two short words together.", "Say it out loud: can people spell it?", "No website does not mean available.", "Only the registry knows."]),
-    ("Which extension to choose?", ["<b>.com</b> for any business.", "<b>.ai</b> for an AI product.", "<b>.io</b> for an app or a tool.", "<b>.eth</b> for a crypto identity.", "<b>.si</b> for super intelligence."]),
-    ("What does a domain name cost?", ["A .com costs about $12 a year.", "A .ai costs about $165 for 2 years.", "You buy it yourself, so it is 100% yours."]),
-]) + end("Do you need the username too?", "usernames", "Find an available username")
+# the 5 levels, name and price as they are on the home page
+levels = re.findall(r'<details name="lv"[^>]*style="([^"]+)"><summary><i>(\d)</i><div><h3>(.*?)</h3>.*?<strong>(.*?)</strong>', src, re.S)
+if len(levels) != 5:
+    raise SystemExit(f"pages.py read {len(levels)} levels in src.html, not 5")
+prices = '<ul class="list lvl">' + "".join(f'<li style="{c}"><i>{n}</i>{t}<strong>{p}</strong></li>' for c, n, t, p in levels) + "</ul>"
 
-usernames = rows([
-    ("Is your username taken?", ["Numbers at the end look like a copy.", "So do extra dots and underscores.", "I find you a clean one, still available."]),
-    ("One username for all your apps", ["People look for one name everywhere.", "I check X, Instagram, TikTok, YouTube.", "Level 4: names available on all 4."]),
-    ("How to choose a good username", ["Easy to say, easy to type.", "15 characters or less: the limit on X.", "No year in it, it gets old fast."]),
-    ("Not taken, but unavailable?", ["You see no profile, the app still says no.", "A closed account can keep its username.", "The answer comes when you register it."]),
-    ("How it works", ["Tell me your idea in one message.", "I find the usernames and check them.", "You get 5 names in 72 hours or less.", "Take yours fast, it can go at any time."]),
-]) + end("Do you need the domain too?", "domains", "Find a domain name for yourself")
+# 4 questions of the home page, with the first line of their answer
+faq = dict(re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", src, re.S))
+ASK = ("Is the domain included?", "Is the name really available?", "Can I choose the extension?", "Do you check the usernames too?")
+questions = '<ul class="list qa">' + "".join(f"<li><b>{q}</b><span>{faq[q].split('<br>')[0]}</span></li>" for q in ASK) + "</ul>"
 
-# the 5 levels, as they are on the home page
-prices, n = "", 0
-for style, num, name, sub, price, lines in re.findall(r'<details name="lv"[^>]*style="([^"]+)"><summary><i>(\d)</i><div><h3>(.*?)</h3><span>(.*?)</span></div><strong>(.*?)</strong>.*?</summary><ul>(.*?)</ul>', src, re.S):
-    sub = re.sub(r"<[^>]+>", "", sub)
-    items = [l for l in re.findall(r"<li>(.*?)</li>", lines) if "fall in love" not in l]
-    prices += f'<section class="lvl" style="{style}"><h2><i>{num}</i>{name}<strong>{price}</strong></h2><div><p><b>{sub}</b></p><ul>{"".join(f"<li>{i}</li>" for i in items)}</ul></div></section>\n'
-    n += 1
-if n != 5:
-    raise SystemExit(f"pages.py read {n} levels in src.html, not 5")
-prices += '<div class="end"><p>The domain purchase is not included.<br><a href="../questions/">Your questions</a></p>' + START.replace("Start from $9", "Pick my level") + "</div>"
-
-faq = [(q, a) for q, a in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", src, re.S) if "refund" not in q.lower()]
-if len(faq) < 8 or "refund" in str(faq).lower():
-    raise SystemExit("pages.py: check the questions in src.html")
-questions = "".join(f"<section><h2>{q}</h2><p>{a}</p></section>\n" for q, a in faq) + f'<div class="end"><p>More questions?<br><a href="{X}" target="_blank" rel="noopener">Ask me on X</a></p>{START}</div>'
-
-newsletter = rows([
-    ("5 names a day", ["Each one with a brand idea.", "Every .com is available that day.", "Everyone gets the same 5 names.", "First come, first served."]),
-    ("Top domain sales", ["The biggest sales, with their price.", "See what a good name is worth."]),
-    ("Domain news and tips", ["What changed in domains, in short.", "One tip to find better names."]),
-]) + end("Want names for you only?", "prices", "See the 5 levels").replace(START, "")
-FORM = f"""<form id="nl" method="post" action="https://app.kit.com/forms/{KIT}/subscriptions"><label for="nle">Your email</label><input id="nle" name="email_address" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@email.com" required><button class="btn" type="submit">Get the newsletter</button><p id="nlm" role="status">Unsubscribe in one click, anytime.</p></form>"""
+FORM = f"""<form id="nl" method="post" action="https://app.kit.com/forms/{KIT}/subscriptions"><label for="nle">Your email</label><input id="nle" name="email_address" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@email.com" required><button class="btn" type="submit">Get the newsletter</button><p id="nlm" role="status">Unsubscribe in one click, anytime.</p></form><p class="pv"><a href="../privacy/">Privacy</a></p>"""
 # the same answers as level 1 on the home page (KIT in src.html)
 JS = """<script>{const f=document.getElementById('nl'),i=document.getElementById('nle'),m=document.getElementById('nlm'),b=f.querySelector('button');let busy=false;f.noValidate=true;const say=(t,bad)=>{m.textContent=t;m.classList.toggle('bad',!!bad)},done=h=>{f.innerHTML=h;f.firstChild.focus({preventScroll:true})};i.oninput=()=>i.removeAttribute('aria-invalid');
 f.onsubmit=async e=>{e.preventDefault();if(busy)return;i.value=i.value.trim();if(!i.checkValidity()||!/@[^@\\s]+\\.[^@\\s.]{2,}$/.test(i.value)){i.setAttribute('aria-invalid','true');say('Check your email address.',true);i.focus();return}
@@ -89,20 +63,18 @@ else say(a.status==='failed'?'Check your email address.':'It did not work, try a
 
 ext = chips(f'<li class="x"><span><i>.</i>{e}</span></li>' for e in ("com", "ai", "io", "eth", "si"))
 app = chips(f"<li>{s}{a}</li>" for a, s in APPS.items())
-# folder: Google title, Google description, title on the page, lines under it, the rest of the top, the page
+# folder: Google title, Google description, title on the page, the rest of the page
 PAGES = {
-    "Domains": ("Domains | Find a Domain Name", "Find a domain name for you or your business. All available, ready to register.",
-                "Find a domain name for you or your business", ["Tell me your idea.", "I find the names still available."], ext + START, domains),
-    "Usernames": ("Usernames | Find Available Usernames", "Find yours on X, Instagram, TikTok, YouTube. All available, ready to register.",
-                  "Find an available username", ["Tell me your idea.", "I find the username still available."], app + START, usernames),
-    "Prices": ("Prices | Domains & Usernames", "Start from $9, up to the full brand. Every name I send is available.",
-               "Prices", ["Every name I send is available.", "No reseller, no crazy price."], "", prices),
-    "Newsletter": ("Newsletter | Names & Top Sales", "Names, top sales and tips, every day. One short email, unsubscribe anytime.",
-                   "Names, top sales and tips, every day", ["One short email a day."], FORM, newsletter),
-    "Questions": ("Questions | Domains & Usernames", "How it works, in short answers. Is the domain included? Is the name available?",
-                  "Your questions", ["Short answers, before you start."], "", questions),
+    "Domains": ("Domains | Find a Domain Name", "Find a domain name for you or your business. All available, ready to register.", "Find a domain name for you or your business",
+                say("Is your domain name taken?", "I find available domain names.", "All checked, ready to register.") + ext + btn("Start from $9", "levels")),
+    "Usernames": ("Usernames | Find Available Usernames", "Find yours on X, Instagram, TikTok, YouTube. All available, ready to register.", "Find an available username",
+                  say("Is your username taken?", "I find available usernames.", "All checked, ready to register.") + app + btn("Start from $9", "levels")),
+    "Prices": ("Prices | Domains & Usernames", "Start from $9, up to the full brand. Every name I send is available.", "Prices", prices + btn("Pick my level", "levels")),
+    "Newsletter": ("Newsletter | Names & Top Sales", "Names, top sales and tips, every day. One short email, unsubscribe anytime.", "Names, top sales and tips, every day",
+                   say("5 available .com names a day.", "The top domain sales.", "One short email.") + FORM),
+    "Questions": ("Questions | Domains & Usernames", "How it works, in short answers. Is the domain included? Is the name available?", "Your questions", questions + btn("All the questions", "faq")),
 }
-for name, (title, desc, h1, lines, more, body) in PAGES.items():
+for name, (title, desc, h1, body) in PAGES.items():
     if len(title) > 37:
         raise SystemExit(f"Title too long for one line on Google: {title}")
     url = f"https://usethisname.com/{name.lower()}/"
@@ -122,11 +94,9 @@ for name, (title, desc, h1, lines, more, body) in PAGES.items():
 {CSS}
 </style>
 </head>
-<body><header class="top in"><a href="../"><img src="../block.svg" alt="usethisname: use this name before they do, home page" width="141" height="30"></a><a class="sm" href="../#levels">Start from $9</a></header>
-<div class="head in"><h1>{esc(h1)}</h1><p>{'<br>'.join(lines)}</p>{more}</div>
-<main class="in">
-{body}</main>
-<footer class="in"><a href="../">Home</a>{foot}<a href="{X}" target="_blank" rel="noopener">Contact</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></footer>{JS if name == "Newsletter" else ""}</body>
+<body><header class="top in"><a href="../"><img src="../block.svg" alt="usethisname: use this name before they do, home page" width="141" height="30"></a><a class="sm" href="../">Home</a></header>
+<main class="in"><h1>{esc(h1)}</h1>{body}</main>
+<footer class="in">{foot}</footer>{JS if name == "Newsletter" else ""}</body>
 </html>
 """
     os.makedirs(os.path.join(out, name.lower()), exist_ok=True)
