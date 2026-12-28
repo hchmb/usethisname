@@ -1,7 +1,7 @@
 """Builds the 4 pages that Google can show under usethisname.com: names/, prices/, newsletter/ and questions/.
 Run by build.py, or alone: python3 -I pages.py OUTPUT_FOLDER      (the folder of the site, it already has fonts/, block.svg and the icons)
 Prices and Questions are read from src.html, so a price or an answer is changed in one place only.
-The Google descriptions stay under 80 characters, so they are rarely cut.
+The Google descriptions stay around 80 characters, so they are rarely cut.
 Each page fits on one screen, phone and laptop, no scrolling (his ask, 28 December): a few lines, one button to the home page.
 Domains and Usernames are inside Names since 28 December: the old addresses go to names/ (_redirects).
 Titles are 1 to 3 words, with one short line under each. No price in a title. Refunds are not on these pages: order box and Terms only."""
@@ -68,7 +68,7 @@ app = chips(f"<li>{s}{a}</li>" for a, s in APPS.items())
 PAGES = {
     "Names": ("Find a Name", "Domain in your favorite extension or username on X, Instagram, TikTok, YouTube.", "Find a name for you or your business",
               say("Is your name already taken?", "I find a domain or a username.", "All available, ready to register.") + ext + app + btn("Start from $9", "levels")),
-    "Prices": ("Service & Prices", "You pay for my search, not for the name.", "Prices", say("You pay for my search, not for the name.", "I find it, you register it yourself.") + prices + btn("Pick my level", "levels")),
+    "Prices": ("Service & Prices", "I hunt through 100 names, you get the best 5. You pay for the work, not the name.", "Prices", say("I hunt through 100 names, you get 5.", "You pay for the work, not the name.") + prices + btn("Pick my level", "levels")),
     "Newsletter": ("Newsletter", "Names, top sales and tips, every day.", "Names, top sales and tips, every day",
                    say("5 available .com names a day.", "The top domain sales.", "One short email.") + FORM),
     "Questions": ("Questions", "How it works, in short answers.", "Your questions", questions + btn("All the questions", "faq")),
