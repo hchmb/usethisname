@@ -81,7 +81,7 @@ It uses it for security too.
 
 ## When you write to me
 Messages go through X or email.
-Cloudflare passes emails on to my inbox.
+I use Zoho Mail to receive and answer your emails.
 I use your idea only to find your names.
 AI tools can help me search.
 I never sell your idea or publish it.
