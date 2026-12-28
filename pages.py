@@ -1,4 +1,4 @@
-"""Builds the 5 pages that Google can show under usethisname.com: domains/, usernames/, prices/, newsletter/ and questions/.
+"""Builds the 6 pages that Google can show under usethisname.com: names/, domains/, usernames/, prices/, newsletter/ and questions/.
 Run by build.py, or alone: python3 -I pages.py OUTPUT_FOLDER      (the folder of the site, it already has fonts/, block.svg and the icons)
 Prices and Questions are read from src.html, so a price or an answer is changed in one place only.
 The Google descriptions stay under 80 characters, so they are rarely cut.
@@ -13,7 +13,7 @@ src = open(os.path.join(here, "src.html"), encoding="utf-8").read()
 X = "https://x.com/itsdomainer"
 KIT = re.search(r"KIT='(\d+)'", src).group(1)
 APPS = {n: re.search(rf"[{{,]{n}:'(<svg.*?</svg>)'", src).group(1) for n in ("X", "Instagram", "TikTok", "YouTube")}
-LINKS = ("Domains", "Usernames", "Prices", "Newsletter", "Questions")
+LINKS = ("Names", "Domains", "Usernames", "Prices", "Newsletter", "Questions")
 
 CSS = """@font-face{font-family:"Hanken Grotesk";font-weight:400 800;font-display:swap;src:url(../fonts/hanken.woff2) format("woff2")}@font-face{font-family:"Outfit";size-adjust:79%;font-display:swap;src:url(../fonts/outfit.woff2) format("woff2")}
 :root{color-scheme:dark;--gold:#FF7F66;--soft:#DCEBE2;--ln:#2A5E4B;--px:"Outfit",sans-serif}*{box-sizing:border-box}
@@ -31,7 +31,7 @@ h1{font:400 clamp(29px,8.9vw,54px)/1.06 var(--px);color:var(--gold);text-wrap:ba
 form{width:min(100%,340px);margin-top:18px}form label{display:block;text-align:left;font-weight:700}form input{display:block;width:100%;height:46px;margin-top:8px;padding:0 14px;border:1.5px solid #3C7D66;border-radius:12px;background:#0E3B2E;color:#FFF1DC;font:400 17px/1 "Hanken Grotesk",sans-serif}form input::placeholder{color:#9DBDAE;opacity:1}form input[aria-invalid]{border-color:var(--gold)}form .btn{width:100%;margin-top:10px}form p{margin-top:10px;font-size:14px;color:var(--soft)}form .bad{color:#FF9C88}form .ok{font-size:15px}.ok b{display:block;font:400 22px/1.3 var(--px);color:#FFF1DC}.ok span{display:block}.pv{margin-top:4px;font-size:14px}
 footer{flex:none;border-top:1.5px solid var(--ln);padding-block:14px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(9px,3.2vw,26px);font-size:clamp(12.5px,3.5vw,15px)}footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--gold)}footer [aria-current]{color:#FFF1DC;font-weight:700}
 @media(min-width:900px){.say{margin-top:18px;font-size:20px}.list{margin-top:20px}.qa span{font-size:17px}.btn{margin-top:28px}}
-@media(max-width:479px){.chips{gap:6px}.chips li{gap:5px;padding:0 9px;font-size:13px}.chips svg{width:14px;height:14px}}
+@media(max-width:479px){footer{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-around;gap:2px 20px;padding-block:10px 12px;font-size:14px}.chips{gap:6px}.chips li{gap:5px;padding:0 9px;font-size:13px}.chips svg{width:14px;height:14px}}
 @media(max-width:385px){.chips{gap:4px}.chips li{padding:0 7px;gap:4px;font-size:12.5px}}
 @media(max-width:350px){body{font-size:15px}}
 @media(max-height:740px){.lvl li{padding:4px 0}.lvl i{height:31px}.lvl{margin-top:10px}.lvl~.btn{margin-top:14px}}
@@ -63,9 +63,12 @@ else if(a.status==='quarantined'&&/^https:\\/\\/app\\.(kit|convertkit)\\.com\\//
 else say(a.status==='failed'?'Check your email address.':'It did not work, try again.',true)}}</script>"""
 
 ext = chips(f'<li class="x"><span><i>.</i>{e}</span></li>' for e in ("com", "ai", "io", "eth", "si"))
+kind = chips(f"<li>{k}</li>" for k in ("App", "Shop", "AI startup", "YouTube channel"))
 app = chips(f"<li>{s}{a}</li>" for a, s in APPS.items())
 # folder: Google title, Google description, title on the page, the rest of the page
 PAGES = {
+    "Names": ("Names | Find a Name for Your Business", "Find a name for your business, app or channel. All available, ready to register.", "Find a name for your business",
+              say("Is your brand name taken?", "I find a better one, still available.", "All checked, ready to register.") + kind + btn("Start from $9", "levels")),
     "Domains": ("Domains | Find a Domain Name", "Find a domain name for you or your business. All available, ready to register.", "Find a domain name for you or your business",
                 say("Is your domain name taken?", "I find available domain names.", "All checked, ready to register.") + ext + btn("Start from $9", "levels")),
     "Usernames": ("Usernames | Find Available Usernames", "Find yours on X, Instagram, TikTok, YouTube. All available, ready to register.", "Find an available username",

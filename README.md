@@ -7,7 +7,7 @@ I find names with an available .com for creators, companies and AI businesses.
 - `src.html`: the page
 - `wall.html`, `wall.json`: The Wall, names for sale by their owners, and its list of spots
 - `legal.md`, `legal.py`: the Terms and Privacy pages
-- `pages.py`: the Domains, Usernames, Prices, Newsletter and Questions pages, prices and answers read from `src.html`
+- `pages.py`: the Names, Domains, Usernames, Prices, Newsletter and Questions pages, prices and answers read from `src.html`
 - `count.html`, `not-me.html`: the visit count, and the page that takes a browser out of it
 - `build.py`: checks every name at the .com registry, writes the date when one is registered, builds the site
 

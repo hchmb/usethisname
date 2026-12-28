@@ -77,7 +77,7 @@ shutil.copy(os.path.join(here, "thanks.html"), os.path.join(out, "thanks", "inde
 # TERMS and PRIVACY (usethisname.com/terms and /privacy), texts in legal.md
 runpy.run_path(os.path.join(here, "legal.py"))
 
-# DOMAINS, USERNAMES, PRICES, NEWSLETTER, QUESTIONS: the pages Google can show under the home page
+# NAMES, DOMAINS, USERNAMES, PRICES, NEWSLETTER, QUESTIONS: the pages Google can show under the home page
 runpy.run_path(os.path.join(here, "pages.py"))
 
 # VISIT COUNT, only the owner sees the numbers (cloud.umami.is). /not-me takes a browser out of the count, no page links to it
@@ -87,7 +87,7 @@ UMAMI_ID = "91908657-583e-4a0f-a595-a4be32567b09"  # the website ID given by Uma
 if not re.fullmatch(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", UMAMI_ID):
     raise SystemExit("UMAMI_ID is missing in build.py")
 count = open(os.path.join(here, "count.html"), encoding="utf-8").read().replace("UMAMI_ID", UMAMI_ID)
-for f in ("index.html", "wall/index.html", "terms/index.html", "privacy/index.html", "domains/index.html", "usernames/index.html", "prices/index.html", "newsletter/index.html", "questions/index.html"):
+for f in ("index.html", "wall/index.html", "terms/index.html", "privacy/index.html", "names/index.html", "domains/index.html", "usernames/index.html", "prices/index.html", "newsletter/index.html", "questions/index.html"):
     f = os.path.join(out, f)
     page = open(f, encoding="utf-8").read()
     if page.count("</head>") != 1:
