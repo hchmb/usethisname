@@ -34,7 +34,8 @@ footer{flex:none;border-top:1.5px solid var(--ln);padding-block:14px 16px;displa
 @media(max-width:479px){footer{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-around;gap:2px 20px;padding-block:10px 12px;font-size:14px}.chips{gap:6px}.chips li{gap:5px;padding:0 9px;font-size:13px}.chips svg{width:14px;height:14px}}
 @media(max-width:385px){.chips{gap:4px}.chips li{padding:0 7px;gap:4px;font-size:12.5px}}
 @media(max-width:350px){body{font-size:15px}}
-@media(max-height:620px){main{padding-block:10px}.lvl li{padding:3px 0}.lvl i{height:30px}.lvl{margin-top:8px}.qa li{padding:5px 0 6px}.btn{margin-top:14px}form{margin-top:12px}form .btn{margin-top:8px}form p{margin-top:6px}.pv{margin-top:0}.say{margin-top:9px}.home{margin-top:9px}}"""
+@media(max-height:740px){.lvl li{padding:4px 0}.lvl i{height:31px}.lvl{margin-top:10px}.lvl~.btn{margin-top:14px}}
+@media(max-height:620px){.lvl li{padding:3px 0}main{padding-block:10px}.qa li{padding:5px 0 6px}.btn{margin-top:14px}form{margin-top:12px}form .btn{margin-top:8px}form p{margin-top:6px}.pv{margin-top:0}.say{margin-top:9px}.home{margin-top:9px}}"""
 
 esc = lambda t: html.escape(t, quote=False)
 chips = lambda l: '<ul class="chips">' + "".join(l) + "</ul>"
