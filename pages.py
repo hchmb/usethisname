@@ -24,7 +24,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 h1{font:400 clamp(29px,8.9vw,54px)/1.06 var(--px);color:var(--gold);text-wrap:balance}.say{margin-top:14px;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0;list-style:none}.chips li{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1.5px solid #3C7D66;border-radius:12px;font:700 15px/1 "Hanken Grotesk",sans-serif}.chips svg{width:16px;height:16px;fill:currentColor}.chips .x{font:400 19px/1 var(--px);padding-bottom:2px}.chips i{font-style:normal;color:var(--gold)}.chips+.chips{margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:22px;padding:5px 22px 7px;border:0;border-radius:12px;background:#FFF1DC;color:#0A2B21;font:400 25px/1 var(--px);text-decoration:none;cursor:pointer}.btn:hover{background:var(--gold)}
-.home{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:12px;padding:4px 18px 6px;border:1.5px solid #3C7D66;border-radius:12px;color:#FFF1DC;font:400 19px/1 var(--px);text-decoration:none}.home:hover{color:var(--gold);border-color:var(--gold)}
+.home{display:inline-flex;align-items:center;justify-content:center;min-height:60px;margin-top:14px;padding:6px clamp(14px,4.6vw,28px) 9px;border:2px solid #FFF1DC;border-radius:15px;color:#FFF1DC;font:400 clamp(24px,7.4vw,32px)/1 var(--px);white-space:nowrap;text-decoration:none}.home:hover{color:var(--gold);border-color:var(--gold)}
 .list{width:min(100%,540px);margin:14px 0 0;padding:0;list-style:none;text-align:left}.list li{border-bottom:1.5px solid var(--ln)}.list li:last-child{border:0}
 .lvl li{display:flex;align-items:center;gap:12px;padding:8px 0;font:400 clamp(19px,5.6vw,23px)/1.1 var(--px);white-space:nowrap}.lvl i{flex:none;display:grid;place-items:center;width:32px;height:36px;border-radius:9px;background:var(--b);color:var(--f);font-style:normal}.lvl strong{margin-left:auto;font-weight:400;color:var(--gold)}
 .qa li{padding:9px 0 10px}.qa b{display:block;font:400 clamp(18px,5.4vw,22px)/1.2 var(--px)}.qa span{display:block;margin-top:2px;font-size:min(16px,4.4vw);color:var(--soft)}
@@ -35,7 +35,7 @@ footer{flex:none;border-top:1.5px solid var(--ln);padding-block:14px 16px;displa
 @media(max-width:385px){.chips{gap:4px}.chips li{padding:0 7px;gap:4px;font-size:12.5px}}
 @media(max-width:350px){body{font-size:15px}}
 @media(max-height:740px){.lvl li{padding:4px 0}.lvl i{height:31px}.lvl{margin-top:10px}.lvl~.btn{margin-top:14px}}
-@media(max-height:620px){.lvl li{padding:3px 0}main{padding-block:10px}.qa li{padding:5px 0 6px}.btn{margin-top:14px}form{margin-top:12px}form .btn{margin-top:8px}form p{margin-top:6px}.pv{margin-top:0}.say{margin-top:9px}.home{margin-top:9px}}"""
+@media(max-height:620px){.lvl li{padding:3px 0}main{padding-block:10px}.qa li{padding:5px 0 6px}.btn{margin-top:14px}form{margin-top:12px}form .btn{margin-top:8px}form p{margin-top:6px}.pv{margin-top:0}.say{margin-top:9px}.home{min-height:52px;margin-top:9px}}"""
 
 esc = lambda t: html.escape(t, quote=False)
 chips = lambda l: '<ul class="chips">' + "".join(l) + "</ul>"
@@ -66,7 +66,7 @@ ext = chips(f'<li class="x"><span><i>.</i>{e}</span></li>' for e in ("com", "ai"
 app = chips(f"<li>{s}{a}</li>" for a, s in APPS.items())
 # folder: Google title, Google description, title on the page, the rest of the page
 PAGES = {
-    "Names": ("Find a Name", "Domain in your favorite extension or username on X, Instagram, TikTok, YouTube.", "Find a name for you or your business",
+    "Names": ("Find a Name", "Domain in your favorite extension or username on X, Instagram, TikTok, YouTube.", "Find a name",
               say("Is your name already taken?", "I find a domain or a username.", "All available, ready to register.") + ext + app + btn("Start from $9", "levels")),
     "Prices": ("Service & Prices", "I hunt through 100 names, you get the best 5. You pay for the work, not the name.", "Prices", say("I hunt through 100 names, you get 5.", "You pay for the work, not the name.") + prices + btn("Pick my level", "levels")),
     "Newsletter": ("Newsletter", "Names, top sales and tips, every day.", "Names, top sales and tips, every day",
