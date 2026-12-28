@@ -4,7 +4,7 @@ Prices and Questions are read from src.html, so a price or an answer is changed 
 The Google descriptions stay under 80 characters, so they are rarely cut.
 Each page fits on one screen, phone and laptop, no scrolling (his ask, 28 December): a few lines, one button to the home page.
 The words of Domains and Usernames follow what people type in Google (its suggestions, December 2026).
-Titles stay under 38 characters: one line on Google, on phones too. No price in a title. Refunds are not on these pages: order box and Terms only."""
+Titles are 1 to 3 words, with one short line under each. No price in a title. Refunds are not on these pages: order box and Terms only."""
 import html, os, re, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -67,20 +67,20 @@ kind = chips(f"<li>{k}</li>" for k in ("App", "Shop", "AI startup", "YouTube cha
 app = chips(f"<li>{s}{a}</li>" for a, s in APPS.items())
 # folder: Google title, Google description, title on the page, the rest of the page
 PAGES = {
-    "Names": ("Names | Find a Name for Your Business", "Find a name for your business, app or channel. All available, ready to register.", "Find a name for your business",
+    "Names": ("Find a Name", "For your business, app or channel.", "Find a name for your business",
               say("Is your brand name taken?", "I find a better one, still available.", "All checked, ready to register.") + kind + btn("Start from $9", "levels")),
-    "Domains": ("Domains | Find a Domain Name", "Find a domain name for you or your business. All available, ready to register.", "Find a domain name for you or your business",
+    "Domains": ("Find a Domain", "For you or your business.", "Find a domain name for you or your business",
                 say("Is your domain name taken?", "I find available domain names.", "All checked, ready to register.") + ext + btn("Start from $9", "levels")),
-    "Usernames": ("Usernames | Find Available Usernames", "Find yours on X, Instagram, TikTok, YouTube. All available, ready to register.", "Find an available username",
+    "Usernames": ("Find a Username", "On X, Instagram, TikTok, YouTube.", "Find an available username",
                   say("Is your username taken?", "I find available usernames.", "All checked, ready to register.") + app + btn("Start from $9", "levels")),
-    "Prices": ("Prices | Name Finding Service", "I find the name, you register it yourself. Start from $9, up to the full brand.", "Prices", say("You pay for my search, not for the name.", "I find it, you register it yourself.") + prices + btn("Pick my level", "levels")),
-    "Newsletter": ("Newsletter | Names & Top Sales", "Names, top sales and tips, every day. One short email, unsubscribe anytime.", "Names, top sales and tips, every day",
+    "Prices": ("Service & Prices", "You pay for my search, not for the name.", "Prices", say("You pay for my search, not for the name.", "I find it, you register it yourself.") + prices + btn("Pick my level", "levels")),
+    "Newsletter": ("Newsletter", "Names, top sales and tips, every day.", "Names, top sales and tips, every day",
                    say("5 available .com names a day.", "The top domain sales.", "One short email.") + FORM),
-    "Questions": ("Questions | Domains & Usernames", "How it works, in short answers. Is the domain included? Is the name available?", "Your questions", questions + btn("All the questions", "faq")),
+    "Questions": ("Questions", "How it works, in short answers.", "Your questions", questions + btn("All the questions", "faq")),
 }
 for name, (title, desc, h1, body) in PAGES.items():
-    if len(title) > 37:
-        raise SystemExit(f"Title too long for one line on Google: {title}")
+    if len(title) > 20:
+        raise SystemExit(f"Title too long, 20 characters at most: {title}")
     url = f"https://usethisname.com/{name.lower()}/"
     foot = "".join(f'<a href="../{l.lower()}/"{" aria-current=page" if l == name else ""}>{l}</a>' for l in LINKS)
     page = f"""<!DOCTYPE html>
