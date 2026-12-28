@@ -34,7 +34,7 @@ footer{flex:none;border-top:1.5px solid var(--ln);padding-block:14px 16px;displa
 @media(max-width:479px){footer{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-around;gap:2px 20px;padding-block:10px 12px;font-size:14px}.chips{gap:6px}.chips li{gap:5px;padding:0 9px;font-size:13px}.chips svg{width:14px;height:14px}}
 @media(max-width:385px){.chips{gap:4px}.chips li{padding:0 7px;gap:4px;font-size:12.5px}}
 @media(max-width:350px){body{font-size:15px}}
-@media(max-height:620px){main{padding-block:10px}.lvl li{padding:5px 0}.qa li{padding:5px 0 6px}.btn{margin-top:14px}form{margin-top:12px}form .btn{margin-top:8px}form p{margin-top:6px}.pv{margin-top:0}.say{margin-top:9px}.home{margin-top:9px}}"""
+@media(max-height:620px){main{padding-block:10px}.lvl li{padding:3px 0}.lvl i{height:30px}.lvl{margin-top:8px}.qa li{padding:5px 0 6px}.btn{margin-top:14px}form{margin-top:12px}form .btn{margin-top:8px}form p{margin-top:6px}.pv{margin-top:0}.say{margin-top:9px}.home{margin-top:9px}}"""
 
 esc = lambda t: html.escape(t, quote=False)
 chips = lambda l: '<ul class="chips">' + "".join(l) + "</ul>"
@@ -72,7 +72,7 @@ PAGES = {
                 say("Is your domain name taken?", "I find available domain names.", "All checked, ready to register.") + ext + btn("Start from $9", "levels")),
     "Usernames": ("Usernames | Find Available Usernames", "Find yours on X, Instagram, TikTok, YouTube. All available, ready to register.", "Find an available username",
                   say("Is your username taken?", "I find available usernames.", "All checked, ready to register.") + app + btn("Start from $9", "levels")),
-    "Prices": ("Prices | Domains & Usernames", "Start from $9, up to the full brand. Every name I send is available.", "Prices", prices + btn("Pick my level", "levels")),
+    "Prices": ("Prices | Name Finding Service", "I find the name, you register it yourself. Start from $9, up to the full brand.", "Prices", say("You pay for my search, not for the name.", "I find it, you register it yourself.") + prices + btn("Pick my level", "levels")),
     "Newsletter": ("Newsletter | Names & Top Sales", "Names, top sales and tips, every day. One short email, unsubscribe anytime.", "Names, top sales and tips, every day",
                    say("5 available .com names a day.", "The top domain sales.", "One short email.") + FORM),
     "Questions": ("Questions | Domains & Usernames", "How it works, in short answers. Is the domain included? Is the name available?", "Your questions", questions + btn("All the questions", "faq")),
